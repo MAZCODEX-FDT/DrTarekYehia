@@ -25,7 +25,7 @@ export default function Testimonials({ data }: { data: Record<string, any> }) {
                             className="group relative flex h-full flex-col overflow-hidden rounded-[1.5rem] bg-white p-3 shadow-[0_30px_60px_-45px_rgba(6,24,46,0.5)]"
                         >
                             {item.image && (
-                                <div className={`bg-mist overflow-hidden ${i % 2 ? 'drop-br' : 'drop'}`}>
+                                <div className="bg-mist overflow-hidden rounded-[1.1rem]">
                                     <Img
                                         src={item.image}
                                         alt=""

@@ -90,11 +90,11 @@ export default function Hero({ data }: { data: Record<string, any> }) {
                 </div>
 
                 <div className="hero-visual relative mx-auto w-full max-w-[290px] sm:max-w-[400px] lg:max-w-[500px]">
-                    <div className="hero-shape hero-float drop bg-grad-deep absolute -end-6 -top-6 size-[78%] opacity-90" />
+                    <div className="hero-shape hero-float bg-grad-deep absolute -end-4 -top-4 size-full rotate-3 rounded-[2.5rem] opacity-90" />
                     <div className="hero-shape hero-float bg-brand absolute -start-4 top-10 size-9 rounded-full sm:size-14" />
                     <div className="hero-shape hero-float bg-teal absolute end-16 -bottom-4 size-6 rounded-full sm:size-9" />
-                    <div className="hero-shape drop-br bg-fog/80 absolute -start-10 bottom-10 size-24 sm:size-40" />
-                    <div className="hero-photo drop bg-fog relative aspect-[4/5] overflow-hidden shadow-[0_60px_120px_-50px_rgba(9,51,101,0.65)]">
+                    <div className="hero-shape bg-fog/80 absolute -start-8 bottom-10 size-20 rounded-full sm:size-32" />
+                    <div className="hero-photo bg-fog relative aspect-[4/5] overflow-hidden rounded-[2.5rem] shadow-[0_60px_120px_-50px_rgba(9,51,101,0.65)]">
                         <Img src={data.image} alt={t(site.name)} className="size-full scale-110 object-cover object-[50%_30%]" />
                         <div className="from-ink/35 absolute inset-0 bg-gradient-to-t via-transparent to-transparent" />
                     </div>

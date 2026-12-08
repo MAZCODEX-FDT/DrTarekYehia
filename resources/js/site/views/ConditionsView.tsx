@@ -33,8 +33,43 @@ export default function ConditionsView() {
 
     return (
         <>
-            <PageHero data={hero}>
-                <div className="flex max-w-xl items-center gap-3 rounded-full bg-white px-5 py-3 shadow-[0_20px_50px_-30px_rgba(6,24,46,0.4)]">
+            <PageHero
+                data={hero}
+                aside={
+                    <div className="hidden grid-cols-2 gap-2.5 lg:grid">
+                        {areas.map((a) => {
+                            const count = bundle.services.filter((s) => s.area === a.key).length;
+                            const on = area === a.key;
+                            return (
+                                <button
+                                    key={a.key}
+                                    onClick={() => setArea(on ? null : a.key)}
+                                    className={cn(
+                                        'group flex items-center justify-between gap-3 rounded-2xl px-4 py-4 text-start transition-all duration-300',
+                                        on ? 'text-ink bg-white' : 'glass-dark text-white hover:bg-white/15',
+                                    )}
+                                >
+                                    <span>
+                                        <span className="block text-sm font-bold">{a[locale]}</span>
+                                        <span className={cn('mt-0.5 block text-xs', on ? 'text-ink/50' : 'text-white/50')}>
+                                            {count} {u('conditionsIn')}
+                                        </span>
+                                    </span>
+                                    <span
+                                        className={cn(
+                                            'drop grid size-8 shrink-0 place-items-center transition-transform duration-500 group-hover:rotate-12',
+                                            on ? 'bg-grad-deep text-white' : 'bg-white/10',
+                                        )}
+                                    >
+                                        <ArrowUpRight className="size-3.5 rtl:-scale-x-100" />
+                                    </span>
+                                </button>
+                            );
+                        })}
+                    </div>
+                }
+            >
+                <div className="flex max-w-xl items-center gap-3 rounded-full bg-white px-5 py-3 shadow-[0_20px_50px_-30px_rgba(0,0,0,0.6)]">
                     <Search className="text-ink/40 size-5" />
                     <input
                         value={q}
@@ -44,16 +79,16 @@ export default function ConditionsView() {
                     />
                 </div>
             </PageHero>
-            <section className="bg-skyish pb-28">
+            <section className="bg-mist pt-8 pb-20 lg:pt-12 lg:pb-28">
                 <Container>
-                    <div className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 pb-2">
+                    <div className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 pb-2 lg:hidden">
                         {[{ key: null as Area | null, label: u('all') }, ...areas.map((a) => ({ key: a.key as Area | null, label: a[locale] }))].map(
                             (a) => (
                                 <button
                                     key={a.key ?? 'all'}
                                     onClick={() => setArea(a.key)}
                                     className={cn(
-                                        'shrink-0 rounded-full px-5 py-3 text-sm font-semibold transition',
+                                        'shrink-0 rounded-full px-4 py-2.5 text-[0.8rem] font-semibold transition',
                                         area === a.key ? 'bg-ink text-white' : 'text-ink/70 hover:text-ink bg-white',
                                     )}
                                 >
@@ -62,12 +97,12 @@ export default function ConditionsView() {
                             ),
                         )}
                     </div>
-                    <div ref={gridRef} className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                    <div ref={gridRef} className="mt-6 grid gap-4 sm:grid-cols-2 lg:mt-0 lg:grid-cols-3 lg:gap-5">
                         {list.map((s) => (
                             <SiteLink
                                 key={s.slug}
                                 to={`/conditions/${s.slug}`}
-                                className="cd-card group relative flex min-h-[220px] flex-col justify-between overflow-hidden rounded-[1.5rem] bg-white p-6 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_40px_80px_-50px_rgba(6,24,46,0.6)] sm:p-7"
+                                className="cd-card group relative flex flex-col overflow-hidden rounded-[1.5rem] bg-white p-6 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_40px_80px_-50px_rgba(6,24,46,0.6)] sm:p-7"
                             >
                                 <div className="bg-grad-deep absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
                                 <div className="relative flex items-center justify-between">
@@ -76,7 +111,7 @@ export default function ConditionsView() {
                                     </span>
                                     <ArrowUpRight className="text-ink/30 size-5 transition-all duration-500 group-hover:rotate-45 group-hover:text-white rtl:-scale-x-100" />
                                 </div>
-                                <div className="relative">
+                                <div className="relative mt-8">
                                     <h3 className="font-display text-ink text-xl leading-tight transition-colors group-hover:text-white sm:text-2xl">
                                         {t(s.title)}
                                     </h3>

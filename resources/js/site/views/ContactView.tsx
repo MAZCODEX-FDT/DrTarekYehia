@@ -161,7 +161,7 @@ export default function ContactView() {
                                 <Navigation className="size-4" /> {u('directions')}
                             </a>
                         </div>
-                        <div data-reveal className="drop-tl bg-mist min-h-[300px] flex-1 overflow-hidden rounded-[1.75rem] lg:rounded-[2.5rem]">
+                        <div data-reveal className="bg-mist min-h-[300px] flex-1 overflow-hidden rounded-[1.75rem] lg:rounded-[2.5rem]">
                             <iframe
                                 title="map"
                                 src={mapSrc}

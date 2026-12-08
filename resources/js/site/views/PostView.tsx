@@ -41,7 +41,7 @@ export default function PostView({ post }: { post: Post }) {
             </header>
             {post.cover && (
                 <Container className="max-w-5xl">
-                    <div className="drop bg-mist -mt-2 aspect-[16/9] overflow-hidden rounded-[1.75rem] lg:rounded-[2.5rem]">
+                    <div className="bg-mist -mt-2 aspect-[16/9] overflow-hidden rounded-[1.75rem] lg:rounded-[2.5rem]">
                         <Img src={post.cover} alt="" className="size-full object-cover object-top" />
                     </div>
                 </Container>

@@ -51,7 +51,7 @@ export default function Gallery({ data }: { data: Record<string, any> }) {
                     {cols.map((col, ci) => (
                         <div key={ci} className={`gl-col flex flex-col gap-4 sm:gap-6 ${ci === 1 ? 'pt-16' : ''}`}>
                             {col.map((im, i) => (
-                                <figure key={i} className={`overflow-hidden ${(ci + i) % 2 ? 'drop-br' : 'rounded-[2rem]'} bg-mist`}>
+                                <figure key={i} className="bg-mist overflow-hidden rounded-[1.5rem]">
                                     <Img
                                         src={im.src}
                                         alt={t(im.caption)}

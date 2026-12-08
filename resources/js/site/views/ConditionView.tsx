@@ -52,8 +52,8 @@ export default function ConditionView({ service }: { service: Service }) {
                         <p className="text-ink/65 t-lead mt-4 max-w-2xl">{t(service.summary)}</p>
                     </div>
                     <div className="relative mx-auto w-full max-w-md">
-                        <div className="drop-br bg-grad-deep absolute -start-4 -bottom-4 size-full opacity-80" />
-                        <div className="cv-img drop-br relative aspect-square overflow-hidden">
+                        <div className="bg-grad-deep absolute -start-3 -bottom-3 size-full -rotate-3 rounded-[2rem] opacity-80" />
+                        <div className="cv-img relative aspect-square overflow-hidden rounded-[2rem]">
                             <Img src={service.image || areaImage[service.area]} alt="" className="size-full object-cover" />
                         </div>
                     </div>

@@ -50,7 +50,7 @@ export default function Header() {
                     <div
                         className={cn(
                             'flex items-center justify-between gap-4 rounded-full py-2 ps-2 pe-2 transition-all duration-500 sm:ps-3',
-                            scrolled ? 'glass shadow-[0_20px_50px_-30px_rgba(6,24,46,0.45)]' : 'bg-transparent',
+                            scrolled || route.path !== '/' ? 'glass shadow-[0_20px_50px_-30px_rgba(6,24,46,0.45)]' : 'bg-transparent',
                         )}
                     >
                         <SiteLink to="/" className="flex shrink-0 items-center gap-3" aria-label={t(site.name)}>

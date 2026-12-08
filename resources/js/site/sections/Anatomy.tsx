@@ -48,7 +48,7 @@ export default function Anatomy({ data }: { data: Record<string, any> }) {
 
                 <div className="mt-8 grid items-center gap-8 lg:mt-12 lg:grid-cols-[1fr_1fr] lg:gap-12">
                     <div data-reveal className="relative mx-auto w-full max-w-[230px] sm:max-w-[340px] lg:max-w-[480px]">
-                        <div className="drop absolute inset-[6%] bg-white/70" />
+                        <div className="absolute inset-[6%] rounded-full bg-white/70" />
                         <svg viewBox="0 0 400 520" className="relative w-full rtl:-scale-x-100" role="img" aria-label={u('selectArea')}>
                             <defs>
                                 <linearGradient id="headGrad" x1="0" y1="0" x2="1" y2="1">
