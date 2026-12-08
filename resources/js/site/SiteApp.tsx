@@ -3,6 +3,7 @@ import { FloatingActions, MobileDock, Preloader, ScrollProgress, SearchPalette }
 import Footer from './components/Footer';
 import { gsap, prefersReducedMotion } from './components/gsap';
 import Header from './components/Header';
+import Lightbox, { useImageZoom } from './components/Lightbox';
 import SmoothScroll from './components/SmoothScroll';
 import { useSite } from './context';
 import ConditionsView from './views/ConditionsView';
@@ -77,6 +78,8 @@ export default function SiteApp() {
         };
     }, [key]);
 
+    useImageZoom(mainRef, key);
+
     return (
         <div className="site min-h-screen" dir={dir} lang={locale}>
             <SmoothScroll routeKey={key}>
@@ -90,6 +93,7 @@ export default function SiteApp() {
                 <MobileDock />
                 <FloatingActions />
                 <SearchPalette />
+                <Lightbox />
                 <div ref={curtain} className="bg-grad-deep pointer-events-none fixed inset-0 z-[80] hidden" />
             </SmoothScroll>
         </div>

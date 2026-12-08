@@ -1,6 +1,7 @@
-import { ChevronsLeftRight } from 'lucide-react';
+import { ChevronsLeftRight, Maximize2 } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { useSite } from '../context';
+import { openLightbox } from './Lightbox';
 
 /** Drag (or use arrow keys) to reveal the "after" photo over the "before" photo. */
 export default function CompareSlider({ before, after, alt }: { before?: string | null; after?: string | null; alt: string }) {
@@ -22,6 +23,7 @@ export default function CompareSlider({ before, after, alt }: { before?: string 
     return (
         <div
             ref={box}
+            data-no-zoom
             className="bg-fog relative aspect-[4/5] cursor-ew-resize touch-pan-y overflow-hidden select-none"
             onPointerDown={(e) => {
                 dragging.current = true;
@@ -75,6 +77,24 @@ export default function CompareSlider({ before, after, alt }: { before?: string 
                 className="absolute inset-0 size-full cursor-ew-resize opacity-0"
                 style={{ pointerEvents: 'none' }}
             />
+            <button
+                type="button"
+                onPointerDown={(e) => e.stopPropagation()}
+                onClick={() =>
+                    openLightbox(
+                        [
+                            ...(before ? [{ src: asset(before), alt: `${alt} · ${u('before')}` }] : []),
+                            ...(after ? [{ src: asset(after), alt: `${alt} · ${u('after')}` }] : []),
+                        ],
+                        0,
+                    )
+                }
+                aria-label={u('lbView')}
+                title={u('lbView')}
+                className="text-ink absolute end-3 bottom-3 grid size-9 cursor-zoom-in place-items-center rounded-full bg-white/90 shadow-lg backdrop-blur transition hover:scale-105"
+            >
+                <Maximize2 className="size-4" />
+            </button>
         </div>
     );
 }
