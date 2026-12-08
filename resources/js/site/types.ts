@@ -52,4 +52,13 @@ export interface Bundle {
     posts: Post[];
     faqs: { question: L; answer: L }[];
     testimonials: { author: L; quote: L; image?: string | null }[];
+    cases: CaseItem[];
+}
+
+export interface CaseItem {
+    category: string;
+    title: L;
+    caption?: L | null;
+    before_image?: string | null;
+    after_image?: string | null;
 }

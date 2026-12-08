@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\CaseStudy;
 use App\Models\Faq;
 use App\Models\Post;
 use App\Models\Service;
@@ -22,6 +23,7 @@ class CollectionController extends Controller
         'posts' => Post::class,
         'faqs' => Faq::class,
         'testimonials' => Testimonial::class,
+        'cases' => CaseStudy::class,
     ];
 
     private const FIELDS = [
@@ -29,6 +31,7 @@ class CollectionController extends Controller
         'posts' => ['slug', 'title', 'excerpt', 'body', 'cover', 'published_at', 'is_published', 'sort'],
         'faqs' => ['question', 'answer', 'is_published', 'sort'],
         'testimonials' => ['author', 'quote', 'image', 'is_published', 'sort'],
+        'cases' => ['category', 'title', 'caption', 'before_image', 'after_image', 'consent', 'is_published', 'sort'],
     ];
 
     private function model(string $collection): string
@@ -84,7 +87,7 @@ class CollectionController extends Controller
             $request->validate(['slug' => "required|unique:{$table},slug".($id ? ",{$id}" : '')]);
         }
 
-        foreach (['featured', 'is_published'] as $flag) {
+        foreach (['featured', 'is_published', 'consent'] as $flag) {
             if (array_key_exists($flag, $data)) {
                 $data[$flag] = (bool) $data[$flag];
             }

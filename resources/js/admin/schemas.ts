@@ -274,6 +274,19 @@ export const sectionSchemas: Record<string, SectionSchema> = {
         ],
         defaults: { images: [] },
     },
+    before_after: {
+        label: 'Before & after',
+        description:
+            'Category tabs and drag-to-compare sliders. Shows cases from Content › Before & after that are published and have consent confirmed.',
+        fields: [
+            eyebrow,
+            title,
+            { key: 'subtitle', label: 'Subtitle', type: 'i18nTextarea' },
+            { key: 'limit', label: 'How many cases to show (0 = all)', type: 'number' },
+            { key: 'show_link', label: 'Show "See all results" button', type: 'toggle' },
+        ],
+        defaults: { title: { en: 'Real *results*', ar: 'نتائج *حقيقية*' }, limit: 0 },
+    },
     testimonials: {
         label: 'Testimonials',
         description: 'Shows published testimonials from Content › Testimonials.',
@@ -383,6 +396,36 @@ export const collectionSchemas: Record<string, CollectionSchema> = {
             { key: 'sort', label: 'Sort order', type: 'number' },
         ],
         defaults: { is_published: true, sort: 99 },
+    },
+    cases: {
+        label: 'Before & after',
+        singular: 'case',
+        description: 'A case appears on the website only when it is published AND patient consent is confirmed.',
+        titleKey: 'title',
+        subtitle: (i) => `${i.category ?? ''}${i.consent ? '' : ' · consent missing (hidden)'}`,
+        image: 'after_image',
+        fields: [
+            {
+                key: 'category',
+                label: 'Category',
+                type: 'select',
+                options: [
+                    { value: 'rhinoplasty', label: 'Rhinoplasty' },
+                    { value: 'facial', label: 'Face & reconstruction' },
+                    { value: 'ear', label: 'Ear' },
+                    { value: 'neck', label: 'Head & neck' },
+                    { value: 'other', label: 'Other' },
+                ],
+            },
+            { key: 'title', label: 'Title', type: 'i18n' },
+            { key: 'caption', label: 'Short description', type: 'i18nTextarea' },
+            { key: 'before_image', label: 'Before photo', type: 'image' },
+            { key: 'after_image', label: 'After photo (same angle and crop)', type: 'image' },
+            { key: 'consent', label: 'Written patient consent confirmed', type: 'toggle', help: 'Required. Without it the case stays hidden.' },
+            { key: 'is_published', label: 'Published', type: 'toggle' },
+            { key: 'sort', label: 'Sort order', type: 'number' },
+        ],
+        defaults: { category: 'rhinoplasty', consent: false, is_published: true, sort: 99 },
     },
     testimonials: {
         label: 'Testimonials',

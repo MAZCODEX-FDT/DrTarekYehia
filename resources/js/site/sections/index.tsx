@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react';
 import Anatomy from './Anatomy';
+import BeforeAfter from './BeforeAfter';
 import Certificates from './Certificates';
 import Cta from './Cta';
 import Faq from './Faq';
@@ -40,4 +41,5 @@ export const sectionComponents: Record<string, ComponentType<{ data: Record<stri
     rich_text: RichText,
     stats: Stats,
     finder: Finder,
+    before_after: BeforeAfter,
 };

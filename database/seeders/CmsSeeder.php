@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\CaseStudy;
 use App\Models\Faq;
 use App\Models\Menu;
 use App\Models\Page;
@@ -56,6 +57,12 @@ class CmsSeeder extends Seeder
         if (Testimonial::count() === 0) {
             foreach ($this->data('testimonials') as $i => $t) {
                 Testimonial::create([...$t, 'sort' => $i]);
+            }
+        }
+
+        if (CaseStudy::count() === 0) {
+            foreach ($this->data('cases') as $i => $c) {
+                CaseStudy::create([...$c, 'sort' => $i]);
             }
         }
     }

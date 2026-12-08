@@ -7,6 +7,7 @@ import SiteApp from '@/site/SiteApp';
 import type { Bundle, Locale } from '@/site/types';
 import { StrictMode, useCallback, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
+import cases from '../../../database/data/cases.json';
 import faqs from '../../../database/data/faqs.json';
 import menus from '../../../database/data/menus.json';
 import pages from '../../../database/data/pages.json';
@@ -24,6 +25,7 @@ const bundle = {
     posts: [...posts].sort((a, b) => String(b.published_at).localeCompare(String(a.published_at))),
     faqs,
     testimonials,
+    cases,
 } as unknown as Bundle;
 
 const BASE = import.meta.env.BASE_URL; // e.g. "/DrTarekYehia/"

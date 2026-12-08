@@ -394,3 +394,26 @@
 .sbg-white > section {
     background: #fff !important;
 }
+
+/* Every box gets a soft drop shadow plus a hairline ring so its outline reads on tinted backgrounds */
+.site .bg-white[class*='rounded'],
+.site .glass[class*='rounded'],
+.site .cd-card,
+.site .ba-card {
+    box-shadow:
+        0 0 0 1px rgba(6, 24, 46, 0.06),
+        0 2px 4px rgba(6, 24, 46, 0.05),
+        0 18px 40px -18px rgba(6, 24, 46, 0.28);
+}
+.site .bg-white[class*='rounded']:is(a, button):hover,
+.site .cd-card:hover {
+    box-shadow:
+        0 0 0 1px rgba(32, 100, 182, 0.14),
+        0 4px 8px rgba(6, 24, 46, 0.06),
+        0 28px 60px -22px rgba(6, 24, 46, 0.4);
+}
+.site .glass-dark[class*='rounded'] {
+    box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.08),
+        0 18px 40px -18px rgba(0, 0, 0, 0.55);
+}

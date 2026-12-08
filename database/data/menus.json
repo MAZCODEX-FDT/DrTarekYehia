@@ -118,6 +118,13 @@
                 },
                 {
                     "label": {
+                        "en": "Before & after",
+                        "ar": "قبل وبعد"
+                    },
+                    "url": "/results"
+                },
+                {
+                    "label": {
                         "en": "Conditions A to Z",
                         "ar": "الحالات من أ إلى ي"
                     },
@@ -205,6 +212,13 @@
                         "ar": "التقنيات"
                     },
                     "url": "/technology"
+                },
+                {
+                    "label": {
+                        "en": "Before & after",
+                        "ar": "قبل وبعد"
+                    },
+                    "url": "/results"
                 },
                 {
                     "label": {

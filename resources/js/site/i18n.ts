@@ -56,6 +56,12 @@ export const ui = {
         finderMatches: 'Possible matches',
         finderNote: 'This is a guide, not a diagnosis. A consultation gives you a clear answer.',
         clear: 'Clear',
+        before: 'Before',
+        after: 'After',
+        dragCompare: 'Drag to compare',
+        allResults: 'See all results',
+        casesEmpty: 'Before and after results will appear here once patients have approved them.',
+        resultsNote: 'Results vary from person to person. Every photo is shared with the patient’s written consent.',
     },
     ar: {
         menu: 'القائمة',
@@ -112,10 +118,25 @@ export const ui = {
         finderMatches: 'حالات محتملة',
         finderNote: 'هذا دليل وليس تشخيصًا. الاستشارة تمنحك إجابة واضحة.',
         clear: 'مسح',
+        before: 'قبل',
+        after: 'بعد',
+        dragCompare: 'اسحب للمقارنة',
+        allResults: 'شاهد كل النتائج',
+        casesEmpty: 'ستظهر نتائج قبل وبعد هنا بعد موافقة المرضى عليها.',
+        resultsNote: 'تختلف النتائج من شخص لآخر. كل صورة منشورة بموافقة كتابية من المريض.',
     },
 } satisfies Record<Locale, Record<string, string>>;
 
 export type UIKey = keyof (typeof ui)['en'];
+
+/** Before & after categories (keys are stored on each case in the CMS). */
+export const caseCategories: { key: string; en: string; ar: string }[] = [
+    { key: 'rhinoplasty', en: 'Rhinoplasty', ar: 'تجميل الأنف' },
+    { key: 'facial', en: 'Face & reconstruction', ar: 'الوجه والترميم' },
+    { key: 'ear', en: 'Ear', ar: 'الأذن' },
+    { key: 'neck', en: 'Head & neck', ar: 'الرأس والرقبة' },
+    { key: 'other', en: 'Other', ar: 'أخرى' },
+];
 
 export const areas: { key: Area; en: string; ar: string; short: { en: string; ar: string } }[] = [
     { key: 'ear', en: 'Ear', ar: 'الأذن', short: { en: 'Ear', ar: 'الأذن' } },

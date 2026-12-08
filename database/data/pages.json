@@ -406,6 +406,26 @@
                 }
             },
             {
+                "type": "before_after",
+                "hidden": false,
+                "data": {
+                    "eyebrow": {
+                        "en": "Before & after",
+                        "ar": "قبل وبعد"
+                    },
+                    "title": {
+                        "en": "Real *results*",
+                        "ar": "نتائج *حقيقية*"
+                    },
+                    "subtitle": {
+                        "en": "Drag the slider on each photo to compare. Every case is shared with the patient's permission.",
+                        "ar": "اسحب الشريط على كل صورة للمقارنة. كل حالة منشورة بإذن المريض."
+                    },
+                    "limit": 6,
+                    "show_link": true
+                }
+            },
+            {
                 "type": "technology",
                 "data": {
                     "eyebrow": {
@@ -1999,6 +2019,81 @@
                     "text": {
                         "en": "Consultations are by appointment at the Dokki clinic.",
                         "ar": "الاستشارات بموعد مسبق في عيادة الدقي."
+                    },
+                    "button_label": {
+                        "en": "Request an appointment",
+                        "ar": "اطلب موعدًا"
+                    },
+                    "button_url": "/contact"
+                }
+            }
+        ]
+    },
+    {
+        "slug": "results",
+        "title": {
+            "en": "Before & after",
+            "ar": "قبل وبعد"
+        },
+        "seo_title": {
+            "en": "Before & after results | Prof. Dr. Tarek Yehia",
+            "ar": "نتائج قبل وبعد | أ.د. طارق يحيى"
+        },
+        "seo_description": {
+            "en": "Rhinoplasty, facial and reconstructive results, shared with patient consent.",
+            "ar": "نتائج تجميل الأنف والوجه والترميم، منشورة بموافقة المرضى."
+        },
+        "is_published": true,
+        "sections": [
+            {
+                "type": "page_hero",
+                "hidden": false,
+                "data": {
+                    "eyebrow": {
+                        "en": "Before & after",
+                        "ar": "قبل وبعد"
+                    },
+                    "title": {
+                        "en": "Results you can *see*",
+                        "ar": "نتائج يمكنك *رؤيتها*"
+                    },
+                    "subtitle": {
+                        "en": "Browse results by category and drag each photo to compare before and after.",
+                        "ar": "تصفح النتائج حسب الفئة واسحب كل صورة للمقارنة بين قبل وبعد."
+                    }
+                }
+            },
+            {
+                "type": "before_after",
+                "hidden": false,
+                "data": {
+                    "eyebrow": {
+                        "en": "Before & after",
+                        "ar": "قبل وبعد"
+                    },
+                    "title": {
+                        "en": "Real *results*",
+                        "ar": "نتائج *حقيقية*"
+                    },
+                    "subtitle": {
+                        "en": "Drag the slider on each photo to compare. Every case is shared with the patient's permission.",
+                        "ar": "اسحب الشريط على كل صورة للمقارنة. كل حالة منشورة بإذن المريض."
+                    },
+                    "limit": 0,
+                    "show_link": false
+                }
+            },
+            {
+                "type": "cta",
+                "hidden": false,
+                "data": {
+                    "title": {
+                        "en": "Start with a consultation.",
+                        "ar": "ابدأ باستشارة."
+                    },
+                    "text": {
+                        "en": "Every plan begins with an honest conversation about what is possible for you.",
+                        "ar": "كل خطة تبدأ بحديث صريح عما هو ممكن لك."
                     },
                     "button_label": {
                         "en": "Request an appointment",

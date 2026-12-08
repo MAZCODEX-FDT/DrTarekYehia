@@ -26,6 +26,7 @@ import {
     PanelsTopLeft,
     Quote,
     Settings2,
+    SplitSquareHorizontal,
     Stethoscope,
 } from 'lucide-react';
 import AppLogo from './app-logo';
@@ -47,6 +48,7 @@ const groups: { label: string; items: (NavItem & { badgeKey?: string })[] }[] = 
             { title: 'Articles', url: '/admin/c/posts', icon: Newspaper },
             { title: 'FAQs', url: '/admin/c/faqs', icon: HelpCircle },
             { title: 'Testimonials', url: '/admin/c/testimonials', icon: Quote },
+            { title: 'Before & after', url: '/admin/c/cases', icon: SplitSquareHorizontal },
             { title: 'Media library', url: '/admin/media', icon: Images },
         ],
     },

@@ -21,7 +21,7 @@ class DashboardTest extends TestCase
         $this->seed(CmsSeeder::class);
         $this->actingAs(User::factory()->create());
 
-        foreach (['/admin', '/admin/pages', '/admin/pages/1/edit', '/admin/menus', '/admin/settings/site', '/admin/settings/header', '/admin/settings/footer', '/admin/c/services', '/admin/c/posts', '/admin/c/faqs', '/admin/c/testimonials', '/admin/media', '/admin/messages'] as $url) {
+        foreach (['/admin', '/admin/pages', '/admin/pages/1/edit', '/admin/menus', '/admin/settings/site', '/admin/settings/header', '/admin/settings/footer', '/admin/c/services', '/admin/c/posts', '/admin/c/faqs', '/admin/c/testimonials', '/admin/c/cases', '/admin/media', '/admin/messages'] as $url) {
             $this->get($url)->assertOk();
         }
     }
