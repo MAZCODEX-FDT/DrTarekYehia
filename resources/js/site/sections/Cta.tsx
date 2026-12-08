@@ -13,7 +13,6 @@ export default function Cta({ data }: { data: Record<string, any> }) {
             if (prefersReducedMotion()) return;
             gsap.from('.cta-card', {
                 scale: 0.92,
-                borderRadius: '6rem',
                 ease: 'none',
                 scrollTrigger: { trigger: ref.current, start: 'top bottom', end: 'top 30%', scrub: true },
             });
@@ -24,8 +23,8 @@ export default function Cta({ data }: { data: Record<string, any> }) {
     return (
         <section ref={ref} className="bg-mist px-3 pb-3 sm:px-5 sm:pb-5">
             <div className="cta-card bg-grad-deep relative overflow-hidden rounded-[1.75rem] py-24 text-white sm:py-32 lg:rounded-[2.5rem]">
-                <div className="cta-blob drop absolute -end-20 -top-24 size-[26rem] bg-white/15" />
-                <div className="cta-blob drop-br bg-navy/25 absolute -start-16 -bottom-32 size-[22rem]" />
+                <div className="cta-blob absolute -end-20 -top-24 size-[26rem] rounded-full bg-white/15 blur-2xl" />
+                <div className="cta-blob bg-navy/25 absolute -start-16 -bottom-32 size-[22rem] rounded-full blur-2xl" />
                 <Container className="relative text-center">
                     <h2 className="font-display t-h1 mx-auto max-w-4xl">
                         <Rich text={t(data.title)} />

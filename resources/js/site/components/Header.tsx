@@ -193,25 +193,12 @@ function MobileMenu({ open, onClose, items }: { open: boolean; onClose: () => vo
                         <X className="size-5" />
                     </button>
                 </div>
-                <nav className="mt-10 flex flex-1 flex-col gap-2 overflow-y-auto" data-lenis-prevent>
+                <nav className="-me-2 mt-6 flex min-h-0 flex-1 flex-col overflow-y-auto pe-2" data-lenis-prevent>
                     {[{ label: { en: 'Home', ar: 'الرئيسية' }, url: '/' }, ...items].map((item, i) => (
-                        <div key={i} className="overflow-hidden">
-                            <SiteLink to={item.url || '#'} onClick={onClose} className="mm-link font-display block py-1 text-[2rem] leading-tight">
-                                {t(item.label)}
-                            </SiteLink>
-                            {item.children && (
-                                <div className="mm-link mt-2 mb-4 flex flex-wrap gap-2">
-                                    {item.children.map((c, j) => (
-                                        <SiteLink key={j} to={c.url} onClick={onClose} className="rounded-full bg-white/10 px-4 py-2 text-sm">
-                                            {t(c.label)}
-                                        </SiteLink>
-                                    ))}
-                                </div>
-                            )}
-                        </div>
+                        <MobileItem key={i} item={item} onClose={onClose} />
                     ))}
                 </nav>
-                <div className="mm-foot flex flex-col gap-3 border-t border-white/10 pt-6 text-sm text-white/70">
+                <div className="mm-foot mt-4 flex shrink-0 flex-col gap-2 border-t border-white/10 pt-6 text-sm text-white/70">
                     {site.phone && (
                         <a href={`tel:${site.phone}`} className="text-xl font-semibold text-white" dir="ltr">
                             {site.phone}
@@ -220,6 +207,45 @@ function MobileMenu({ open, onClose, items }: { open: boolean; onClose: () => vo
                     <span>{t(site.address)}</span>
                 </div>
             </div>
+        </div>
+    );
+}
+
+function MobileItem({ item, onClose }: { item: MenuItem; onClose: () => void }) {
+    const { t } = useSite();
+    const [expanded, setExpanded] = useState(false);
+    const kids = item.children ?? [];
+    return (
+        <div className="shrink-0 border-b border-white/10">
+            <div className="mm-link flex items-center justify-between gap-3">
+                <SiteLink to={item.url || '#'} onClick={onClose} className="font-display block py-3 text-[1.6rem] leading-[1.2]">
+                    {t(item.label)}
+                </SiteLink>
+                {kids.length > 0 && (
+                    <button
+                        type="button"
+                        onClick={() => setExpanded((v) => !v)}
+                        aria-expanded={expanded}
+                        aria-label={t(item.label)}
+                        className="grid size-10 shrink-0 place-items-center rounded-full bg-white/10"
+                    >
+                        <ChevronDown className={cn('size-4 transition-transform duration-300', expanded && 'rotate-180')} />
+                    </button>
+                )}
+            </div>
+            {kids.length > 0 && (
+                <div className={cn('grid transition-[grid-template-rows] duration-300 ease-out', expanded ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]')}>
+                    <div className="overflow-hidden">
+                        <div className="flex flex-wrap gap-2 pt-1 pb-4">
+                            {kids.map((c, j) => (
+                                <SiteLink key={j} to={c.url} onClick={onClose} className="rounded-full bg-white/10 px-4 py-2 text-sm">
+                                    {t(c.label)}
+                                </SiteLink>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            )}
         </div>
     );
 }

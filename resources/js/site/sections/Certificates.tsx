@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { Container, Eyebrow, Img, RevealHeading, useReveal } from '../components/primitives';
+import { Container, Eyebrow, Img, Rail, RevealHeading, useReveal } from '../components/primitives';
 import { useSite } from '../context';
 
 export default function Certificates({ data }: { data: Record<string, any> }) {
@@ -12,7 +12,7 @@ export default function Certificates({ data }: { data: Record<string, any> }) {
             <Container>
                 <Eyebrow light>{t(data.eyebrow)}</Eyebrow>
                 <RevealHeading text={t(data.title)} className="t-h2 mt-4" />
-                <div className="mt-8 grid gap-6 md:grid-cols-3 lg:mt-12">
+                <Rail className="mt-8 lg:mt-12" grid="md:grid-cols-3" item="w-[72%] sm:w-[45%]">
                     {images.map((im, i) => (
                         <a
                             key={i}
@@ -33,7 +33,7 @@ export default function Certificates({ data }: { data: Record<string, any> }) {
                             <p className="mt-4 text-sm font-semibold text-white/70">{t(im.caption)}</p>
                         </a>
                     ))}
-                </div>
+                </Rail>
             </Container>
         </section>
     );

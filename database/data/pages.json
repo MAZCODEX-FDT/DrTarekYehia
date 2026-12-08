@@ -2068,16 +2068,16 @@
                 "hidden": false,
                 "data": {
                     "eyebrow": {
-                        "en": "Before & after",
-                        "ar": "قبل وبعد"
+                        "en": "",
+                        "ar": ""
                     },
                     "title": {
-                        "en": "Real *results*",
-                        "ar": "نتائج *حقيقية*"
+                        "en": "",
+                        "ar": ""
                     },
                     "subtitle": {
-                        "en": "Drag the slider on each photo to compare. Every case is shared with the patient's permission.",
-                        "ar": "اسحب الشريط على كل صورة للمقارنة. كل حالة منشورة بإذن المريض."
+                        "en": "",
+                        "ar": ""
                     },
                     "limit": 0,
                     "show_link": false

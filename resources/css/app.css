@@ -352,19 +352,15 @@
 .bg-aqua {
     background:
         radial-gradient(70% 60% at 0% 0%, rgba(0, 151, 169, 0.16) 0%, transparent 70%),
-        radial-gradient(60% 60% at 100% 100%, rgba(113, 197, 232, 0.22) 0%, transparent 70%),
-        #eaf6f8;
+        radial-gradient(60% 60% at 100% 100%, rgba(113, 197, 232, 0.22) 0%, transparent 70%), #eaf6f8;
 }
 .bg-skyish {
-    background:
-        radial-gradient(80% 70% at 100% 0%, rgba(113, 197, 232, 0.35) 0%, transparent 65%),
-        linear-gradient(180deg, #e6f4fb 0%, #d8edf7 100%);
+    background: radial-gradient(80% 70% at 100% 0%, rgba(113, 197, 232, 0.35) 0%, transparent 65%), linear-gradient(180deg, #e6f4fb 0%, #d8edf7 100%);
 }
 .bg-navy-grad {
     background:
         radial-gradient(70% 120% at 100% 0%, rgba(0, 151, 169, 0.55) 0%, transparent 60%),
-        radial-gradient(60% 100% at 0% 100%, rgba(113, 197, 232, 0.3) 0%, transparent 60%),
-        linear-gradient(135deg, #004c97 0%, #003a75 100%);
+        radial-gradient(60% 100% at 0% 100%, rgba(113, 197, 232, 0.3) 0%, transparent 60%), linear-gradient(135deg, #004c97 0%, #003a75 100%);
 }
 .pattern-dots {
     position: relative;
@@ -387,13 +383,11 @@
 .sbg-aqua > section {
     background:
         radial-gradient(70% 60% at 0% 0%, rgba(0, 151, 169, 0.16) 0%, transparent 70%),
-        radial-gradient(60% 60% at 100% 100%, rgba(113, 197, 232, 0.22) 0%, transparent 70%),
-        #eaf6f8 !important;
+        radial-gradient(60% 60% at 100% 100%, rgba(113, 197, 232, 0.22) 0%, transparent 70%), #eaf6f8 !important;
 }
 .sbg-sky > section {
     background:
-        radial-gradient(80% 70% at 100% 0%, rgba(113, 197, 232, 0.35) 0%, transparent 65%),
-        linear-gradient(180deg, #e6f4fb 0%, #d8edf7 100%) !important;
+        radial-gradient(80% 70% at 100% 0%, rgba(113, 197, 232, 0.35) 0%, transparent 65%), linear-gradient(180deg, #e6f4fb 0%, #d8edf7 100%) !important;
 }
 .sbg-white > section {
     background: #fff !important;
@@ -420,4 +414,10 @@
     box-shadow:
         0 0 0 1px rgba(255, 255, 255, 0.08),
         0 18px 40px -18px rgba(0, 0, 0, 0.55);
+}
+
+/* Accent words on dark bands need a light gradient to stay readable */
+.site .text-white em.accent,
+.site .text-white em.accent * {
+    background-image: linear-gradient(135deg, #b8eef5 0%, #71c5e8 100%);
 }

@@ -30,13 +30,28 @@ export default function BeforeAfter({ data }: { data: Record<string, any> }) {
         { scope: listRef, dependencies: [cat], revertOnUpdate: true },
     );
 
+    const cards = list.map((c, i) => (
+        <figure key={`${c.category}-${i}`} className="ba-card h-full overflow-hidden rounded-[1.5rem] bg-white p-2">
+            <div className="overflow-hidden rounded-[1.1rem]">
+                <CompareSlider before={c.before_image} after={c.after_image} alt={t(c.title)} />
+            </div>
+            <figcaption className="p-4">
+                <span className="text-brand text-[0.65rem] font-bold tracking-[0.16em] uppercase rtl:tracking-normal">
+                    {caseCategories.find((x) => x.key === c.category)?.[locale]}
+                </span>
+                <p className="text-ink mt-1 text-[0.95rem] font-bold">{t(c.title)}</p>
+                {c.caption && t(c.caption) && <p className="text-ink/55 mt-1 text-sm">{t(c.caption)}</p>}
+            </figcaption>
+        </figure>
+    ));
+
     return (
-        <section ref={ref} className="sec bg-skyish relative overflow-hidden">
+        <section ref={ref} className={cn('bg-skyish relative overflow-hidden', t(data.title) ? 'sec' : 'pt-8 pb-16 sm:pb-24')}>
             <Container>
                 <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
                     <div className="max-w-2xl">
-                        <Eyebrow>{t(data.eyebrow)}</Eyebrow>
-                        <RevealHeading text={t(data.title)} className="text-ink t-h2 mt-4" />
+                        {t(data.eyebrow) && <Eyebrow>{t(data.eyebrow)}</Eyebrow>}
+                        {t(data.title) && <RevealHeading text={t(data.title)} className="text-ink t-h2 mt-4" />}
                         {t(data.subtitle) && (
                             <p data-reveal className="text-ink/60 t-lead mt-4">
                                 {t(data.subtitle)}
@@ -80,23 +95,12 @@ export default function BeforeAfter({ data }: { data: Record<string, any> }) {
                             </span>
                             <p className="text-ink/60 max-w-md text-sm">{u('casesEmpty')}</p>
                         </div>
-                    ) : (
+                    ) : limit > 0 ? (
                         <Rail grid="md:grid-cols-2 lg:grid-cols-3" item="w-[86%] sm:w-[60%]">
-                            {list.map((c, i) => (
-                                <figure key={`${c.category}-${i}`} className="ba-card h-full overflow-hidden rounded-[1.5rem] bg-white p-2">
-                                    <div className="overflow-hidden rounded-[1.1rem]">
-                                        <CompareSlider before={c.before_image} after={c.after_image} alt={t(c.title)} />
-                                    </div>
-                                    <figcaption className="p-4">
-                                        <span className="text-brand text-[0.65rem] font-bold tracking-[0.16em] uppercase rtl:tracking-normal">
-                                            {caseCategories.find((x) => x.key === c.category)?.[locale]}
-                                        </span>
-                                        <p className="text-ink mt-1 text-[0.95rem] font-bold">{t(c.title)}</p>
-                                        {c.caption && t(c.caption) && <p className="text-ink/55 mt-1 text-sm">{t(c.caption)}</p>}
-                                    </figcaption>
-                                </figure>
-                            ))}
+                            {cards}
                         </Rail>
+                    ) : (
+                        <div className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">{cards}</div>
                     )}
                 </div>
                 <p data-reveal className="text-ink/45 mt-6 flex items-center gap-2 text-xs">
