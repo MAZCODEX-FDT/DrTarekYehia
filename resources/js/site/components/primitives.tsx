@@ -1,7 +1,7 @@
 import Magnet from '@/components/reactbits/Magnet';
 import { cn } from '@/lib/utils';
 import { ArrowUpRight } from 'lucide-react';
-import { Fragment, useRef, type AnchorHTMLAttributes, type ReactNode } from 'react';
+import { Children, Fragment, useRef, type AnchorHTMLAttributes, type ReactNode } from 'react';
 import { isExternal, useSite } from '../context';
 import { gsap, prefersReducedMotion, ScrollTrigger, SplitText, useGSAP } from './gsap';
 
@@ -71,7 +71,7 @@ export function Button({ to, children, variant = 'primary', className, icon, mag
         <SiteLink
             to={to}
             className={cn(
-                'group relative inline-flex items-center gap-3 overflow-hidden rounded-full py-2 ps-6 pe-2 text-[0.95rem] font-semibold transition-colors duration-300',
+                'group relative inline-flex items-center gap-2.5 overflow-hidden rounded-full py-1.5 ps-5 pe-1.5 text-sm font-semibold transition-colors duration-300',
                 styles,
                 className,
             )}
@@ -79,11 +79,11 @@ export function Button({ to, children, variant = 'primary', className, icon, mag
             <span className="relative z-10">{children}</span>
             <span
                 className={cn(
-                    'relative z-10 grid size-10 place-items-center rounded-full transition-transform duration-500 group-hover:rotate-45 rtl:-scale-x-100 rtl:group-hover:-rotate-45',
+                    'relative z-10 grid size-8 place-items-center rounded-full transition-transform duration-500 group-hover:rotate-45 rtl:-scale-x-100 rtl:group-hover:-rotate-45',
                     variant === 'primary' || variant === 'dark' || variant === 'outline-light' ? 'bg-white/15' : 'bg-ink text-white',
                 )}
             >
-                {icon ?? <ArrowUpRight className="size-4" />}
+                {icon ?? <ArrowUpRight className="size-3.5" />}
             </span>
         </SiteLink>
     );
@@ -115,7 +115,7 @@ export function RevealHeading({ text, as: Tag = 'h2', className }: { text: strin
         { scope: ref, dependencies: [text] },
     );
     return (
-        <Tag ref={ref} className={cn('font-display text-balance', className, 'leading-[1.04] rtl:leading-[1.35]')}>
+        <Tag ref={ref} className={cn('font-display text-balance', className, '')}>
             <Rich text={text} />
         </Tag>
     );
@@ -150,6 +150,52 @@ export function Img({ src, alt = '', className }: { src?: string | null; alt?: s
 
 export function Container({ children, className }: { children: ReactNode; className?: string }) {
     return <div className={cn('mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12', className)}>{children}</div>;
+}
+
+/**
+ * Mobile-first rail: a swipeable, snapping row with a progress bar on phones,
+ * which turns into a normal grid from `md` up (pass the grid columns in `grid`).
+ */
+export function Rail({
+    children,
+    grid = 'md:grid-cols-2 lg:grid-cols-3',
+    className,
+    item,
+}: {
+    children: ReactNode;
+    grid?: string;
+    className?: string;
+    item?: string;
+}) {
+    const bar = useRef<HTMLDivElement>(null);
+    return (
+        <div className={className}>
+            <div
+                onScroll={(e) => {
+                    const el = e.currentTarget;
+                    const max = el.scrollWidth - el.clientWidth;
+                    const p = max > 0 ? Math.abs(el.scrollLeft) / max : 0;
+                    if (bar.current) bar.current.style.transform = `scaleX(${0.18 + p * 0.82})`;
+                }}
+                className={cn(
+                    'no-scrollbar -mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain px-5 pb-1 sm:-mx-8 sm:gap-4 sm:px-8',
+                    'md:mx-0 md:grid md:snap-none md:gap-5 md:overflow-visible md:px-0',
+                    grid,
+                )}
+            >
+                {Children.map(children, (child) =>
+                    child ? <div className={cn('w-[82%] shrink-0 snap-start sm:w-[58%] md:w-auto', item)}>{child}</div> : null,
+                )}
+            </div>
+            <div className="bg-ink/10 mx-auto mt-5 h-[3px] w-20 overflow-hidden rounded-full md:hidden">
+                <div
+                    ref={bar}
+                    className="bg-grad h-full origin-left transition-transform duration-200 rtl:origin-right"
+                    style={{ transform: 'scaleX(0.18)' }}
+                />
+            </div>
+        </div>
+    );
 }
 
 export { ScrollTrigger };

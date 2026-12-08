@@ -73,6 +73,46 @@ export const sectionSchemas: Record<string, SectionSchema> = {
         fields: [eyebrow, { key: 'text', label: 'Statement', type: 'i18nTextarea' }, { key: 'signature', label: 'Signature', type: 'i18n' }],
         defaults: {},
     },
+    stats: {
+        label: 'Counters',
+        description: 'Big numbers that count up on scroll.',
+        fields: [
+            eyebrow,
+            {
+                key: 'items',
+                label: 'Figures',
+                type: 'repeater',
+                itemLabel: 'label',
+                fields: [
+                    { key: 'value', label: 'Number', type: 'number' },
+                    { key: 'prefix', label: 'Before the number', type: 'text', placeholder: '' },
+                    { key: 'suffix', label: 'After the number', type: 'text', placeholder: '+' },
+                    { key: 'label', label: 'Label', type: 'i18n' },
+                ],
+            },
+        ],
+        defaults: { items: [] },
+    },
+    finder: {
+        label: 'Symptom finder',
+        description: 'Visitors tap symptoms and see matching conditions.',
+        fields: [
+            eyebrow,
+            title,
+            { key: 'subtitle', label: 'Subtitle', type: 'i18nTextarea' },
+            {
+                key: 'items',
+                label: 'Symptoms',
+                type: 'repeater',
+                itemLabel: 'label',
+                fields: [
+                    { key: 'label', label: 'Symptom', type: 'i18n' },
+                    { key: 'slugs', label: 'Condition slugs', type: 'text', help: 'Comma-separated, e.g. hearing-loss, tinnitus' },
+                ],
+            },
+        ],
+        defaults: { title: { en: 'What are you *feeling*?', ar: 'بماذا *تشعر*؟' }, items: [] },
+    },
     anatomy: {
         label: 'Anatomy explorer',
         description: 'Interactive head drawing. Lists published conditions by area automatically.',

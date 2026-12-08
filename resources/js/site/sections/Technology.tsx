@@ -1,7 +1,7 @@
 import SpotlightCard from '@/components/reactbits/SpotlightCard';
 import { useRef } from 'react';
 import { gsap, prefersReducedMotion, useGSAP } from '../components/gsap';
-import { Container, Eyebrow, Img, RevealHeading, useReveal } from '../components/primitives';
+import { Container, Eyebrow, Img, Rail, RevealHeading, useReveal } from '../components/primitives';
 import { useSite } from '../context';
 
 export default function Technology({ data }: { data: Record<string, any> }) {
@@ -36,33 +36,33 @@ export default function Technology({ data }: { data: Record<string, any> }) {
                 <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-end">
                     <div>
                         <Eyebrow light>{t(data.eyebrow)}</Eyebrow>
-                        <RevealHeading text={t(data.title)} className="mt-5 text-[clamp(2.6rem,5.4vw,5rem)]" />
+                        <RevealHeading text={t(data.title)} className="t-h2 mt-4" />
                     </div>
-                    <p data-reveal className="max-w-md text-lg text-white/60">
+                    <p data-reveal className="t-lead max-w-md text-white/60">
                         {t(data.text)}
                     </p>
                 </div>
-                <div className="tech-media relative mt-16 aspect-[16/8] overflow-hidden rounded-[2rem]">
+                <div className="tech-media relative mt-8 aspect-[4/3] overflow-hidden rounded-[2rem] sm:aspect-[16/8] lg:mt-12">
                     <Img src={data.image} alt="" className="size-full object-cover" />
                     <div className="from-ink/80 via-ink/10 absolute inset-0 bg-gradient-to-t to-transparent" />
                 </div>
-                <div className="relative -mt-24 grid gap-4 px-2 sm:grid-cols-2 lg:-mt-32 lg:grid-cols-4 lg:px-8">
+                <Rail className="relative mt-5 md:-mt-24 md:px-2 lg:-mt-32 lg:px-8" grid="md:grid-cols-2 lg:grid-cols-4">
                     {items.map((item, i) => (
-                        <div key={i} data-reveal data-reveal-delay={i * 0.08}>
+                        <div key={i} data-reveal data-reveal-delay={i * 0.08} className="h-full">
                             <SpotlightCard
                                 theme="dark"
                                 spotlightColor="rgba(109, 204, 195, 0.35)"
                                 className="!bg-navy/70 h-full !rounded-[1.75rem] backdrop-blur-xl"
                             >
-                                <div className="p-6">
+                                <div className="p-5 sm:p-6">
                                     <span className="text-teal text-xs font-bold">0{i + 1}</span>
-                                    <h3 className="mt-6 text-lg leading-snug font-bold">{t(item.title)}</h3>
+                                    <h3 className="mt-4 text-base leading-snug font-bold">{t(item.title)}</h3>
                                     <p className="mt-3 text-sm leading-relaxed text-white/60">{t(item.text)}</p>
                                 </div>
                             </SpotlightCard>
                         </div>
                     ))}
-                </div>
+                </Rail>
             </Container>
         </section>
     );

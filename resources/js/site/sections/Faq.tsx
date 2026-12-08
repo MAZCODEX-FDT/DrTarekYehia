@@ -12,11 +12,11 @@ export default function Faq({ data }: { data: Record<string, any> }) {
     const items = bundle.faqs;
     if (!items.length) return null;
     return (
-        <section ref={ref} className="bg-white py-28 lg:py-36">
+        <section ref={ref} className="sec bg-white">
             <Container className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
                 <div>
                     <Eyebrow>{t(data.eyebrow)}</Eyebrow>
-                    <RevealHeading text={t(data.title)} className="text-ink mt-5 text-[clamp(2.4rem,4.4vw,4rem)]" />
+                    <RevealHeading text={t(data.title)} className="text-ink t-h2 mt-4" />
                 </div>
                 <div className="divide-ink/10 border-ink/10 divide-y border-y">
                     {items.map((f, i) => {
@@ -25,13 +25,13 @@ export default function Faq({ data }: { data: Record<string, any> }) {
                             <div key={i} data-reveal data-reveal-y="20">
                                 <button
                                     onClick={() => setOpen(isOpen ? null : i)}
-                                    className="flex w-full items-center justify-between gap-6 py-6 text-start"
+                                    className="flex w-full items-center justify-between gap-4 py-4 text-start sm:py-5"
                                     aria-expanded={isOpen}
                                 >
-                                    <span className="text-ink text-lg font-bold sm:text-xl">{t(f.question)}</span>
+                                    <span className="text-ink text-[0.95rem] font-bold sm:text-lg">{t(f.question)}</span>
                                     <span
                                         className={cn(
-                                            'grid size-10 shrink-0 place-items-center rounded-full transition-all duration-500',
+                                            'grid size-8 shrink-0 place-items-center rounded-full transition-all duration-500',
                                             isOpen ? 'bg-grad-deep rotate-45 text-white' : 'bg-mist text-ink',
                                         )}
                                     >
@@ -45,7 +45,7 @@ export default function Faq({ data }: { data: Record<string, any> }) {
                                     )}
                                 >
                                     <div className="overflow-hidden">
-                                        <p className="text-ink/60 max-w-2xl pb-6 text-lg leading-relaxed">{t(f.answer)}</p>
+                                        <p className="text-ink/60 max-w-2xl pb-5 text-sm leading-relaxed sm:text-base">{t(f.answer)}</p>
                                     </div>
                                 </div>
                             </div>

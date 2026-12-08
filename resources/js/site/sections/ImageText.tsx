@@ -16,7 +16,7 @@ export default function ImageText({ data }: { data: Record<string, any> }) {
     );
     const paragraphs = t(data.text).split(/\n+/).filter(Boolean);
     return (
-        <section ref={ref} className="bg-white py-28 lg:py-36">
+        <section ref={ref} className="sec bg-white">
             <Container className={`grid items-center gap-14 lg:grid-cols-2 ${data.reverse ? 'lg:[&>*:first-child]:order-2' : ''}`}>
                 <div className="relative">
                     <div className="drop-br bg-mist absolute -start-6 -bottom-6 size-2/3" />
@@ -26,8 +26,8 @@ export default function ImageText({ data }: { data: Record<string, any> }) {
                 </div>
                 <div>
                     <Eyebrow>{t(data.eyebrow)}</Eyebrow>
-                    <RevealHeading text={t(data.title)} className="text-ink mt-5 text-[clamp(2.4rem,4.4vw,4rem)]" />
-                    <div className="prose-site text-ink/65 mt-8 text-lg">
+                    <RevealHeading text={t(data.title)} className="text-ink t-h2 mt-4" />
+                    <div className="prose-site text-ink/65 t-lead mt-8">
                         {paragraphs.map((p, i) => (
                             <p key={i} data-reveal data-reveal-y="20">
                                 {p}

@@ -40,7 +40,7 @@ export default function ConditionsView() {
                         value={q}
                         onChange={(e) => setQ(e.target.value)}
                         placeholder={u('search')}
-                        className="placeholder:text-ink/35 w-full bg-transparent text-lg outline-none"
+                        className="placeholder:text-ink/35 t-lead w-full bg-transparent outline-none"
                     />
                 </div>
             </PageHero>
@@ -80,7 +80,7 @@ export default function ConditionsView() {
                                     <ArrowUpRight className="text-ink/30 size-5 transition-all duration-500 group-hover:rotate-45 group-hover:text-white rtl:-scale-x-100" />
                                 </div>
                                 <div className="relative">
-                                    <h3 className="font-display text-ink text-3xl leading-tight transition-colors group-hover:text-white">
+                                    <h3 className="font-display text-ink text-xl leading-tight transition-colors group-hover:text-white sm:text-2xl">
                                         {t(s.title)}
                                     </h3>
                                     <p className="text-ink/60 mt-3 line-clamp-3 transition-colors group-hover:text-white/85">{t(s.summary)}</p>
@@ -88,7 +88,7 @@ export default function ConditionsView() {
                             </SiteLink>
                         ))}
                     </div>
-                    {list.length === 0 && <p className="text-ink/50 mt-16 text-center text-lg">{u('noResults')}</p>}
+                    {list.length === 0 && <p className="text-ink/50 t-lead mt-10 text-center lg:mt-14">{u('noResults')}</p>}
                 </Container>
             </section>
         </>

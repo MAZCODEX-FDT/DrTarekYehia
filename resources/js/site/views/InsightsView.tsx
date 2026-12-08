@@ -24,7 +24,7 @@ export default function InsightsView() {
                         <SiteLink
                             to={`/insights/${first.slug}`}
                             data-reveal
-                            className="group grid overflow-hidden rounded-[2.5rem] bg-white lg:grid-cols-2"
+                            className="group grid overflow-hidden rounded-[1.75rem] bg-white lg:grid-cols-2 lg:rounded-[2.5rem]"
                         >
                             <div className="relative min-h-[320px] overflow-hidden">
                                 <Img
@@ -35,15 +35,20 @@ export default function InsightsView() {
                             </div>
                             <div className="flex flex-col justify-center p-8 sm:p-14">
                                 <p className="text-brand text-sm font-semibold">{formatDate(first.published_at, locale)}</p>
-                                <h2 className="font-display text-ink mt-4 text-[clamp(2rem,3.6vw,3.4rem)] leading-tight">{t(first.title)}</h2>
-                                <p className="text-ink/60 mt-4 text-lg">{t(first.excerpt)}</p>
+                                <h2 className="font-display text-ink t-h3 mt-4 leading-tight">{t(first.title)}</h2>
+                                <p className="text-ink/60 t-lead mt-4">{t(first.excerpt)}</p>
                                 <ArrowUpRight className="text-ink mt-8 size-6 transition-transform duration-500 group-hover:rotate-45 rtl:-scale-x-100" />
                             </div>
                         </SiteLink>
                     )}
                     <div className="mt-6 grid gap-6 md:grid-cols-2">
                         {rest.map((p) => (
-                            <SiteLink key={p.slug} to={`/insights/${p.slug}`} data-reveal className="group overflow-hidden rounded-[2.5rem] bg-white">
+                            <SiteLink
+                                key={p.slug}
+                                to={`/insights/${p.slug}`}
+                                data-reveal
+                                className="group overflow-hidden rounded-[1.75rem] bg-white lg:rounded-[2.5rem]"
+                            >
                                 <div className="aspect-[16/9] overflow-hidden">
                                     <Img
                                         src={p.cover}
@@ -53,7 +58,7 @@ export default function InsightsView() {
                                 </div>
                                 <div className="p-8">
                                     <p className="text-brand text-sm font-semibold">{formatDate(p.published_at, locale)}</p>
-                                    <h3 className="font-display text-ink mt-3 text-3xl leading-tight">{t(p.title)}</h3>
+                                    <h3 className="font-display text-ink mt-3 text-xl leading-tight sm:text-2xl">{t(p.title)}</h3>
                                     <p className="text-ink/60 mt-3 line-clamp-2">{t(p.excerpt)}</p>
                                 </div>
                             </SiteLink>

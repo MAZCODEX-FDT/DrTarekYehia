@@ -28,13 +28,13 @@ export default function Gallery({ data }: { data: Record<string, any> }) {
     const site = bundle.settings.site ?? {};
 
     return (
-        <section ref={ref} className="overflow-hidden bg-white py-28 lg:py-36">
+        <section ref={ref} className="sec overflow-hidden bg-white">
             <Container className="grid gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
                 <div>
                     <Eyebrow>{t(data.eyebrow)}</Eyebrow>
-                    <RevealHeading text={t(data.title)} className="text-ink mt-5 text-[clamp(2.4rem,4.6vw,4.2rem)]" />
+                    <RevealHeading text={t(data.title)} className="text-ink t-h2 mt-4" />
                     {t(data.text) && (
-                        <p data-reveal className="text-ink/60 mt-6 max-w-md text-lg leading-relaxed">
+                        <p data-reveal className="text-ink/60 t-lead mt-6 max-w-md leading-relaxed">
                             {t(data.text)}
                         </p>
                     )}

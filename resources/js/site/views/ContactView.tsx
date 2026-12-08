@@ -40,10 +40,10 @@ export default function ContactView() {
             <PageHero data={hero} />
             <section className="bg-[#f6f8fa] pb-28">
                 <Container className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
-                    <div data-reveal className="rounded-[2.5rem] bg-white p-8 sm:p-12">
-                        <h2 className="font-display text-ink text-4xl">{u('contactForm')}</h2>
+                    <div data-reveal className="rounded-[1.75rem] bg-white p-6 sm:p-10 lg:rounded-[2.5rem]">
+                        <h2 className="font-display text-ink text-2xl sm:text-3xl">{u('contactForm')}</h2>
                         {state === 'sent' ? (
-                            <div className="bg-grad-deep mt-8 rounded-[2rem] p-8 text-lg text-white">{u('sent')}</div>
+                            <div className="bg-grad-deep t-lead mt-8 rounded-[2rem] p-8 text-white">{u('sent')}</div>
                         ) : mode === 'static' ? (
                             <div className="mt-8 space-y-4">
                                 <p className="bg-mist text-ink/70 rounded-2xl p-5">{u('previewNotice')}</p>
@@ -128,15 +128,15 @@ export default function ContactView() {
                         )}
                     </div>
                     <div className="flex flex-col gap-6">
-                        <div data-reveal className="bg-ink rounded-[2.5rem] p-8 text-white sm:p-10">
+                        <div data-reveal className="bg-ink rounded-[1.75rem] p-8 text-white sm:p-10 lg:rounded-[2.5rem]">
                             <ul className="space-y-6">
                                 <li className="flex gap-4">
                                     <MapPin className="text-teal size-5 shrink-0" />
-                                    <span className="text-lg">{t(site.address)}</span>
+                                    <span className="t-lead">{t(site.address)}</span>
                                 </li>
                                 <li className="flex gap-4">
                                     <Phone className="text-teal size-5 shrink-0" />
-                                    <a href={`tel:${site.phone}`} dir="ltr" className="text-lg">
+                                    <a href={`tel:${site.phone}`} dir="ltr" className="t-lead">
                                         {site.phone}
                                     </a>
                                 </li>
@@ -161,7 +161,7 @@ export default function ContactView() {
                                 <Navigation className="size-4" /> {u('directions')}
                             </a>
                         </div>
-                        <div data-reveal className="drop-tl bg-mist min-h-[300px] flex-1 overflow-hidden rounded-[2.5rem]">
+                        <div data-reveal className="drop-tl bg-mist min-h-[300px] flex-1 overflow-hidden rounded-[1.75rem] lg:rounded-[2.5rem]">
                             <iframe
                                 title="map"
                                 src={mapSrc}

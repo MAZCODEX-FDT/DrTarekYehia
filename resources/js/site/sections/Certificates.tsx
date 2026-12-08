@@ -11,8 +11,8 @@ export default function Certificates({ data }: { data: Record<string, any> }) {
         <section ref={ref} className="bg-ink py-28 text-white lg:py-36">
             <Container>
                 <Eyebrow light>{t(data.eyebrow)}</Eyebrow>
-                <RevealHeading text={t(data.title)} className="mt-5 text-[clamp(2.4rem,4.6vw,4.2rem)]" />
-                <div className="mt-14 grid gap-6 md:grid-cols-3">
+                <RevealHeading text={t(data.title)} className="t-h2 mt-4" />
+                <div className="mt-8 grid gap-6 md:grid-cols-3 lg:mt-12">
                     {images.map((im, i) => (
                         <a
                             key={i}

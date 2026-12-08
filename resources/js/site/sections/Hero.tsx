@@ -1,5 +1,6 @@
 import { MessageCircle } from 'lucide-react';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { introDelay } from '../components/Extras';
 import { gsap, prefersReducedMotion, SplitText, useGSAP } from '../components/gsap';
 import { Button, Container, Img, Rich } from '../components/primitives';
 import { useSite } from '../context';
@@ -20,7 +21,7 @@ export default function Hero({ data }: { data: Record<string, any> }) {
         () => {
             if (prefersReducedMotion()) return;
             const split = SplitText.create('.hero-title', { type: 'words', mask: 'words' });
-            const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+            const tl = gsap.timeline({ delay: introDelay(), defaults: { ease: 'expo.out' } });
             tl.from('.hero-eyebrow', { y: 20, opacity: 0, duration: 0.8 })
                 .from(split.words, { yPercent: 120, duration: 1.3, stagger: 0.07 }, '-=0.5')
                 .from('.hero-sub', { y: 24, opacity: 0, duration: 1 }, '-=0.9')
@@ -52,7 +53,10 @@ export default function Hero({ data }: { data: Record<string, any> }) {
     const badges: any[] = data.badges ?? [];
 
     return (
-        <section ref={ref} className="relative isolate flex min-h-[100svh] items-center overflow-hidden pt-32 pb-20 lg:pt-28">
+        <section
+            ref={ref}
+            className="relative isolate overflow-hidden pt-24 pb-14 sm:pt-32 lg:flex lg:min-h-[100svh] lg:items-center lg:pt-28 lg:pb-20"
+        >
             <div className="absolute inset-0 -z-20 bg-[radial-gradient(120%_80%_at_80%_0%,#dff3f2_0%,#ebeff2_45%,#f6f8fa_100%)]" />
             {showAurora && (
                 <div className="absolute inset-x-0 top-0 -z-10 h-[75%] opacity-60 [mask-image:linear-gradient(to_bottom,black_40%,transparent)]">
@@ -62,16 +66,16 @@ export default function Hero({ data }: { data: Record<string, any> }) {
                 </div>
             )}
 
-            <Container className="grid items-center gap-14 lg:grid-cols-[1.08fr_0.92fr]">
+            <Container className="grid items-center gap-10 lg:grid-cols-[1.08fr_0.92fr]">
                 <div className="hero-copy relative z-10">
-                    <p className="hero-eyebrow glass text-ink/70 inline-flex rounded-full px-4 py-2 text-[0.72rem] font-bold tracking-[0.18em] uppercase rtl:text-sm rtl:tracking-normal">
+                    <p className="hero-eyebrow glass text-ink/70 inline-flex rounded-full px-3 py-1.5 text-[0.62rem] font-bold tracking-[0.16em] uppercase sm:px-4 sm:py-2 sm:text-[0.7rem] rtl:text-sm rtl:tracking-normal">
                         {t(data.eyebrow)}
                     </p>
-                    <h1 className="hero-title font-display text-ink mt-7 text-[clamp(3.2rem,7.6vw,7.4rem)] leading-[0.95] rtl:leading-[1.15]">
+                    <h1 className="hero-title font-display text-ink t-hero mt-5">
                         <Rich text={t(data.title)} />
                     </h1>
-                    <p className="hero-sub text-ink/65 mt-7 max-w-xl text-lg leading-relaxed">{t(data.subtitle)}</p>
-                    <div className="mt-10 flex flex-wrap items-center gap-3">
+                    <p className="hero-sub text-ink/65 t-lead mt-4 max-w-xl leading-relaxed">{t(data.subtitle)}</p>
+                    <div className="mt-7 flex flex-wrap items-center gap-2.5">
                         <div className="hero-cta">
                             <Button to={data.primary_url || '/contact'}>{t(data.primary_label)}</Button>
                         </div>
@@ -85,11 +89,11 @@ export default function Hero({ data }: { data: Record<string, any> }) {
                     </div>
                 </div>
 
-                <div className="hero-visual relative mx-auto w-full max-w-[560px]">
+                <div className="hero-visual relative mx-auto w-full max-w-[290px] sm:max-w-[400px] lg:max-w-[500px]">
                     <div className="hero-shape hero-float drop bg-grad-deep absolute -end-6 -top-6 size-[78%] opacity-90" />
-                    <div className="hero-shape hero-float bg-brand absolute -start-4 top-10 size-14 rounded-full" />
-                    <div className="hero-shape hero-float bg-teal absolute end-16 -bottom-4 size-9 rounded-full" />
-                    <div className="hero-shape drop-br bg-fog/80 absolute -start-10 bottom-10 size-40" />
+                    <div className="hero-shape hero-float bg-brand absolute -start-4 top-10 size-9 rounded-full sm:size-14" />
+                    <div className="hero-shape hero-float bg-teal absolute end-16 -bottom-4 size-6 rounded-full sm:size-9" />
+                    <div className="hero-shape drop-br bg-fog/80 absolute -start-10 bottom-10 size-24 sm:size-40" />
                     <div className="hero-photo drop bg-fog relative aspect-[4/5] overflow-hidden shadow-[0_60px_120px_-50px_rgba(9,51,101,0.65)]">
                         <Img src={data.image} alt={t(site.name)} className="size-full scale-110 object-cover object-[50%_30%]" />
                         <div className="from-ink/35 absolute inset-0 bg-gradient-to-t via-transparent to-transparent" />
@@ -98,11 +102,13 @@ export default function Hero({ data }: { data: Record<string, any> }) {
                         <div
                             key={i}
                             className={[
-                                'hero-badge hero-float glass text-ink absolute flex items-center gap-2.5 rounded-full py-2 ps-2 pe-4 text-sm font-semibold shadow-[0_20px_40px_-20px_rgba(6,24,46,0.4)]',
-                                ['-start-8 top-[18%]', '-end-4 top-[52%] sm:-end-10', 'start-6 -bottom-5'][i % 3],
+                                'hero-badge hero-float glass text-ink absolute flex items-center gap-2 rounded-full py-1.5 ps-1.5 pe-3 text-[0.68rem] font-semibold whitespace-nowrap shadow-[0_20px_40px_-20px_rgba(6,24,46,0.4)] sm:gap-2.5 sm:py-2 sm:ps-2 sm:pe-4 sm:text-sm',
+                                ['-start-6 top-[16%] sm:-start-10', '-end-6 top-[52%] sm:-end-10', 'start-4 -bottom-4'][i % 3],
                             ].join(' ')}
                         >
-                            <span className="drop bg-grad grid size-7 place-items-center text-[0.65rem] font-bold text-white">{i + 1}</span>
+                            <span className="drop bg-grad grid size-5 place-items-center text-[0.55rem] font-bold text-white sm:size-7 sm:text-[0.65rem]">
+                                {i + 1}
+                            </span>
                             {t(b.label)}
                         </div>
                     ))}

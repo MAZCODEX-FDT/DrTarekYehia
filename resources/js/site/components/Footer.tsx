@@ -25,6 +25,9 @@ export default function Footer() {
                 ease: 'none',
                 scrollTrigger: { trigger: ref.current, start: 'top bottom', end: 'bottom bottom', scrub: true },
             });
+            // Endless wordmark marquee
+            const track = ref.current?.querySelector('.ft-track');
+            if (track) gsap.to(track, { xPercent: -50, duration: 28, ease: 'none', repeat: -1 });
         },
         { scope: ref },
     );
@@ -32,11 +35,11 @@ export default function Footer() {
     const socials = Object.entries(site.socials ?? {}).filter(([, v]) => v);
 
     return (
-        <footer ref={ref} className="grain bg-ink relative overflow-hidden pt-24 text-white">
+        <footer ref={ref} className="grain bg-ink relative overflow-hidden pt-16 text-white lg:pt-24">
             <div className="drop bg-grad-deep pointer-events-none absolute end-[-10%] -top-40 size-[36rem] opacity-25 blur-[120px]" />
             <div className="drop-br bg-brand pointer-events-none absolute start-[-10%] bottom-[-20%] size-[30rem] opacity-30 blur-[120px]" />
             <Container className="relative">
-                <div className="grid gap-14 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+                <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
                     <div>
                         <div className="flex items-center gap-3">
                             <Img src={site.logo} alt="" className="size-14 rounded-full bg-white p-0.5" />
@@ -114,8 +117,18 @@ export default function Footer() {
                 </div>
             </Container>
 
-            <div className="ft-big relative mt-20 overflow-hidden px-4 text-center select-none">
-                <p className="font-display text-grad text-[15vw] leading-[0.9] whitespace-nowrap lg:text-[12vw]">{t(footer.big_text)}</p>
+            <div className="ft-big relative mt-12 overflow-hidden select-none lg:mt-20" dir="ltr" aria-hidden>
+                <div className="ft-track flex w-max">
+                    {[0, 1, 2, 3].map((k) => (
+                        <p
+                            key={k}
+                            className="font-display text-grad flex items-center gap-[4vw] pe-[4vw] text-[16vw] leading-[1.1] whitespace-nowrap lg:text-[9vw]"
+                        >
+                            {t(footer.big_text)}
+                            <span className="drop bg-grad inline-block size-[0.35em]" />
+                        </p>
+                    ))}
+                </div>
             </div>
 
             <Container className="relative">

@@ -1,5 +1,7 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
+import { FloatingActions, MobileDock, Preloader, ScrollProgress, SearchPalette } from './components/Extras';
 import Footer from './components/Footer';
+import { gsap, prefersReducedMotion } from './components/gsap';
 import Header from './components/Header';
 import SmoothScroll from './components/SmoothScroll';
 import { useSite } from './context';
@@ -53,12 +55,42 @@ export default function SiteApp() {
     }, [title, locale, dir]);
 
     const key = `${locale}${route.path}`;
+
+    // Page transition: a brand-gradient curtain wipes away and the new page rises in.
+    const first = useRef(true);
+    const curtain = useRef<HTMLDivElement>(null);
+    const mainRef = useRef<HTMLElement>(null);
+    useEffect(() => {
+        if (first.current) {
+            first.current = false;
+            return;
+        }
+        if (prefersReducedMotion() || !curtain.current) return;
+        const tl = gsap
+            .timeline()
+            .set(curtain.current, { display: 'block', clipPath: 'inset(0% 0% 0% 0%)' })
+            .to(curtain.current, { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.75, ease: 'expo.inOut' })
+            .from(mainRef.current, { y: 40, opacity: 0, duration: 0.8, ease: 'expo.out' }, 0.25)
+            .set(curtain.current, { display: 'none' });
+        return () => {
+            tl.progress(1).kill();
+        };
+    }, [key]);
+
     return (
         <div className="site min-h-screen" dir={dir} lang={locale}>
             <SmoothScroll routeKey={key}>
+                <Preloader />
+                <ScrollProgress />
                 <Header />
-                <main key={key}>{view}</main>
+                <main ref={mainRef} key={key}>
+                    {view}
+                </main>
                 <Footer />
+                <MobileDock />
+                <FloatingActions />
+                <SearchPalette />
+                <div ref={curtain} className="bg-grad-deep pointer-events-none fixed inset-0 z-[80] hidden" />
             </SmoothScroll>
         </div>
     );

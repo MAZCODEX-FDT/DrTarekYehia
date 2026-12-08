@@ -28,11 +28,11 @@ export default function Manifesto({ data }: { data: Record<string, any> }) {
         { scope: ref },
     );
     return (
-        <section ref={ref} className="relative overflow-hidden py-32 lg:py-44">
+        <section ref={ref} className="sec relative overflow-hidden">
             <div className="mf-drop drop bg-grad absolute -end-24 top-16 size-64 opacity-20 blur-2xl" />
             <Container className="max-w-[1100px]">
                 <Eyebrow>{t(data.eyebrow)}</Eyebrow>
-                <p className="mf-text font-display text-ink mt-8 text-[clamp(2rem,4.6vw,4.4rem)] leading-[1.12] rtl:leading-[1.5]">{t(data.text)}</p>
+                <p className="mf-text font-display text-ink t-h2 mt-8">{t(data.text)}</p>
                 {t(data.signature) && (
                     <p className="text-ink/60 mt-10 flex items-center gap-4 text-sm font-bold tracking-wide">
                         <span className="bg-grad h-px w-14" />

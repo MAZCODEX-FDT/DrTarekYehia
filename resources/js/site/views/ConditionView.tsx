@@ -46,10 +46,10 @@ export default function ConditionView({ service }: { service: Service }) {
                         >
                             <ArrowLeft className="size-4 rtl:-scale-x-100" /> {area?.[locale]}
                         </SiteLink>
-                        <h1 className="cv-title font-display text-ink mt-6 text-[clamp(2.8rem,6.4vw,6rem)] leading-[1] rtl:leading-[1.25]">
+                        <h1 className="cv-title font-display text-ink t-h1 mt-6">
                             <Rich text={t(service.title)} />
                         </h1>
-                        <p className="text-ink/65 mt-6 max-w-2xl text-xl leading-relaxed">{t(service.summary)}</p>
+                        <p className="text-ink/65 t-lead mt-4 max-w-2xl">{t(service.summary)}</p>
                     </div>
                     <div className="relative mx-auto w-full max-w-md">
                         <div className="drop-br bg-grad-deep absolute -start-4 -bottom-4 size-full opacity-80" />
@@ -70,12 +70,12 @@ export default function ConditionView({ service }: { service: Service }) {
                             <div
                                 key={i}
                                 data-reveal
-                                className={`rounded-[2.5rem] p-8 sm:p-12 ${block.dark ? 'bg-ink text-white' : 'bg-mist text-ink'}`}
+                                className={`rounded-[1.75rem] p-6 sm:p-10 lg:rounded-[2.5rem] ${block.dark ? 'bg-ink text-white' : 'bg-mist text-ink'}`}
                             >
                                 <Eyebrow light={block.dark}>{block.title}</Eyebrow>
                                 <ul className="mt-8 space-y-4">
                                     {block.list.map((item, j) => (
-                                        <li key={j} className="flex items-start gap-4 text-lg">
+                                        <li key={j} className="t-lead flex items-start gap-4">
                                             <span className="drop bg-grad mt-1 grid size-7 shrink-0 place-items-center text-white">
                                                 <Check className="size-3.5" />
                                             </span>
@@ -101,7 +101,7 @@ export default function ConditionView({ service }: { service: Service }) {
                                     data-reveal
                                     className="group bg-mist hover:bg-fog rounded-[2rem] p-7 transition"
                                 >
-                                    <h3 className="font-display text-ink text-2xl">{t(s.title)}</h3>
+                                    <h3 className="font-display text-ink text-lg sm:text-xl">{t(s.title)}</h3>
                                     <p className="text-ink/60 mt-2 line-clamp-2 text-sm">{t(s.summary)}</p>
                                 </SiteLink>
                             ))}

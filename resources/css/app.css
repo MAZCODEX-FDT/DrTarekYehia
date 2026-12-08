@@ -10,8 +10,8 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-    --font-display: 'Instrument Serif', 'Alexandria', ui-serif, Georgia, serif;
-    --font-arabic: 'IBM Plex Sans Arabic', 'Manrope', sans-serif;
+    --font-display: 'Plus Jakarta Sans', 'Readex Pro', ui-sans-serif, system-ui, sans-serif;
+    --font-arabic: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', sans-serif;
     --color-mist: #ebeff2;
     --color-fog: #dae1e7;
     --color-teal: #6dccc3;
@@ -21,7 +21,7 @@
     --color-ink: #06182e;
 
     --font-sans:
-        'Manrope', 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Plus Jakarta Sans', 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
         'Noto Color Emoji';
 
     --radius-lg: var(--radius);
@@ -177,34 +177,65 @@
     --grad-deep: linear-gradient(135deg, #6dccc3 0%, #00aeef 45%, #2064b6 100%);
     background: #f6f8fa;
     color: var(--color-ink);
-    font-family: 'Manrope', 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, sans-serif;
+    font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, sans-serif;
+    font-size: 15px;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
 }
 .site[dir='rtl'] {
-    font-family: 'IBM Plex Sans Arabic', 'Manrope', sans-serif;
+    font-family: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', sans-serif;
+}
+@media (min-width: 768px) {
+    .site {
+        font-size: 16px;
+    }
 }
 .site .font-display {
-    font-family: 'Instrument Serif', ui-serif, Georgia, serif;
-    font-weight: 400;
-    letter-spacing: -0.01em;
+    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.035em;
 }
 .site[dir='rtl'] .font-display {
-    font-family: 'Alexandria', 'IBM Plex Sans Arabic', sans-serif;
-    font-weight: 300;
+    font-family: 'Readex Pro', 'IBM Plex Sans Arabic', sans-serif;
+    font-weight: 500;
     letter-spacing: 0;
 }
 .site em.accent {
-    font-style: italic;
+    font-style: normal;
     background: var(--grad-deep);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    padding-inline-end: 0.08em;
 }
-.site[dir='rtl'] em.accent {
-    font-style: normal;
-    font-weight: 600;
+
+/* Mobile-first type scale and section rhythm */
+.t-hero {
+    font-size: clamp(2.1rem, 1.35rem + 3.6vw, 4.6rem);
+    line-height: 1.04;
+}
+.t-h1 {
+    font-size: clamp(1.9rem, 1.3rem + 2.6vw, 3.6rem);
+    line-height: 1.08;
+}
+.t-h2 {
+    font-size: clamp(1.6rem, 1.2rem + 1.9vw, 2.85rem);
+    line-height: 1.1;
+}
+.t-h3 {
+    font-size: clamp(1.15rem, 1rem + 0.7vw, 1.6rem);
+    line-height: 1.25;
+}
+.t-lead {
+    font-size: clamp(0.95rem, 0.9rem + 0.3vw, 1.1rem);
+    line-height: 1.7;
+}
+[dir='rtl'] .t-hero,
+[dir='rtl'] .t-h1,
+[dir='rtl'] .t-h2 {
+    line-height: 1.4;
+}
+.sec {
+    padding-block: clamp(3.5rem, 2.4rem + 4.5vw, 7rem);
 }
 .text-grad {
     background: var(--grad-deep);
@@ -273,14 +304,14 @@
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
-    font-size: 0.72rem;
+    font-size: 0.68rem;
     font-weight: 700;
-    letter-spacing: 0.22em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
 }
 [dir='rtl'] .eyebrow {
     letter-spacing: 0;
-    font-size: 0.85rem;
+    font-size: 0.8rem;
 }
 .eyebrow::before {
     content: '';

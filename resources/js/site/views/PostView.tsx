@@ -33,9 +33,7 @@ export default function PostView({ post }: { post: Post }) {
                     <SiteLink to="/insights" className="text-ink/60 hover:text-ink inline-flex items-center gap-2 text-sm font-semibold">
                         <ArrowLeft className="size-4 rtl:-scale-x-100" /> {bundle.pages.insights ? t(bundle.pages.insights.title) : ''}
                     </SiteLink>
-                    <h1 className="font-display text-ink mt-6 text-[clamp(2.4rem,5.4vw,4.8rem)] leading-[1.05] rtl:leading-[1.35]">
-                        {t(post.title)}
-                    </h1>
+                    <h1 className="font-display text-ink t-h1 mt-6 leading-[1.05] rtl:leading-[1.35]">{t(post.title)}</h1>
                     <p className="text-ink/50 mt-6 text-sm font-semibold">
                         {formatDate(post.published_at, locale)} · {Math.max(1, Math.round(words / 200))} {u('minRead')}
                     </p>
@@ -43,14 +41,14 @@ export default function PostView({ post }: { post: Post }) {
             </header>
             {post.cover && (
                 <Container className="max-w-5xl">
-                    <div className="drop bg-mist -mt-2 aspect-[16/9] overflow-hidden rounded-[2.5rem]">
+                    <div className="drop bg-mist -mt-2 aspect-[16/9] overflow-hidden rounded-[1.75rem] lg:rounded-[2.5rem]">
                         <Img src={post.cover} alt="" className="size-full object-cover object-top" />
                     </div>
                 </Container>
             )}
             <Container className="pv-body max-w-3xl py-20">
-                <p className="font-display text-ink text-3xl leading-snug">{t(post.excerpt)}</p>
-                <div className="prose-site text-ink/75 mt-10 text-lg">
+                <p className="font-display text-ink text-xl leading-snug sm:text-2xl">{t(post.excerpt)}</p>
+                <div className="prose-site text-ink/75 t-lead mt-10">
                     {paragraphs.map((p, i) => (
                         <p key={i} data-reveal data-reveal-y="16">
                             {p}
@@ -64,7 +62,7 @@ export default function PostView({ post }: { post: Post }) {
                     <div className="mt-6 grid gap-5 md:grid-cols-2">
                         {more.map((p) => (
                             <SiteLink key={p.slug} to={`/insights/${p.slug}`} className="bg-mist hover:bg-fog rounded-[2rem] p-8 transition">
-                                <h3 className="font-display text-ink text-2xl">{t(p.title)}</h3>
+                                <h3 className="font-display text-ink text-lg sm:text-xl">{t(p.title)}</h3>
                             </SiteLink>
                         ))}
                     </div>

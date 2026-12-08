@@ -36,18 +36,18 @@ export default function Anatomy({ data }: { data: Record<string, any> }) {
     );
 
     return (
-        <section ref={ref} className="relative overflow-hidden bg-white py-28 lg:py-36">
+        <section ref={ref} className="sec relative overflow-hidden bg-white">
             <Container>
                 <div className="max-w-2xl">
                     <Eyebrow>{t(data.eyebrow)}</Eyebrow>
-                    <RevealHeading text={t(data.title)} className="text-ink mt-5 text-[clamp(2.6rem,5.5vw,5rem)]" />
-                    <p data-reveal className="text-ink/60 mt-5 text-lg">
+                    <RevealHeading text={t(data.title)} className="text-ink t-h2 mt-4" />
+                    <p data-reveal className="text-ink/60 t-lead mt-5">
                         {t(data.subtitle)}
                     </p>
                 </div>
 
-                <div className="mt-14 grid items-center gap-12 lg:grid-cols-[1fr_1fr]">
-                    <div data-reveal className="relative mx-auto w-full max-w-[520px]">
+                <div className="mt-8 grid items-center gap-8 lg:mt-12 lg:grid-cols-[1fr_1fr] lg:gap-12">
+                    <div data-reveal className="relative mx-auto w-full max-w-[230px] sm:max-w-[340px] lg:max-w-[480px]">
                         <div className="drop bg-mist absolute inset-[6%]" />
                         <svg viewBox="0 0 400 520" className="relative w-full rtl:-scale-x-100" role="img" aria-label={u('selectArea')}>
                             <defs>
@@ -126,7 +126,7 @@ export default function Anatomy({ data }: { data: Record<string, any> }) {
                                     aria-selected={a.key === active}
                                     onClick={() => setActive(a.key)}
                                     className={cn(
-                                        'rounded-full px-4 py-2.5 text-sm font-semibold transition-all',
+                                        'rounded-full px-3.5 py-2 text-[0.8rem] font-semibold transition-all',
                                         a.key === active ? 'bg-ink text-white shadow-lg' : 'bg-mist text-ink/70 hover:bg-fog',
                                     )}
                                 >
@@ -136,23 +136,26 @@ export default function Anatomy({ data }: { data: Record<string, any> }) {
                         </div>
 
                         <div ref={listRef} className="mt-8">
-                            <p className="an-item font-display text-ink text-4xl">
+                            <p className="an-item font-display text-ink text-xl sm:text-2xl">
                                 {areaInfo[locale]}{' '}
-                                <span className="text-grad text-2xl">
+                                <span className="text-grad text-base sm:text-lg">
                                     · {list.length} {u('conditionsIn')}
                                 </span>
                             </p>
                             <ul className="divide-ink/8 border-ink/8 mt-6 divide-y border-y">
                                 {list.map((s) => (
                                     <li key={s.slug} className="an-item">
-                                        <SiteLink to={`/conditions/${s.slug}`} className="group flex items-center justify-between gap-6 py-5">
+                                        <SiteLink
+                                            to={`/conditions/${s.slug}`}
+                                            className="group flex items-center justify-between gap-4 py-3.5 sm:py-4"
+                                        >
                                             <span>
-                                                <span className="text-ink group-hover:text-brand block text-lg font-bold transition-colors">
+                                                <span className="text-ink group-hover:text-brand block text-[0.95rem] font-bold transition-colors sm:text-base">
                                                     {t(s.title)}
                                                 </span>
                                                 <span className="text-ink/55 mt-1 line-clamp-1 block text-sm">{t(s.summary)}</span>
                                             </span>
-                                            <span className="bg-mist group-hover:bg-ink grid size-11 shrink-0 place-items-center rounded-full transition-all duration-500 group-hover:rotate-45 group-hover:text-white rtl:-scale-x-100">
+                                            <span className="bg-mist group-hover:bg-ink grid size-9 shrink-0 place-items-center rounded-full transition-all duration-500 group-hover:rotate-45 group-hover:text-white rtl:-scale-x-100">
                                                 <ArrowUpRight className="size-4" />
                                             </span>
                                         </SiteLink>

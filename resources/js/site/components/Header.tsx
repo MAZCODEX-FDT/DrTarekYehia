@@ -1,9 +1,10 @@
 import { cn } from '@/lib/utils';
 import { useLenis } from 'lenis/react';
-import { ChevronDown, Menu as MenuIcon, Phone, X } from 'lucide-react';
+import { ChevronDown, Menu as MenuIcon, Phone, Search, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useSite } from '../context';
 import type { MenuItem } from '../types';
+import { openSearch } from './Extras';
 import { gsap, useGSAP } from './gsap';
 import { Button, Img, SiteLink } from './primitives';
 
@@ -53,7 +54,7 @@ export default function Header() {
                         )}
                     >
                         <SiteLink to="/" className="flex shrink-0 items-center gap-3" aria-label={t(site.name)}>
-                            <Img src={site.logo} alt="" className="size-11 rounded-full bg-white object-contain p-0.5 shadow-sm" />
+                            <Img src={site.logo} alt="" className="size-10 rounded-full bg-white object-contain p-0.5 shadow-sm" />
                             <span className="hidden leading-tight sm:block">
                                 <span className="text-ink block text-[0.95rem] font-bold tracking-tight">{t(site.name)}</span>
                                 <span className="text-ink/55 block max-w-[15rem] truncate text-[0.7rem] font-medium">{t(site.tagline)}</span>
@@ -66,14 +67,21 @@ export default function Header() {
                             ))}
                         </nav>
 
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-1.5 sm:gap-2">
+                            <button
+                                onClick={openSearch}
+                                className="text-ink ring-ink/10 grid size-10 place-items-center rounded-full ring-1 transition hover:bg-white"
+                                aria-label={u('quickSearch')}
+                            >
+                                <Search className="size-4" />
+                            </button>
                             <a
                                 href={href(switchTo, otherLocale)}
                                 onClick={(e) => {
                                     e.preventDefault();
                                     navigate(switchTo, otherLocale);
                                 }}
-                                className="text-ink ring-ink/10 grid h-11 min-w-11 place-items-center rounded-full px-3 text-sm font-bold ring-1 transition hover:bg-white"
+                                className="text-ink ring-ink/10 grid h-10 min-w-10 place-items-center rounded-full px-3 text-sm font-bold ring-1 transition hover:bg-white"
                                 lang={otherLocale}
                             >
                                 {otherLocale === 'ar' ? 'ع' : 'EN'}
@@ -81,7 +89,7 @@ export default function Header() {
                             {header.show_phone && site.phone && (
                                 <a
                                     href={`tel:${site.phone}`}
-                                    className="text-ink ring-ink/10 hidden size-11 place-items-center rounded-full ring-1 transition hover:bg-white md:grid"
+                                    className="text-ink ring-ink/10 hidden size-10 place-items-center rounded-full ring-1 transition hover:bg-white md:grid"
                                     aria-label={u('call')}
                                 >
                                     <Phone className="size-4" />
@@ -94,7 +102,7 @@ export default function Header() {
                             </div>
                             <button
                                 onClick={() => setOpen(true)}
-                                className="bg-ink grid size-11 place-items-center rounded-full text-white lg:hidden"
+                                className="bg-ink grid size-10 place-items-center rounded-full text-white lg:hidden"
                                 aria-label={u('menu')}
                             >
                                 <MenuIcon className="size-5" />
@@ -117,7 +125,7 @@ function NavItem({ item, active }: { item: MenuItem; active: boolean }) {
             <SiteLink
                 to={item.url || '#'}
                 className={cn(
-                    'relative flex items-center gap-1 rounded-full px-4 py-2.5 text-[0.92rem] font-semibold transition-colors',
+                    'relative flex items-center gap-1 rounded-full px-3.5 py-2 text-[0.88rem] font-semibold transition-colors',
                     active ? 'text-brand' : 'text-ink/75 hover:text-ink',
                 )}
             >
@@ -188,7 +196,7 @@ function MobileMenu({ open, onClose, items }: { open: boolean; onClose: () => vo
                 <nav className="mt-10 flex flex-1 flex-col gap-2 overflow-y-auto" data-lenis-prevent>
                     {[{ label: { en: 'Home', ar: 'الرئيسية' }, url: '/' }, ...items].map((item, i) => (
                         <div key={i} className="overflow-hidden">
-                            <SiteLink to={item.url || '#'} onClick={onClose} className="mm-link font-display block py-1 text-5xl">
+                            <SiteLink to={item.url || '#'} onClick={onClose} className="mm-link font-display block py-1 text-[2rem] leading-tight">
                                 {t(item.label)}
                             </SiteLink>
                             {item.children && (
@@ -205,7 +213,7 @@ function MobileMenu({ open, onClose, items }: { open: boolean; onClose: () => vo
                 </nav>
                 <div className="mm-foot flex flex-col gap-3 border-t border-white/10 pt-6 text-sm text-white/70">
                     {site.phone && (
-                        <a href={`tel:${site.phone}`} className="text-2xl font-semibold text-white" dir="ltr">
+                        <a href={`tel:${site.phone}`} className="text-xl font-semibold text-white" dir="ltr">
                             {site.phone}
                         </a>
                     )}

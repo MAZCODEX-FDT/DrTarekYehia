@@ -1,877 +1,1050 @@
 [
-  {
-    "slug": "home",
-    "title": {
-      "en": "Home",
-      "ar": "الرئيسية"
+    {
+        "slug": "home",
+        "title": {
+            "en": "Home",
+            "ar": "الرئيسية"
+        },
+        "seo_title": {
+            "en": "Prof. Dr. Tarek Yehia | ENT, Head & Neck and Facial Plastic Surgery in Cairo",
+            "ar": "أ.د. طارق يحيى | جراحة الأنف والأذن والحنجرة والرأس والرقبة وتجميل الوجه"
+        },
+        "seo_description": {
+            "en": "Johns Hopkins-trained ENT, head & neck, skull base and facial plastic surgeon in Dokki, Giza. Endoscopic sinus surgery, voice, thyroid, rhinoplasty and more.",
+            "ar": "استشاري جراحة الأنف والأذن والحنجرة وقاع الجمجمة وتجميل الوجه، زميل جامعة جونز هوبكنز، بالدقي - الجيزة."
+        },
+        "is_published": true,
+        "sections": [
+            {
+                "type": "hero",
+                "data": {
+                    "eyebrow": {
+                        "en": "Ear · Nose · Throat · Head & Neck · Facial Plastics",
+                        "ar": "أنف · أذن · حنجرة · رأس ورقبة · تجميل الوجه"
+                    },
+                    "title": {
+                        "en": "Breathe. Hear. Speak. Live *beautifully.*",
+                        "ar": "تنفّس. اسمع. تحدّث. وعِش *بجمال.*"
+                    },
+                    "subtitle": {
+                        "en": "Johns Hopkins-trained surgical precision and European Board expertise, delivered with the calm, personal care of a private Cairo clinic.",
+                        "ar": "دقة جراحية بتدريب جامعة جونز هوبكنز وخبرة البورد الأوروبي، مع رعاية شخصية هادئة في عيادة خاصة بالقاهرة."
+                    },
+                    "primary_label": {
+                        "en": "Book a consultation",
+                        "ar": "احجز استشارة"
+                    },
+                    "primary_url": "/contact",
+                    "secondary_label": {
+                        "en": "Chat on WhatsApp",
+                        "ar": "تواصل عبر واتساب"
+                    },
+                    "image": "/images/doctor/portrait.jpg",
+                    "badges": [
+                        {
+                            "label": {
+                                "en": "Johns Hopkins Fellowship",
+                                "ar": "زمالة جونز هوبكنز"
+                            }
+                        },
+                        {
+                            "label": {
+                                "en": "European Board ORL-HNS",
+                                "ar": "البورد الأوروبي للأنف والأذن"
+                            }
+                        },
+                        {
+                            "label": {
+                                "en": "Top Doctor 2021",
+                                "ar": "أفضل طبيب ٢٠٢١"
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "type": "marquee",
+                "data": {
+                    "items": [
+                        {
+                            "label": {
+                                "en": "Johns Hopkins School of Medicine",
+                                "ar": "كلية طب جونز هوبكنز"
+                            }
+                        },
+                        {
+                            "label": {
+                                "en": "Cairo University",
+                                "ar": "جامعة القاهرة"
+                            }
+                        },
+                        {
+                            "label": {
+                                "en": "European Board ORL-HNS",
+                                "ar": "البورد الأوروبي ORL-HNS"
+                            }
+                        },
+                        {
+                            "label": {
+                                "en": "American Academy of Facial Plastic Surgery",
+                                "ar": "الأكاديمية الأمريكية لجراحة تجميل الوجه"
+                            }
+                        },
+                        {
+                            "label": {
+                                "en": "The Laryngoscope",
+                                "ar": "مجلة The Laryngoscope"
+                            }
+                        },
+                        {
+                            "label": {
+                                "en": "ENT Today",
+                                "ar": "ENT Today"
+                            }
+                        },
+                        {
+                            "label": {
+                                "en": "Physician's Weekly",
+                                "ar": "Physician's Weekly"
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "type": "stats",
+                "hidden": false,
+                "data": {
+                    "eyebrow": {
+                        "en": "At a glance",
+                        "ar": "في لمحة"
+                    },
+                    "items": [
+                        {
+                            "value": 6,
+                            "prefix": "",
+                            "suffix": "",
+                            "label": {
+                                "en": "ENT subspecialties under one surgeon",
+                                "ar": "تخصصات دقيقة في الأنف والأذن والحنجرة مع جرّاح واحد"
+                            }
+                        },
+                        {
+                            "value": 19,
+                            "prefix": "",
+                            "suffix": "+",
+                            "label": {
+                                "en": "Conditions diagnosed and treated",
+                                "ar": "حالة يتم تشخيصها وعلاجها"
+                            }
+                        },
+                        {
+                            "value": 4,
+                            "prefix": "",
+                            "suffix": "",
+                            "label": {
+                                "en": "International journals featuring his work",
+                                "ar": "دوريات دولية نشرت أعماله"
+                            }
+                        },
+                        {
+                            "value": 2,
+                            "prefix": "",
+                            "suffix": "",
+                            "label": {
+                                "en": "International fellowships: Johns Hopkins and European Board",
+                                "ar": "زمالتان دوليتان: جونز هوبكنز والبورد الأوروبي"
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "type": "manifesto",
+                "data": {
+                    "eyebrow": {
+                        "en": "The philosophy",
+                        "ar": "الفلسفة"
+                    },
+                    "text": {
+                        "en": "Every breath you take, every voice you love, every word you speak. They deserve a surgeon who listens first, explains clearly, and operates only when it truly matters.",
+                        "ar": "كل نفس تأخذه، وكل صوت تحبه، وكل كلمة تنطقها. تستحق جرّاحًا يستمع أولًا، ويشرح بوضوح، ولا يلجأ للجراحة إلا عندما تكون ضرورية حقًا."
+                    },
+                    "signature": {
+                        "en": "Prof. Dr. Tarek Yehia",
+                        "ar": "أ.د. طارق يحيى"
+                    }
+                }
+            },
+            {
+                "type": "anatomy",
+                "data": {
+                    "eyebrow": {
+                        "en": "Where does it bother you?",
+                        "ar": "أين تشعر بالمشكلة؟"
+                    },
+                    "title": {
+                        "en": "Explore by area",
+                        "ar": "استكشف حسب المنطقة"
+                    },
+                    "subtitle": {
+                        "en": "Tap an area to see the conditions Prof. Yehia treats there.",
+                        "ar": "اضغط على أي منطقة لترى الحالات التي يعالجها أ.د. طارق يحيى."
+                    }
+                }
+            },
+            {
+                "type": "finder",
+                "hidden": false,
+                "data": {
+                    "eyebrow": {
+                        "en": "Symptom finder",
+                        "ar": "دليل الأعراض"
+                    },
+                    "title": {
+                        "en": "What are you *feeling*?",
+                        "ar": "بماذا *تشعر*؟"
+                    },
+                    "subtitle": {
+                        "en": "Tap the symptoms that sound like you. We'll show the conditions they most often point to.",
+                        "ar": "اختر الأعراض التي تشبه ما تشعر به، وسنعرض لك الحالات المرتبطة بها غالبًا."
+                    },
+                    "items": [
+                        {
+                            "label": {
+                                "en": "Muffled hearing",
+                                "ar": "ضعف أو كتمان السمع"
+                            },
+                            "slugs": "hearing-loss, ear-infections"
+                        },
+                        {
+                            "label": {
+                                "en": "Ringing in the ears",
+                                "ar": "طنين في الأذن"
+                            },
+                            "slugs": "tinnitus, hearing-loss"
+                        },
+                        {
+                            "label": {
+                                "en": "Dizziness or spinning",
+                                "ar": "دوخة أو دوار"
+                            },
+                            "slugs": "vertigo-dizziness"
+                        },
+                        {
+                            "label": {
+                                "en": "Ear pain or discharge",
+                                "ar": "ألم أو إفرازات من الأذن"
+                            },
+                            "slugs": "ear-infections"
+                        },
+                        {
+                            "label": {
+                                "en": "Blocked nose",
+                                "ar": "انسداد الأنف"
+                            },
+                            "slugs": "deviated-septum, nasal-polyps, chronic-sinusitis, allergic-rhinitis"
+                        },
+                        {
+                            "label": {
+                                "en": "Facial pressure",
+                                "ar": "ضغط في الوجه"
+                            },
+                            "slugs": "chronic-sinusitis, nasal-polyps"
+                        },
+                        {
+                            "label": {
+                                "en": "Loss of smell",
+                                "ar": "فقدان حاسة الشم"
+                            },
+                            "slugs": "nasal-polyps, chronic-sinusitis"
+                        },
+                        {
+                            "label": {
+                                "en": "Sneezing and itching",
+                                "ar": "عطس وحكة"
+                            },
+                            "slugs": "allergic-rhinitis"
+                        },
+                        {
+                            "label": {
+                                "en": "Snoring",
+                                "ar": "الشخير"
+                            },
+                            "slugs": "snoring-sleep-apnea, tonsils-adenoids, deviated-septum"
+                        },
+                        {
+                            "label": {
+                                "en": "Hoarse voice",
+                                "ar": "بحة في الصوت"
+                            },
+                            "slugs": "voice-disorders, reflux-lpr"
+                        },
+                        {
+                            "label": {
+                                "en": "Sore throat that keeps coming back",
+                                "ar": "التهاب حلق متكرر"
+                            },
+                            "slugs": "tonsils-adenoids, reflux-lpr"
+                        },
+                        {
+                            "label": {
+                                "en": "A lump in the neck",
+                                "ar": "كتلة في الرقبة"
+                            },
+                            "slugs": "neck-masses, thyroid-parathyroid, head-neck-cancer"
+                        },
+                        {
+                            "label": {
+                                "en": "Trouble swallowing",
+                                "ar": "صعوبة في البلع"
+                            },
+                            "slugs": "reflux-lpr, head-neck-cancer, thyroid-parathyroid"
+                        },
+                        {
+                            "label": {
+                                "en": "Facial weakness",
+                                "ar": "ضعف في عضلات الوجه"
+                            },
+                            "slugs": "facial-paralysis"
+                        },
+                        {
+                            "label": {
+                                "en": "Unhappy with nose shape",
+                                "ar": "عدم الرضا عن شكل الأنف"
+                            },
+                            "slugs": "rhinoplasty, deviated-septum"
+                        }
+                    ]
+                }
+            },
+            {
+                "type": "specialties",
+                "data": {
+                    "eyebrow": {
+                        "en": "Specialties",
+                        "ar": "التخصصات"
+                    },
+                    "title": {
+                        "en": "Six disciplines. One surgeon who connects them.",
+                        "ar": "ستة تخصصات. وجرّاح واحد يربط بينها."
+                    },
+                    "items": [
+                        {
+                            "area": "ear",
+                            "title": {
+                                "en": "Otology",
+                                "ar": "جراحة الأذن"
+                            },
+                            "text": {
+                                "en": "Hearing loss, chronic ear disease, tinnitus and balance, examined under the microscope.",
+                                "ar": "ضعف السمع وأمراض الأذن المزمنة والطنين والاتزان، بالفحص الميكروسكوبي."
+                            },
+                            "image": "/images/surgery/microscope.jpg"
+                        },
+                        {
+                            "area": "nose",
+                            "title": {
+                                "en": "Rhinology & Sinus",
+                                "ar": "الأنف والجيوب الأنفية"
+                            },
+                            "text": {
+                                "en": "Image-guided, computer-assisted 3D endoscopic sinus surgery for lasting relief.",
+                                "ar": "جراحة مناظير الجيوب ثلاثية الأبعاد الموجهة بالكمبيوتر لراحة دائمة."
+                            },
+                            "image": "/images/doctor/imaging-review.jpg"
+                        },
+                        {
+                            "area": "throat",
+                            "title": {
+                                "en": "Laryngology & Voice",
+                                "ar": "الحنجرة والصوت"
+                            },
+                            "text": {
+                                "en": "Laser and microlaryngeal surgery that protects the voice you rely on.",
+                                "ar": "جراحات الليزر والحنجرة الميكروسكوبية التي تحمي صوتك."
+                            },
+                            "image": "/images/surgery/microscope-2.jpg"
+                        },
+                        {
+                            "area": "head-neck",
+                            "title": {
+                                "en": "Head & Neck Surgery",
+                                "ar": "جراحة الرأس والرقبة"
+                            },
+                            "text": {
+                                "en": "Thyroid, salivary and organ-preserving cancer surgery, published and peer-reviewed.",
+                                "ar": "جراحات الغدة الدرقية واللعابية والأورام مع الحفاظ على الأعضاء، بأبحاث منشورة ومحكّمة."
+                            },
+                            "image": "/images/doctor/scrubs.jpg"
+                        },
+                        {
+                            "area": "skull-base",
+                            "title": {
+                                "en": "Skull Base Surgery",
+                                "ar": "جراحة قاع الجمجمة"
+                            },
+                            "text": {
+                                "en": "Endoscopic and microscopic approaches guided by fused CT-MRI navigation.",
+                                "ar": "مناظير وميكروسكوب بتوجيه دمج صور الأشعة المقطعية والرنين."
+                            },
+                            "image": "/images/surgery/feature.jpg"
+                        },
+                        {
+                            "area": "facial",
+                            "title": {
+                                "en": "Facial Plastic & Reconstructive",
+                                "ar": "تجميل وترميم الوجه"
+                            },
+                            "text": {
+                                "en": "Rhinoplasty, reconstruction and reanimation, recognised by the AAFPRS.",
+                                "ar": "تجميل الأنف والترميم وعلاج شلل الوجه، بتقدير من الأكاديمية الأمريكية."
+                            },
+                            "image": "/images/doctor/handshake.jpg"
+                        }
+                    ]
+                }
+            },
+            {
+                "type": "technology",
+                "data": {
+                    "eyebrow": {
+                        "en": "Latest technology",
+                        "ar": "أحدث التقنيات"
+                    },
+                    "title": {
+                        "en": "Surgery you can barely see. Results you will feel.",
+                        "ar": "جراحة بالكاد تُرى. ونتائج ستشعر بها."
+                    },
+                    "text": {
+                        "en": "Minimally invasive techniques mean smaller incisions, less pain and a faster return to your life.",
+                        "ar": "التقنيات طفيفة التوغل تعني جروحًا أصغر وألمًا أقل وعودة أسرع لحياتك."
+                    },
+                    "image": "/images/surgery/operating-room.jpg",
+                    "items": [
+                        {
+                            "title": {
+                                "en": "Laser head & neck surgery",
+                                "ar": "جراحة الرأس والرقبة بالليزر"
+                            },
+                            "text": {
+                                "en": "Precise tissue removal through the mouth, without external incisions.",
+                                "ar": "إزالة دقيقة للأنسجة عبر الفم دون جروح خارجية."
+                            }
+                        },
+                        {
+                            "title": {
+                                "en": "Image-guided 3D endoscopic sinus surgery",
+                                "ar": "جراحة مناظير الجيوب ثلاثية الأبعاد الموجهة"
+                            },
+                            "text": {
+                                "en": "Computer-assisted navigation for safety around the eyes and brain.",
+                                "ar": "ملاحة بالكمبيوتر لأمان أعلى حول العين والمخ."
+                            }
+                        },
+                        {
+                            "title": {
+                                "en": "Fused CT-MRI imaging",
+                                "ar": "دمج الأشعة المقطعية والرنين"
+                            },
+                            "text": {
+                                "en": "Bone and soft tissue mapped together for millimetre-level planning.",
+                                "ar": "رسم العظام والأنسجة معًا لتخطيط بدقة الملليمتر."
+                            }
+                        },
+                        {
+                            "title": {
+                                "en": "Microscopic & endoscopic skull base surgery",
+                                "ar": "جراحة قاع الجمجمة بالميكروسكوب والمنظار"
+                            },
+                            "text": {
+                                "en": "Reaching deep structures through natural pathways.",
+                                "ar": "الوصول إلى التراكيب العميقة عبر المسارات الطبيعية."
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "type": "timeline",
+                "data": {
+                    "eyebrow": {
+                        "en": "Credentials",
+                        "ar": "المؤهلات"
+                    },
+                    "title": {
+                        "en": "Trained on two continents. Recognised on both.",
+                        "ar": "تدريب في قارتين. وتقدير في كلتيهما."
+                    },
+                    "items": [
+                        {
+                            "year": "PhD",
+                            "title": {
+                                "en": "Doctorate in ENT Surgery",
+                                "ar": "دكتوراة جراحة الأنف والأذن والحنجرة"
+                            },
+                            "text": {
+                                "en": "Cairo University",
+                                "ar": "جامعة القاهرة"
+                            },
+                            "image": "/images/doctor/conference.jpg"
+                        },
+                        {
+                            "year": "2008",
+                            "title": {
+                                "en": "AAFPRS Residency Travel Award",
+                                "ar": "جائزة الأكاديمية الأمريكية لجراحة تجميل الوجه"
+                            },
+                            "text": {
+                                "en": "For the most outstanding paper in facial plastic and reconstructive surgery. Chicago, Illinois.",
+                                "ar": "لأفضل بحث في جراحة تجميل وترميم الوجه. شيكاغو، إلينوي."
+                            },
+                            "image": "/images/certificates/aafprs-award.jpg"
+                        },
+                        {
+                            "year": "JHU",
+                            "title": {
+                                "en": "Post-Doctoral Fellow, Johns Hopkins",
+                                "ar": "زميل ما بعد الدكتوراة، جونز هوبكنز"
+                            },
+                            "text": {
+                                "en": "Department of Otolaryngology-Head & Neck Surgery, Johns Hopkins School of Medicine, USA.",
+                                "ar": "قسم جراحة الأنف والأذن والحنجرة والرأس والرقبة، كلية طب جونز هوبكنز، الولايات المتحدة."
+                            },
+                            "image": "/images/press/physicians-weekly.jpg"
+                        },
+                        {
+                            "year": "2019",
+                            "title": {
+                                "en": "Fellow of the European Board",
+                                "ar": "زميل البورد الأوروبي"
+                            },
+                            "text": {
+                                "en": "European Board of Otorhinolaryngology, Head & Neck Surgery (UEMS).",
+                                "ar": "البورد الأوروبي لجراحة الأنف والأذن والحنجرة والرأس والرقبة."
+                            },
+                            "image": "/images/certificates/european-board.jpg"
+                        },
+                        {
+                            "year": "2021",
+                            "title": {
+                                "en": "Top Doctor",
+                                "ar": "أفضل طبيب"
+                            },
+                            "text": {
+                                "en": "Recognised among top physicians for 2021.",
+                                "ar": "ضمن أفضل الأطباء لعام ٢٠٢١."
+                            },
+                            "image": "/images/certificates/top-doctor-2021.jpg"
+                        }
+                    ]
+                }
+            },
+            {
+                "type": "journey",
+                "data": {
+                    "eyebrow": {
+                        "en": "Your journey",
+                        "ar": "رحلتك معنا"
+                    },
+                    "title": {
+                        "en": "From first visit to full recovery",
+                        "ar": "من الزيارة الأولى حتى التعافي الكامل"
+                    },
+                    "items": [
+                        {
+                            "title": {
+                                "en": "Listen",
+                                "ar": "نستمع"
+                            },
+                            "text": {
+                                "en": "An unhurried consultation focused on your story, not just your symptoms.",
+                                "ar": "استشارة هادئة تركز على قصتك، لا على الأعراض فقط."
+                            }
+                        },
+                        {
+                            "title": {
+                                "en": "See",
+                                "ar": "نرى"
+                            },
+                            "text": {
+                                "en": "In-clinic endoscopy and imaging review so you see what we see.",
+                                "ar": "منظار في العيادة ومراجعة الأشعة لترى ما نراه."
+                            }
+                        },
+                        {
+                            "title": {
+                                "en": "Plan",
+                                "ar": "نخطط"
+                            },
+                            "text": {
+                                "en": "A clear, personal plan. Surgery only when it is the best answer.",
+                                "ar": "خطة واضحة وشخصية. والجراحة فقط عندما تكون الحل الأفضل."
+                            }
+                        },
+                        {
+                            "title": {
+                                "en": "Recover",
+                                "ar": "نتعافى"
+                            },
+                            "text": {
+                                "en": "Direct follow-up with Prof. Yehia until you are fully yourself again.",
+                                "ar": "متابعة مباشرة مع أ.د. طارق يحيى حتى تعود لطبيعتك تمامًا."
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "type": "press",
+                "data": {
+                    "eyebrow": {
+                        "en": "Published & featured",
+                        "ar": "أبحاث ومنشورات"
+                    },
+                    "title": {
+                        "en": "Research that shapes practice",
+                        "ar": "أبحاث تصنع الفارق"
+                    },
+                    "items": [
+                        {
+                            "outlet": "Physician's Weekly",
+                            "title": {
+                                "en": "Supracricoid laryngectomy: good functional recovery, excellent oncologic outcome",
+                                "ar": "استئصال الحنجرة فوق الحلقي: تعافٍ وظيفي جيد ونتائج ممتازة"
+                            },
+                            "image": "/images/press/physicians-weekly.jpg"
+                        },
+                        {
+                            "outlet": "ENT Today",
+                            "title": {
+                                "en": "Updates on management of papillary thyroid carcinoma",
+                                "ar": "مستجدات علاج سرطان الغدة الدرقية الحليمي"
+                            },
+                            "image": "/images/press/ent-today-thyroid.jpg"
+                        },
+                        {
+                            "outlet": "ENT Today",
+                            "title": {
+                                "en": "A practical protocol",
+                                "ar": "بروتوكول عملي"
+                            },
+                            "image": "/images/press/ent-today-protocol.jpg"
+                        },
+                        {
+                            "outlet": "Facial Plastic Times",
+                            "title": {
+                                "en": "Research grant and award recipients",
+                                "ar": "الحاصلون على منح وجوائز البحث"
+                            },
+                            "image": "/images/press/facial-plastic-times.jpg"
+                        }
+                    ]
+                }
+            },
+            {
+                "type": "gallery",
+                "data": {
+                    "eyebrow": {
+                        "en": "The clinic",
+                        "ar": "العيادة"
+                    },
+                    "title": {
+                        "en": "A calm space in the heart of Dokki",
+                        "ar": "مساحة هادئة في قلب الدقي"
+                    },
+                    "text": {
+                        "en": "Bright, private and designed around your comfort, minutes from Mohandessin and Zamalek.",
+                        "ar": "مضيئة وخاصة ومصممة لراحتك، على بعد دقائق من المهندسين والزمالك."
+                    },
+                    "images": [
+                        {
+                            "src": "/images/clinic/reception-1.jpg"
+                        },
+                        {
+                            "src": "/images/clinic/waiting-1.jpg"
+                        },
+                        {
+                            "src": "/images/clinic/reception-2.jpg"
+                        },
+                        {
+                            "src": "/images/clinic/waiting-2.jpg"
+                        }
+                    ]
+                }
+            },
+            {
+                "type": "testimonials",
+                "data": {
+                    "eyebrow": {
+                        "en": "Kind words",
+                        "ar": "كلمات طيبة"
+                    },
+                    "title": {
+                        "en": "Notes from our patients",
+                        "ar": "رسائل من مرضانا"
+                    }
+                }
+            },
+            {
+                "type": "faq",
+                "data": {
+                    "eyebrow": {
+                        "en": "Questions",
+                        "ar": "أسئلة شائعة"
+                    },
+                    "title": {
+                        "en": "Good to know before your visit",
+                        "ar": "معلومات مفيدة قبل زيارتك"
+                    }
+                }
+            },
+            {
+                "type": "cta",
+                "data": {
+                    "title": {
+                        "en": "Let's take the first breath together.",
+                        "ar": "لنأخذ النفس الأول معًا."
+                    },
+                    "text": {
+                        "en": "Book a private consultation at the Dokki clinic.",
+                        "ar": "احجز استشارة خاصة في عيادة الدقي."
+                    },
+                    "button_label": {
+                        "en": "Book your visit",
+                        "ar": "احجز زيارتك"
+                    },
+                    "button_url": "/contact"
+                }
+            }
+        ]
     },
-    "seo_title": {
-      "en": "Prof. Dr. Tarek Yehia | ENT, Head & Neck and Facial Plastic Surgery in Cairo",
-      "ar": "أ.د. طارق يحيى | جراحة الأنف والأذن والحنجرة والرأس والرقبة وتجميل الوجه"
-    },
-    "seo_description": {
-      "en": "Johns Hopkins-trained ENT, head & neck, skull base and facial plastic surgeon in Dokki, Giza. Endoscopic sinus surgery, voice, thyroid, rhinoplasty and more.",
-      "ar": "استشاري جراحة الأنف والأذن والحنجرة وقاع الجمجمة وتجميل الوجه، زميل جامعة جونز هوبكنز، بالدقي - الجيزة."
-    },
-    "is_published": true,
-    "sections": [
-      {
-        "type": "hero",
-        "data": {
-          "eyebrow": {
-            "en": "Ear · Nose · Throat · Head & Neck · Facial Plastics",
-            "ar": "أنف · أذن · حنجرة · رأس ورقبة · تجميل الوجه"
-          },
-          "title": {
-            "en": "Breathe. Hear. Speak. Live *beautifully.*",
-            "ar": "تنفّس. اسمع. تحدّث. وعِش *بجمال.*"
-          },
-          "subtitle": {
-            "en": "Johns Hopkins-trained surgical precision and European Board expertise, delivered with the calm, personal care of a private Cairo clinic.",
-            "ar": "دقة جراحية بتدريب جامعة جونز هوبكنز وخبرة البورد الأوروبي، مع رعاية شخصية هادئة في عيادة خاصة بالقاهرة."
-          },
-          "primary_label": {
-            "en": "Book a consultation",
-            "ar": "احجز استشارة"
-          },
-          "primary_url": "/contact",
-          "secondary_label": {
-            "en": "Chat on WhatsApp",
-            "ar": "تواصل عبر واتساب"
-          },
-          "image": "/images/doctor/portrait.jpg",
-          "badges": [
-            {
-              "label": {
-                "en": "Johns Hopkins Fellowship",
-                "ar": "زمالة جونز هوبكنز"
-              }
-            },
-            {
-              "label": {
-                "en": "European Board ORL-HNS",
-                "ar": "البورد الأوروبي للأنف والأذن"
-              }
-            },
-            {
-              "label": {
-                "en": "Top Doctor 2021",
-                "ar": "أفضل طبيب ٢٠٢١"
-              }
-            }
-          ]
-        }
-      },
-      {
-        "type": "marquee",
-        "data": {
-          "items": [
-            {
-              "label": {
-                "en": "Johns Hopkins School of Medicine",
-                "ar": "كلية طب جونز هوبكنز"
-              }
-            },
-            {
-              "label": {
-                "en": "Cairo University",
-                "ar": "جامعة القاهرة"
-              }
-            },
-            {
-              "label": {
-                "en": "European Board ORL-HNS",
-                "ar": "البورد الأوروبي ORL-HNS"
-              }
-            },
-            {
-              "label": {
-                "en": "American Academy of Facial Plastic Surgery",
-                "ar": "الأكاديمية الأمريكية لجراحة تجميل الوجه"
-              }
-            },
-            {
-              "label": {
-                "en": "The Laryngoscope",
-                "ar": "مجلة The Laryngoscope"
-              }
-            },
-            {
-              "label": {
-                "en": "ENT Today",
-                "ar": "ENT Today"
-              }
-            },
-            {
-              "label": {
-                "en": "Physician's Weekly",
-                "ar": "Physician's Weekly"
-              }
-            }
-          ]
-        }
-      },
-      {
-        "type": "manifesto",
-        "data": {
-          "eyebrow": {
-            "en": "The philosophy",
-            "ar": "الفلسفة"
-          },
-          "text": {
-            "en": "Every breath you take, every voice you love, every word you speak. They deserve a surgeon who listens first, explains clearly, and operates only when it truly matters.",
-            "ar": "كل نفس تأخذه، وكل صوت تحبه، وكل كلمة تنطقها. تستحق جرّاحًا يستمع أولًا، ويشرح بوضوح، ولا يلجأ للجراحة إلا عندما تكون ضرورية حقًا."
-          },
-          "signature": {
-            "en": "Prof. Dr. Tarek Yehia",
-            "ar": "أ.د. طارق يحيى"
-          }
-        }
-      },
-      {
-        "type": "anatomy",
-        "data": {
-          "eyebrow": {
-            "en": "Where does it bother you?",
-            "ar": "أين تشعر بالمشكلة؟"
-          },
-          "title": {
-            "en": "Explore by area",
-            "ar": "استكشف حسب المنطقة"
-          },
-          "subtitle": {
-            "en": "Tap an area to see the conditions Prof. Yehia treats there.",
-            "ar": "اضغط على أي منطقة لترى الحالات التي يعالجها أ.د. طارق يحيى."
-          }
-        }
-      },
-      {
-        "type": "specialties",
-        "data": {
-          "eyebrow": {
-            "en": "Specialties",
-            "ar": "التخصصات"
-          },
-          "title": {
-            "en": "Six disciplines. One surgeon who connects them.",
-            "ar": "ستة تخصصات. وجرّاح واحد يربط بينها."
-          },
-          "items": [
-            {
-              "area": "ear",
-              "title": {
-                "en": "Otology",
-                "ar": "جراحة الأذن"
-              },
-              "text": {
-                "en": "Hearing loss, chronic ear disease, tinnitus and balance, examined under the microscope.",
-                "ar": "ضعف السمع وأمراض الأذن المزمنة والطنين والاتزان، بالفحص الميكروسكوبي."
-              },
-              "image": "/images/surgery/microscope.jpg"
-            },
-            {
-              "area": "nose",
-              "title": {
-                "en": "Rhinology & Sinus",
-                "ar": "الأنف والجيوب الأنفية"
-              },
-              "text": {
-                "en": "Image-guided, computer-assisted 3D endoscopic sinus surgery for lasting relief.",
-                "ar": "جراحة مناظير الجيوب ثلاثية الأبعاد الموجهة بالكمبيوتر لراحة دائمة."
-              },
-              "image": "/images/doctor/imaging-review.jpg"
-            },
-            {
-              "area": "throat",
-              "title": {
-                "en": "Laryngology & Voice",
-                "ar": "الحنجرة والصوت"
-              },
-              "text": {
-                "en": "Laser and microlaryngeal surgery that protects the voice you rely on.",
-                "ar": "جراحات الليزر والحنجرة الميكروسكوبية التي تحمي صوتك."
-              },
-              "image": "/images/surgery/microscope-2.jpg"
-            },
-            {
-              "area": "head-neck",
-              "title": {
-                "en": "Head & Neck Surgery",
-                "ar": "جراحة الرأس والرقبة"
-              },
-              "text": {
-                "en": "Thyroid, salivary and organ-preserving cancer surgery, published and peer-reviewed.",
-                "ar": "جراحات الغدة الدرقية واللعابية والأورام مع الحفاظ على الأعضاء، بأبحاث منشورة ومحكّمة."
-              },
-              "image": "/images/doctor/scrubs.jpg"
-            },
-            {
-              "area": "skull-base",
-              "title": {
-                "en": "Skull Base Surgery",
-                "ar": "جراحة قاع الجمجمة"
-              },
-              "text": {
-                "en": "Endoscopic and microscopic approaches guided by fused CT-MRI navigation.",
-                "ar": "مناظير وميكروسكوب بتوجيه دمج صور الأشعة المقطعية والرنين."
-              },
-              "image": "/images/surgery/feature.jpg"
-            },
-            {
-              "area": "facial",
-              "title": {
-                "en": "Facial Plastic & Reconstructive",
-                "ar": "تجميل وترميم الوجه"
-              },
-              "text": {
-                "en": "Rhinoplasty, reconstruction and reanimation, recognised by the AAFPRS.",
-                "ar": "تجميل الأنف والترميم وعلاج شلل الوجه، بتقدير من الأكاديمية الأمريكية."
-              },
-              "image": "/images/doctor/handshake.jpg"
-            }
-          ]
-        }
-      },
-      {
-        "type": "technology",
-        "data": {
-          "eyebrow": {
-            "en": "Latest technology",
-            "ar": "أحدث التقنيات"
-          },
-          "title": {
-            "en": "Surgery you can barely see. Results you will feel.",
-            "ar": "جراحة بالكاد تُرى. ونتائج ستشعر بها."
-          },
-          "text": {
-            "en": "Minimally invasive techniques mean smaller incisions, less pain and a faster return to your life.",
-            "ar": "التقنيات طفيفة التوغل تعني جروحًا أصغر وألمًا أقل وعودة أسرع لحياتك."
-          },
-          "image": "/images/surgery/operating-room.jpg",
-          "items": [
-            {
-              "title": {
-                "en": "Laser head & neck surgery",
-                "ar": "جراحة الرأس والرقبة بالليزر"
-              },
-              "text": {
-                "en": "Precise tissue removal through the mouth, without external incisions.",
-                "ar": "إزالة دقيقة للأنسجة عبر الفم دون جروح خارجية."
-              }
-            },
-            {
-              "title": {
-                "en": "Image-guided 3D endoscopic sinus surgery",
-                "ar": "جراحة مناظير الجيوب ثلاثية الأبعاد الموجهة"
-              },
-              "text": {
-                "en": "Computer-assisted navigation for safety around the eyes and brain.",
-                "ar": "ملاحة بالكمبيوتر لأمان أعلى حول العين والمخ."
-              }
-            },
-            {
-              "title": {
-                "en": "Fused CT-MRI imaging",
-                "ar": "دمج الأشعة المقطعية والرنين"
-              },
-              "text": {
-                "en": "Bone and soft tissue mapped together for millimetre-level planning.",
-                "ar": "رسم العظام والأنسجة معًا لتخطيط بدقة الملليمتر."
-              }
-            },
-            {
-              "title": {
-                "en": "Microscopic & endoscopic skull base surgery",
-                "ar": "جراحة قاع الجمجمة بالميكروسكوب والمنظار"
-              },
-              "text": {
-                "en": "Reaching deep structures through natural pathways.",
-                "ar": "الوصول إلى التراكيب العميقة عبر المسارات الطبيعية."
-              }
-            }
-          ]
-        }
-      },
-      {
-        "type": "timeline",
-        "data": {
-          "eyebrow": {
-            "en": "Credentials",
-            "ar": "المؤهلات"
-          },
-          "title": {
-            "en": "Trained on two continents. Recognised on both.",
-            "ar": "تدريب في قارتين. وتقدير في كلتيهما."
-          },
-          "items": [
-            {
-              "year": "PhD",
-              "title": {
-                "en": "Doctorate in ENT Surgery",
-                "ar": "دكتوراة جراحة الأنف والأذن والحنجرة"
-              },
-              "text": {
-                "en": "Cairo University",
-                "ar": "جامعة القاهرة"
-              },
-              "image": "/images/doctor/conference.jpg"
-            },
-            {
-              "year": "2008",
-              "title": {
-                "en": "AAFPRS Residency Travel Award",
-                "ar": "جائزة الأكاديمية الأمريكية لجراحة تجميل الوجه"
-              },
-              "text": {
-                "en": "For the most outstanding paper in facial plastic and reconstructive surgery. Chicago, Illinois.",
-                "ar": "لأفضل بحث في جراحة تجميل وترميم الوجه. شيكاغو، إلينوي."
-              },
-              "image": "/images/certificates/aafprs-award.jpg"
-            },
-            {
-              "year": "JHU",
-              "title": {
-                "en": "Post-Doctoral Fellow, Johns Hopkins",
-                "ar": "زميل ما بعد الدكتوراة، جونز هوبكنز"
-              },
-              "text": {
-                "en": "Department of Otolaryngology-Head & Neck Surgery, Johns Hopkins School of Medicine, USA.",
-                "ar": "قسم جراحة الأنف والأذن والحنجرة والرأس والرقبة، كلية طب جونز هوبكنز، الولايات المتحدة."
-              },
-              "image": "/images/press/physicians-weekly.jpg"
-            },
-            {
-              "year": "2019",
-              "title": {
-                "en": "Fellow of the European Board",
-                "ar": "زميل البورد الأوروبي"
-              },
-              "text": {
-                "en": "European Board of Otorhinolaryngology, Head & Neck Surgery (UEMS).",
-                "ar": "البورد الأوروبي لجراحة الأنف والأذن والحنجرة والرأس والرقبة."
-              },
-              "image": "/images/certificates/european-board.jpg"
-            },
-            {
-              "year": "2021",
-              "title": {
-                "en": "Top Doctor",
-                "ar": "أفضل طبيب"
-              },
-              "text": {
-                "en": "Recognised among top physicians for 2021.",
-                "ar": "ضمن أفضل الأطباء لعام ٢٠٢١."
-              },
-              "image": "/images/certificates/top-doctor-2021.jpg"
-            }
-          ]
-        }
-      },
-      {
-        "type": "journey",
-        "data": {
-          "eyebrow": {
-            "en": "Your journey",
-            "ar": "رحلتك معنا"
-          },
-          "title": {
-            "en": "From first visit to full recovery",
-            "ar": "من الزيارة الأولى حتى التعافي الكامل"
-          },
-          "items": [
-            {
-              "title": {
-                "en": "Listen",
-                "ar": "نستمع"
-              },
-              "text": {
-                "en": "An unhurried consultation focused on your story, not just your symptoms.",
-                "ar": "استشارة هادئة تركز على قصتك، لا على الأعراض فقط."
-              }
-            },
-            {
-              "title": {
-                "en": "See",
-                "ar": "نرى"
-              },
-              "text": {
-                "en": "In-clinic endoscopy and imaging review so you see what we see.",
-                "ar": "منظار في العيادة ومراجعة الأشعة لترى ما نراه."
-              }
-            },
-            {
-              "title": {
-                "en": "Plan",
-                "ar": "نخطط"
-              },
-              "text": {
-                "en": "A clear, personal plan. Surgery only when it is the best answer.",
-                "ar": "خطة واضحة وشخصية. والجراحة فقط عندما تكون الحل الأفضل."
-              }
-            },
-            {
-              "title": {
-                "en": "Recover",
-                "ar": "نتعافى"
-              },
-              "text": {
-                "en": "Direct follow-up with Prof. Yehia until you are fully yourself again.",
-                "ar": "متابعة مباشرة مع أ.د. طارق يحيى حتى تعود لطبيعتك تمامًا."
-              }
-            }
-          ]
-        }
-      },
-      {
-        "type": "press",
-        "data": {
-          "eyebrow": {
-            "en": "Published & featured",
-            "ar": "أبحاث ومنشورات"
-          },
-          "title": {
-            "en": "Research that shapes practice",
-            "ar": "أبحاث تصنع الفارق"
-          },
-          "items": [
-            {
-              "outlet": "Physician's Weekly",
-              "title": {
-                "en": "Supracricoid laryngectomy: good functional recovery, excellent oncologic outcome",
-                "ar": "استئصال الحنجرة فوق الحلقي: تعافٍ وظيفي جيد ونتائج ممتازة"
-              },
-              "image": "/images/press/physicians-weekly.jpg"
-            },
-            {
-              "outlet": "ENT Today",
-              "title": {
-                "en": "Updates on management of papillary thyroid carcinoma",
-                "ar": "مستجدات علاج سرطان الغدة الدرقية الحليمي"
-              },
-              "image": "/images/press/ent-today-thyroid.jpg"
-            },
-            {
-              "outlet": "ENT Today",
-              "title": {
-                "en": "A practical protocol",
-                "ar": "بروتوكول عملي"
-              },
-              "image": "/images/press/ent-today-protocol.jpg"
-            },
-            {
-              "outlet": "Facial Plastic Times",
-              "title": {
-                "en": "Research grant and award recipients",
-                "ar": "الحاصلون على منح وجوائز البحث"
-              },
-              "image": "/images/press/facial-plastic-times.jpg"
-            }
-          ]
-        }
-      },
-      {
-        "type": "gallery",
-        "data": {
-          "eyebrow": {
-            "en": "The clinic",
-            "ar": "العيادة"
-          },
-          "title": {
-            "en": "A calm space in the heart of Dokki",
-            "ar": "مساحة هادئة في قلب الدقي"
-          },
-          "text": {
-            "en": "Bright, private and designed around your comfort, minutes from Mohandessin and Zamalek.",
-            "ar": "مضيئة وخاصة ومصممة لراحتك، على بعد دقائق من المهندسين والزمالك."
-          },
-          "images": [
-            {
-              "src": "/images/clinic/reception-1.jpg"
-            },
-            {
-              "src": "/images/clinic/waiting-1.jpg"
-            },
-            {
-              "src": "/images/clinic/reception-2.jpg"
-            },
-            {
-              "src": "/images/clinic/waiting-2.jpg"
-            }
-          ]
-        }
-      },
-      {
-        "type": "testimonials",
-        "data": {
-          "eyebrow": {
-            "en": "Kind words",
-            "ar": "كلمات طيبة"
-          },
-          "title": {
-            "en": "Notes from our patients",
-            "ar": "رسائل من مرضانا"
-          }
-        }
-      },
-      {
-        "type": "faq",
-        "data": {
-          "eyebrow": {
-            "en": "Questions",
-            "ar": "أسئلة شائعة"
-          },
-          "title": {
-            "en": "Good to know before your visit",
-            "ar": "معلومات مفيدة قبل زيارتك"
-          }
-        }
-      },
-      {
-        "type": "cta",
-        "data": {
-          "title": {
-            "en": "Let's take the first breath together.",
-            "ar": "لنأخذ النفس الأول معًا."
-          },
-          "text": {
-            "en": "Book a private consultation at the Dokki clinic.",
-            "ar": "احجز استشارة خاصة في عيادة الدقي."
-          },
-          "button_label": {
-            "en": "Book your visit",
-            "ar": "احجز زيارتك"
-          },
-          "button_url": "/contact"
-        }
-      }
-    ]
-  },
-  {
-    "slug": "about",
-    "title": {
-      "en": "About",
-      "ar": "عن الدكتور"
-    },
-    "seo_title": {
-      "en": "About Prof. Dr. Tarek Yehia",
-      "ar": "عن أ.د. طارق يحيى"
-    },
-    "seo_description": {
-      "en": "Professor of ENT surgery, Johns Hopkins post-doctoral fellow and Fellow of the European Board ORL-HNS.",
-      "ar": "أستاذ جراحة الأنف والأذن والحنجرة، زميل جونز هوبكنز وزميل البورد الأوروبي."
-    },
-    "is_published": true,
-    "sections": [
-      {
-        "type": "page_hero",
-        "data": {
-          "eyebrow": {
+    {
+        "slug": "about",
+        "title": {
             "en": "About",
             "ar": "عن الدكتور"
-          },
-          "title": {
-            "en": "Prof. Dr. *Tarek Yehia*",
-            "ar": "الأستاذ الدكتور *طارق يحيى*"
-          },
-          "subtitle": {
-            "en": "MD, PhD, MSc, MBA. Consultant of ENT, Head & Neck, Skull Base and Facial Plastic Surgery.",
-            "ar": "دكتوراة جراحة الأنف والأذن والحنجرة - جامعة القاهرة. استشاري جراحة ومناظير قاع الجمجمة والرأس والرقبة وتشوهات وتجميل الوجه."
-          },
-          "image": "/images/doctor/portrait.jpg"
-        }
-      },
-      {
-        "type": "image_text",
-        "data": {
-          "eyebrow": {
-            "en": "The surgeon",
-            "ar": "الجرّاح"
-          },
-          "title": {
-            "en": "Cairo roots. Johns Hopkins precision.",
-            "ar": "جذور قاهرية. ودقة جونز هوبكنز."
-          },
-          "text": {
-            "en": "Prof. Tarek Yehia earned his doctorate in ENT surgery at Cairo University and completed a post-doctoral fellowship in Otolaryngology-Head & Neck Surgery at the Johns Hopkins School of Medicine in the United States.\n\nHis research on organ-preserving laryngeal cancer surgery and head and neck oncology has been published in The Laryngoscope and featured in ENT Today and Physician's Weekly. In 2008 the American Academy of Facial Plastic and Reconstructive Surgery honoured him for the most outstanding paper in facial plastic and reconstructive surgery.\n\nToday he brings that experience home to a private clinic in Dokki, where every patient is seen personally, every option is explained, and surgery is offered only when it is truly the best answer.",
-            "ar": "حصل أ.د. طارق يحيى على الدكتوراة في جراحة الأنف والأذن والحنجرة من جامعة القاهرة، وأتم زمالة ما بعد الدكتوراة في جراحة الأنف والأذن والحنجرة والرأس والرقبة بكلية طب جونز هوبكنز بالولايات المتحدة الأمريكية.\n\nنُشرت أبحاثه في جراحات الحنجرة التي تحافظ على العضو وأورام الرأس والرقبة في مجلة The Laryngoscope، وتناولتها مجلتا ENT Today وPhysician's Weekly. وفي عام ٢٠٠٨ كرمته الأكاديمية الأمريكية لجراحة تجميل وترميم الوجه لأفضل بحث في هذا المجال.\n\nواليوم يقدم هذه الخبرة في عيادته الخاصة بالدقي، حيث يرى كل مريض بنفسه، ويشرح كل الخيارات، ولا يلجأ للجراحة إلا عندما تكون الحل الأفضل فعلًا."
-          },
-          "image": "/images/doctor/conference.jpg"
-        }
-      },
-      {
-        "type": "timeline",
-        "data": {
-          "eyebrow": {
-            "en": "Milestones",
-            "ar": "محطات"
-          },
-          "title": {
-            "en": "A career built on evidence",
-            "ar": "مسيرة مبنية على الدليل العلمي"
-          },
-          "items": [
+        },
+        "seo_title": {
+            "en": "About Prof. Dr. Tarek Yehia",
+            "ar": "عن أ.د. طارق يحيى"
+        },
+        "seo_description": {
+            "en": "Professor of ENT surgery, Johns Hopkins post-doctoral fellow and Fellow of the European Board ORL-HNS.",
+            "ar": "أستاذ جراحة الأنف والأذن والحنجرة، زميل جونز هوبكنز وزميل البورد الأوروبي."
+        },
+        "is_published": true,
+        "sections": [
             {
-              "year": "PhD",
-              "title": {
-                "en": "Doctorate in ENT Surgery",
-                "ar": "دكتوراة جراحة الأنف والأذن والحنجرة"
-              },
-              "text": {
-                "en": "Cairo University",
-                "ar": "جامعة القاهرة"
-              },
-              "image": "/images/doctor/conference.jpg"
+                "type": "page_hero",
+                "data": {
+                    "eyebrow": {
+                        "en": "About",
+                        "ar": "عن الدكتور"
+                    },
+                    "title": {
+                        "en": "Prof. Dr. *Tarek Yehia*",
+                        "ar": "الأستاذ الدكتور *طارق يحيى*"
+                    },
+                    "subtitle": {
+                        "en": "MD, PhD, MSc, MBA. Consultant of ENT, Head & Neck, Skull Base and Facial Plastic Surgery.",
+                        "ar": "دكتوراة جراحة الأنف والأذن والحنجرة - جامعة القاهرة. استشاري جراحة ومناظير قاع الجمجمة والرأس والرقبة وتشوهات وتجميل الوجه."
+                    },
+                    "image": "/images/doctor/portrait.jpg"
+                }
             },
             {
-              "year": "2008",
-              "title": {
-                "en": "AAFPRS Residency Travel Award",
-                "ar": "جائزة الأكاديمية الأمريكية لجراحة تجميل الوجه"
-              },
-              "text": {
-                "en": "Chicago, Illinois",
-                "ar": "شيكاغو، إلينوي"
-              },
-              "image": "/images/certificates/aafprs-award.jpg"
+                "type": "image_text",
+                "data": {
+                    "eyebrow": {
+                        "en": "The surgeon",
+                        "ar": "الجرّاح"
+                    },
+                    "title": {
+                        "en": "Cairo roots. Johns Hopkins precision.",
+                        "ar": "جذور قاهرية. ودقة جونز هوبكنز."
+                    },
+                    "text": {
+                        "en": "Prof. Tarek Yehia earned his doctorate in ENT surgery at Cairo University and completed a post-doctoral fellowship in Otolaryngology-Head & Neck Surgery at the Johns Hopkins School of Medicine in the United States.\n\nHis research on organ-preserving laryngeal cancer surgery and head and neck oncology has been published in The Laryngoscope and featured in ENT Today and Physician's Weekly. In 2008 the American Academy of Facial Plastic and Reconstructive Surgery honoured him for the most outstanding paper in facial plastic and reconstructive surgery.\n\nToday he brings that experience home to a private clinic in Dokki, where every patient is seen personally, every option is explained, and surgery is offered only when it is truly the best answer.",
+                        "ar": "حصل أ.د. طارق يحيى على الدكتوراة في جراحة الأنف والأذن والحنجرة من جامعة القاهرة، وأتم زمالة ما بعد الدكتوراة في جراحة الأنف والأذن والحنجرة والرأس والرقبة بكلية طب جونز هوبكنز بالولايات المتحدة الأمريكية.\n\nنُشرت أبحاثه في جراحات الحنجرة التي تحافظ على العضو وأورام الرأس والرقبة في مجلة The Laryngoscope، وتناولتها مجلتا ENT Today وPhysician's Weekly. وفي عام ٢٠٠٨ كرمته الأكاديمية الأمريكية لجراحة تجميل وترميم الوجه لأفضل بحث في هذا المجال.\n\nواليوم يقدم هذه الخبرة في عيادته الخاصة بالدقي، حيث يرى كل مريض بنفسه، ويشرح كل الخيارات، ولا يلجأ للجراحة إلا عندما تكون الحل الأفضل فعلًا."
+                    },
+                    "image": "/images/doctor/conference.jpg"
+                }
             },
             {
-              "year": "JHU",
-              "title": {
-                "en": "Johns Hopkins Fellowship",
-                "ar": "زمالة جونز هوبكنز"
-              },
-              "text": {
-                "en": "Otolaryngology-Head & Neck Surgery",
-                "ar": "جراحة الأنف والأذن والحنجرة والرأس والرقبة"
-              },
-              "image": "/images/press/physicians-weekly.jpg"
+                "type": "timeline",
+                "data": {
+                    "eyebrow": {
+                        "en": "Milestones",
+                        "ar": "محطات"
+                    },
+                    "title": {
+                        "en": "A career built on evidence",
+                        "ar": "مسيرة مبنية على الدليل العلمي"
+                    },
+                    "items": [
+                        {
+                            "year": "PhD",
+                            "title": {
+                                "en": "Doctorate in ENT Surgery",
+                                "ar": "دكتوراة جراحة الأنف والأذن والحنجرة"
+                            },
+                            "text": {
+                                "en": "Cairo University",
+                                "ar": "جامعة القاهرة"
+                            },
+                            "image": "/images/doctor/conference.jpg"
+                        },
+                        {
+                            "year": "2008",
+                            "title": {
+                                "en": "AAFPRS Residency Travel Award",
+                                "ar": "جائزة الأكاديمية الأمريكية لجراحة تجميل الوجه"
+                            },
+                            "text": {
+                                "en": "Chicago, Illinois",
+                                "ar": "شيكاغو، إلينوي"
+                            },
+                            "image": "/images/certificates/aafprs-award.jpg"
+                        },
+                        {
+                            "year": "JHU",
+                            "title": {
+                                "en": "Johns Hopkins Fellowship",
+                                "ar": "زمالة جونز هوبكنز"
+                            },
+                            "text": {
+                                "en": "Otolaryngology-Head & Neck Surgery",
+                                "ar": "جراحة الأنف والأذن والحنجرة والرأس والرقبة"
+                            },
+                            "image": "/images/press/physicians-weekly.jpg"
+                        },
+                        {
+                            "year": "2019",
+                            "title": {
+                                "en": "European Board Fellow",
+                                "ar": "زميل البورد الأوروبي"
+                            },
+                            "text": {
+                                "en": "UEMS ORL-HNS",
+                                "ar": "UEMS ORL-HNS"
+                            },
+                            "image": "/images/certificates/european-board.jpg"
+                        },
+                        {
+                            "year": "2021",
+                            "title": {
+                                "en": "Top Doctor",
+                                "ar": "أفضل طبيب"
+                            },
+                            "text": {
+                                "en": "Physician recognition",
+                                "ar": "تقدير الأطباء"
+                            },
+                            "image": "/images/certificates/top-doctor-2021.jpg"
+                        }
+                    ]
+                }
             },
             {
-              "year": "2019",
-              "title": {
-                "en": "European Board Fellow",
-                "ar": "زميل البورد الأوروبي"
-              },
-              "text": {
-                "en": "UEMS ORL-HNS",
-                "ar": "UEMS ORL-HNS"
-              },
-              "image": "/images/certificates/european-board.jpg"
+                "type": "certificates",
+                "data": {
+                    "eyebrow": {
+                        "en": "Certificates",
+                        "ar": "الشهادات"
+                    },
+                    "title": {
+                        "en": "Recognition",
+                        "ar": "التقدير"
+                    },
+                    "images": [
+                        {
+                            "src": "/images/certificates/european-board.jpg",
+                            "caption": {
+                                "en": "European Board of ORL-HNS, 2019",
+                                "ar": "البورد الأوروبي، ٢٠١٩"
+                            }
+                        },
+                        {
+                            "src": "/images/certificates/aafprs-award.jpg",
+                            "caption": {
+                                "en": "AAFPRS Residency Travel Award, 2008",
+                                "ar": "جائزة الأكاديمية الأمريكية، ٢٠٠٨"
+                            }
+                        },
+                        {
+                            "src": "/images/certificates/top-doctor-2021.jpg",
+                            "caption": {
+                                "en": "Top Doctor, 2021",
+                                "ar": "أفضل طبيب، ٢٠٢١"
+                            }
+                        }
+                    ]
+                }
             },
             {
-              "year": "2021",
-              "title": {
-                "en": "Top Doctor",
-                "ar": "أفضل طبيب"
-              },
-              "text": {
-                "en": "Physician recognition",
-                "ar": "تقدير الأطباء"
-              },
-              "image": "/images/certificates/top-doctor-2021.jpg"
+                "type": "gallery",
+                "data": {
+                    "eyebrow": {
+                        "en": "Moments",
+                        "ar": "لحظات"
+                    },
+                    "title": {
+                        "en": "Behind every case, a person",
+                        "ar": "خلف كل حالة إنسان"
+                    },
+                    "text": {
+                        "en": "",
+                        "ar": ""
+                    },
+                    "images": [
+                        {
+                            "src": "/images/moments/moment-13.jpg"
+                        },
+                        {
+                            "src": "/images/surgery/theatre.jpg"
+                        },
+                        {
+                            "src": "/images/moments/moment-17.jpg"
+                        },
+                        {
+                            "src": "/images/doctor/handshake.jpg"
+                        },
+                        {
+                            "src": "/images/moments/moment-18.jpg"
+                        },
+                        {
+                            "src": "/images/moments/moment-20.jpg"
+                        }
+                    ]
+                }
+            },
+            {
+                "type": "cta",
+                "data": {
+                    "title": {
+                        "en": "Meet Prof. Yehia in person.",
+                        "ar": "قابل أ.د. طارق يحيى شخصيًا."
+                    },
+                    "text": {
+                        "en": "Consultations are by appointment at the Dokki clinic.",
+                        "ar": "الاستشارات بموعد مسبق في عيادة الدقي."
+                    },
+                    "button_label": {
+                        "en": "Request an appointment",
+                        "ar": "اطلب موعدًا"
+                    },
+                    "button_url": "/contact"
+                }
             }
-          ]
-        }
-      },
-      {
-        "type": "certificates",
-        "data": {
-          "eyebrow": {
-            "en": "Certificates",
-            "ar": "الشهادات"
-          },
-          "title": {
-            "en": "Recognition",
-            "ar": "التقدير"
-          },
-          "images": [
-            {
-              "src": "/images/certificates/european-board.jpg",
-              "caption": {
-                "en": "European Board of ORL-HNS, 2019",
-                "ar": "البورد الأوروبي، ٢٠١٩"
-              }
-            },
-            {
-              "src": "/images/certificates/aafprs-award.jpg",
-              "caption": {
-                "en": "AAFPRS Residency Travel Award, 2008",
-                "ar": "جائزة الأكاديمية الأمريكية، ٢٠٠٨"
-              }
-            },
-            {
-              "src": "/images/certificates/top-doctor-2021.jpg",
-              "caption": {
-                "en": "Top Doctor, 2021",
-                "ar": "أفضل طبيب، ٢٠٢١"
-              }
-            }
-          ]
-        }
-      },
-      {
-        "type": "gallery",
-        "data": {
-          "eyebrow": {
-            "en": "Moments",
-            "ar": "لحظات"
-          },
-          "title": {
-            "en": "Behind every case, a person",
-            "ar": "خلف كل حالة إنسان"
-          },
-          "text": {
-            "en": "",
-            "ar": ""
-          },
-          "images": [
-            {
-              "src": "/images/moments/moment-13.jpg"
-            },
-            {
-              "src": "/images/surgery/theatre.jpg"
-            },
-            {
-              "src": "/images/moments/moment-17.jpg"
-            },
-            {
-              "src": "/images/doctor/handshake.jpg"
-            },
-            {
-              "src": "/images/moments/moment-18.jpg"
-            },
-            {
-              "src": "/images/moments/moment-20.jpg"
-            }
-          ]
-        }
-      },
-      {
-        "type": "cta",
-        "data": {
-          "title": {
-            "en": "Meet Prof. Yehia in person.",
-            "ar": "قابل أ.د. طارق يحيى شخصيًا."
-          },
-          "text": {
-            "en": "Consultations are by appointment at the Dokki clinic.",
-            "ar": "الاستشارات بموعد مسبق في عيادة الدقي."
-          },
-          "button_label": {
-            "en": "Request an appointment",
-            "ar": "اطلب موعدًا"
-          },
-          "button_url": "/contact"
-        }
-      }
-    ]
-  },
-  {
-    "slug": "conditions",
-    "title": {
-      "en": "Conditions & Treatments",
-      "ar": "الحالات والعلاجات"
+        ]
     },
-    "seo_title": {
-      "en": "ENT Conditions & Treatments | Prof. Dr. Tarek Yehia",
-      "ar": "الحالات والعلاجات | أ.د. طارق يحيى"
-    },
-    "seo_description": {
-      "en": "Ear, nose, throat, head & neck, skull base and facial plastic conditions treated in Dokki, Giza.",
-      "ar": "حالات الأنف والأذن والحنجرة والرأس والرقبة وقاع الجمجمة وتجميل الوجه."
-    },
-    "is_published": true,
-    "sections": [
-      {
-        "type": "page_hero",
-        "data": {
-          "eyebrow": {
-            "en": "Conditions & treatments",
+    {
+        "slug": "conditions",
+        "title": {
+            "en": "Conditions & Treatments",
             "ar": "الحالات والعلاجات"
-          },
-          "title": {
-            "en": "Find your *answer*",
-            "ar": "اعثر على *إجابتك*"
-          },
-          "subtitle": {
-            "en": "Clear, honest information about the conditions we treat, and how we treat them.",
-            "ar": "معلومات واضحة وصادقة عن الحالات التي نعالجها وكيف نعالجها."
-          },
-          "image": ""
-        }
-      }
-    ]
-  },
-  {
-    "slug": "insights",
-    "title": {
-      "en": "Insights",
-      "ar": "مقالات"
+        },
+        "seo_title": {
+            "en": "ENT Conditions & Treatments | Prof. Dr. Tarek Yehia",
+            "ar": "الحالات والعلاجات | أ.د. طارق يحيى"
+        },
+        "seo_description": {
+            "en": "Ear, nose, throat, head & neck, skull base and facial plastic conditions treated in Dokki, Giza.",
+            "ar": "حالات الأنف والأذن والحنجرة والرأس والرقبة وقاع الجمجمة وتجميل الوجه."
+        },
+        "is_published": true,
+        "sections": [
+            {
+                "type": "page_hero",
+                "data": {
+                    "eyebrow": {
+                        "en": "Conditions & treatments",
+                        "ar": "الحالات والعلاجات"
+                    },
+                    "title": {
+                        "en": "Find your *answer*",
+                        "ar": "اعثر على *إجابتك*"
+                    },
+                    "subtitle": {
+                        "en": "Clear, honest information about the conditions we treat, and how we treat them.",
+                        "ar": "معلومات واضحة وصادقة عن الحالات التي نعالجها وكيف نعالجها."
+                    },
+                    "image": ""
+                }
+            }
+        ]
     },
-    "seo_title": {
-      "en": "Insights | Prof. Dr. Tarek Yehia",
-      "ar": "مقالات | أ.د. طارق يحيى"
-    },
-    "seo_description": {
-      "en": "Articles on ENT health, surgery and recovery.",
-      "ar": "مقالات عن صحة الأنف والأذن والحنجرة والجراحة والتعافي."
-    },
-    "is_published": true,
-    "sections": [
-      {
-        "type": "page_hero",
-        "data": {
-          "eyebrow": {
+    {
+        "slug": "insights",
+        "title": {
             "en": "Insights",
             "ar": "مقالات"
-          },
-          "title": {
-            "en": "Knowledge, *clearly* explained",
-            "ar": "المعرفة، *بوضوح*"
-          },
-          "subtitle": {
-            "en": "Notes from the clinic and the operating room.",
-            "ar": "ملاحظات من العيادة وغرفة العمليات."
-          },
-          "image": ""
-        }
-      }
-    ]
-  },
-  {
-    "slug": "contact",
-    "title": {
-      "en": "Contact",
-      "ar": "تواصل معنا"
+        },
+        "seo_title": {
+            "en": "Insights | Prof. Dr. Tarek Yehia",
+            "ar": "مقالات | أ.د. طارق يحيى"
+        },
+        "seo_description": {
+            "en": "Articles on ENT health, surgery and recovery.",
+            "ar": "مقالات عن صحة الأنف والأذن والحنجرة والجراحة والتعافي."
+        },
+        "is_published": true,
+        "sections": [
+            {
+                "type": "page_hero",
+                "data": {
+                    "eyebrow": {
+                        "en": "Insights",
+                        "ar": "مقالات"
+                    },
+                    "title": {
+                        "en": "Knowledge, *clearly* explained",
+                        "ar": "المعرفة، *بوضوح*"
+                    },
+                    "subtitle": {
+                        "en": "Notes from the clinic and the operating room.",
+                        "ar": "ملاحظات من العيادة وغرفة العمليات."
+                    },
+                    "image": ""
+                }
+            }
+        ]
     },
-    "seo_title": {
-      "en": "Book a Consultation | Prof. Dr. Tarek Yehia, Dokki",
-      "ar": "احجز استشارة | أ.د. طارق يحيى، الدقي"
-    },
-    "seo_description": {
-      "en": "74 Mosadak St, 1st floor, Dokki, Giza. Call 01509095777.",
-      "ar": "٧٤ ش مصدق - الدور الأول - الدقي - الجيزة. ٠١٥٠٩٠٩٥٧٧٧"
-    },
-    "is_published": true,
-    "sections": [
-      {
-        "type": "page_hero",
-        "data": {
-          "eyebrow": {
+    {
+        "slug": "contact",
+        "title": {
             "en": "Contact",
             "ar": "تواصل معنا"
-          },
-          "title": {
-            "en": "We'd love to *hear* from you",
-            "ar": "يسعدنا أن *نسمع* منك"
-          },
-          "subtitle": {
-            "en": "Send a request and the clinic team will call you to confirm a time.",
-            "ar": "أرسل طلبك وسيتواصل معك فريق العيادة لتأكيد الموعد."
-          },
-          "image": ""
-        }
-      }
-    ]
-  }
+        },
+        "seo_title": {
+            "en": "Book a Consultation | Prof. Dr. Tarek Yehia, Dokki",
+            "ar": "احجز استشارة | أ.د. طارق يحيى، الدقي"
+        },
+        "seo_description": {
+            "en": "74 Mosadak St, 1st floor, Dokki, Giza. Call 01509095777.",
+            "ar": "٧٤ ش مصدق - الدور الأول - الدقي - الجيزة. ٠١٥٠٩٠٩٥٧٧٧"
+        },
+        "is_published": true,
+        "sections": [
+            {
+                "type": "page_hero",
+                "data": {
+                    "eyebrow": {
+                        "en": "Contact",
+                        "ar": "تواصل معنا"
+                    },
+                    "title": {
+                        "en": "We'd love to *hear* from you",
+                        "ar": "يسعدنا أن *نسمع* منك"
+                    },
+                    "subtitle": {
+                        "en": "Send a request and the clinic team will call you to confirm a time.",
+                        "ar": "أرسل طلبك وسيتواصل معك فريق العيادة لتأكيد الموعد."
+                    },
+                    "image": ""
+                }
+            }
+        ]
+    }
 ]
