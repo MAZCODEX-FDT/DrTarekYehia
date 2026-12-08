@@ -1,1 +1,107 @@
-[]
+[
+    {
+        "category": "rhinoplasty",
+        "title": {
+            "en": "Rhinoplasty",
+            "ar": "تجميل الأنف"
+        },
+        "caption": {
+            "en": "Nasal reshaping for a balanced, natural profile.",
+            "ar": "إعادة تشكيل الأنف لملامح متناسقة وطبيعية."
+        },
+        "before_image": "/images/results/rhinoplasty-1-before.jpg",
+        "after_image": "/images/results/rhinoplasty-1-after.jpg",
+        "consent": true,
+        "is_published": true
+    },
+    {
+        "category": "reanimation",
+        "title": {
+            "en": "Facial paralysis reanimation",
+            "ar": "علاج شلل الوجه"
+        },
+        "caption": {
+            "en": "Restoring symmetry and movement to the face.",
+            "ar": "استعادة تناسق الوجه وحركته."
+        },
+        "before_image": "/images/results/reanimation-1-before.jpg",
+        "after_image": "/images/results/reanimation-1-after.jpg",
+        "consent": true,
+        "is_published": true
+    },
+    {
+        "category": "reconstruction",
+        "title": {
+            "en": "Nasal skin cancer reconstruction",
+            "ar": "ترميم الأنف بعد استئصال ورم جلدي"
+        },
+        "caption": {
+            "en": "Tumour removed and the nose rebuilt.",
+            "ar": "استئصال الورم وإعادة بناء الأنف."
+        },
+        "before_image": "/images/results/reconstruction-1-before.jpg",
+        "after_image": "/images/results/reconstruction-1-after.jpg",
+        "consent": true,
+        "is_published": true
+    },
+    {
+        "category": "rhinoplasty",
+        "title": {
+            "en": "Nasal correction",
+            "ar": "تصحيح الأنف"
+        },
+        "caption": {
+            "en": "A straighter, more balanced nose.",
+            "ar": "أنف أكثر استقامة وتناسقًا."
+        },
+        "before_image": "/images/results/nose-2-before.jpg",
+        "after_image": "/images/results/nose-2-after.jpg",
+        "consent": true,
+        "is_published": true
+    },
+    {
+        "category": "reanimation",
+        "title": {
+            "en": "Facial paralysis reanimation",
+            "ar": "علاج شلل الوجه"
+        },
+        "caption": {
+            "en": "A more even smile and facial balance.",
+            "ar": "ابتسامة أكثر توازنًا وتناسقًا للوجه."
+        },
+        "before_image": "/images/results/reanimation-2-before.jpg",
+        "after_image": "/images/results/reanimation-2-after.jpg",
+        "consent": true,
+        "is_published": true
+    },
+    {
+        "category": "reconstruction",
+        "title": {
+            "en": "Nasal skin cancer reconstruction",
+            "ar": "ترميم الأنف بعد استئصال ورم جلدي"
+        },
+        "caption": {
+            "en": "Lesion removed with a natural-looking repair.",
+            "ar": "استئصال الورم مع ترميم طبيعي المظهر."
+        },
+        "before_image": "/images/results/reconstruction-3-before.jpg",
+        "after_image": "/images/results/reconstruction-3-after.jpg",
+        "consent": true,
+        "is_published": true
+    },
+    {
+        "category": "reconstruction",
+        "title": {
+            "en": "Nose and cheek reconstruction",
+            "ar": "ترميم الأنف والخد"
+        },
+        "caption": {
+            "en": "Rebuilding the nose after a large skin cancer.",
+            "ar": "إعادة بناء الأنف بعد ورم جلدي كبير."
+        },
+        "before_image": "/images/results/reconstruction-2-before.jpg",
+        "after_image": "/images/results/reconstruction-2-after.jpg",
+        "consent": true,
+        "is_published": true
+    }
+]
