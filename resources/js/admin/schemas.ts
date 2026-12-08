@@ -410,8 +410,10 @@ export const collectionSchemas: Record<string, CollectionSchema> = {
                 label: 'Category',
                 type: 'select',
                 options: [
-                    { value: 'rhinoplasty', label: 'Rhinoplasty' },
-                    { value: 'facial', label: 'Face & reconstruction' },
+                    { value: 'rhinoplasty', label: 'Nose' },
+                    { value: 'reanimation', label: 'Facial paralysis' },
+                    { value: 'reconstruction', label: 'Skin cancer reconstruction' },
+                    { value: 'facial', label: 'Facial plastics' },
                     { value: 'ear', label: 'Ear' },
                     { value: 'neck', label: 'Head & neck' },
                     { value: 'other', label: 'Other' },

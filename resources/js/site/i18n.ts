@@ -131,8 +131,10 @@ export type UIKey = keyof (typeof ui)['en'];
 
 /** Before & after categories (keys are stored on each case in the CMS). */
 export const caseCategories: { key: string; en: string; ar: string }[] = [
-    { key: 'rhinoplasty', en: 'Rhinoplasty', ar: 'تجميل الأنف' },
-    { key: 'facial', en: 'Face & reconstruction', ar: 'الوجه والترميم' },
+    { key: 'rhinoplasty', en: 'Nose', ar: 'الأنف' },
+    { key: 'reanimation', en: 'Facial paralysis', ar: 'شلل الوجه' },
+    { key: 'reconstruction', en: 'Skin cancer reconstruction', ar: 'ترميم بعد الأورام الجلدية' },
+    { key: 'facial', en: 'Facial plastics', ar: 'تجميل الوجه' },
     { key: 'ear', en: 'Ear', ar: 'الأذن' },
     { key: 'neck', en: 'Head & neck', ar: 'الرأس والرقبة' },
     { key: 'other', en: 'Other', ar: 'أخرى' },
