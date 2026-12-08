@@ -1,0 +1,121 @@
+import { MessageCircle } from 'lucide-react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { gsap, prefersReducedMotion, SplitText, useGSAP } from '../components/gsap';
+import { Button, Container, Img, Rich } from '../components/primitives';
+import { useSite } from '../context';
+
+const Aurora = lazy(() => import('@/components/reactbits/Aurora'));
+
+export default function Hero({ data }: { data: Record<string, any> }) {
+    const { t, u, bundle } = useSite();
+    const site = bundle.settings.site ?? {};
+    const ref = useRef<HTMLElement>(null);
+    const [showAurora, setShowAurora] = useState(false);
+
+    useEffect(() => {
+        setShowAurora(window.innerWidth >= 768 && !prefersReducedMotion());
+    }, []);
+
+    useGSAP(
+        () => {
+            if (prefersReducedMotion()) return;
+            const split = SplitText.create('.hero-title', { type: 'words', mask: 'words' });
+            const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+            tl.from('.hero-eyebrow', { y: 20, opacity: 0, duration: 0.8 })
+                .from(split.words, { yPercent: 120, duration: 1.3, stagger: 0.07 }, '-=0.5')
+                .from('.hero-sub', { y: 24, opacity: 0, duration: 1 }, '-=0.9')
+                .from('.hero-cta', { y: 24, opacity: 0, duration: 1, stagger: 0.1 }, '-=0.8')
+                .from('.hero-shape', { scale: 0.6, opacity: 0, rotate: -12, duration: 1.6, stagger: 0.08 }, 0.2)
+                .from('.hero-photo', { clipPath: 'inset(100% 0% 0% 0%)', duration: 1.6, ease: 'expo.inOut' }, 0.3)
+                .from('.hero-badge', { y: 30, opacity: 0, stagger: 0.12, duration: 1 }, '-=0.6');
+
+            gsap.utils.toArray<HTMLElement>('.hero-float').forEach((el, i) => {
+                gsap.to(el, { y: i % 2 ? 14 : -14, x: i % 2 ? -6 : 6, duration: 3 + i * 0.6, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+            });
+
+            gsap.to('.hero-visual', {
+                yPercent: 12,
+                ease: 'none',
+                scrollTrigger: { trigger: ref.current, start: 'top top', end: 'bottom top', scrub: true },
+            });
+            gsap.to('.hero-copy', {
+                yPercent: -10,
+                opacity: 0.2,
+                ease: 'none',
+                scrollTrigger: { trigger: ref.current, start: 'center center', end: 'bottom top', scrub: true },
+            });
+            return () => split.revert();
+        },
+        { scope: ref },
+    );
+
+    const badges: any[] = data.badges ?? [];
+
+    return (
+        <section ref={ref} className="relative isolate flex min-h-[100svh] items-center overflow-hidden pt-32 pb-20 lg:pt-28">
+            <div className="absolute inset-0 -z-20 bg-[radial-gradient(120%_80%_at_80%_0%,#dff3f2_0%,#ebeff2_45%,#f6f8fa_100%)]" />
+            {showAurora && (
+                <div className="absolute inset-x-0 top-0 -z-10 h-[75%] opacity-60 [mask-image:linear-gradient(to_bottom,black_40%,transparent)]">
+                    <Suspense fallback={null}>
+                        <Aurora colorStops={['#6dccc3', '#00aeef', '#2064b6']} amplitude={0.9} blend={0.6} speed={0.6} lightMode />
+                    </Suspense>
+                </div>
+            )}
+
+            <Container className="grid items-center gap-14 lg:grid-cols-[1.08fr_0.92fr]">
+                <div className="hero-copy relative z-10">
+                    <p className="hero-eyebrow glass text-ink/70 inline-flex rounded-full px-4 py-2 text-[0.72rem] font-bold tracking-[0.18em] uppercase rtl:text-sm rtl:tracking-normal">
+                        {t(data.eyebrow)}
+                    </p>
+                    <h1 className="hero-title font-display text-ink mt-7 text-[clamp(3.2rem,7.6vw,7.4rem)] leading-[0.95] rtl:leading-[1.15]">
+                        <Rich text={t(data.title)} />
+                    </h1>
+                    <p className="hero-sub text-ink/65 mt-7 max-w-xl text-lg leading-relaxed">{t(data.subtitle)}</p>
+                    <div className="mt-10 flex flex-wrap items-center gap-3">
+                        <div className="hero-cta">
+                            <Button to={data.primary_url || '/contact'}>{t(data.primary_label)}</Button>
+                        </div>
+                        {site.whatsapp && (
+                            <div className="hero-cta">
+                                <Button to={`https://wa.me/${site.whatsapp}`} variant="ghost" icon={<MessageCircle className="size-4" />}>
+                                    {t(data.secondary_label) || u('whatsapp')}
+                                </Button>
+                            </div>
+                        )}
+                    </div>
+                </div>
+
+                <div className="hero-visual relative mx-auto w-full max-w-[560px]">
+                    <div className="hero-shape hero-float drop bg-grad-deep absolute -end-6 -top-6 size-[78%] opacity-90" />
+                    <div className="hero-shape hero-float bg-brand absolute -start-4 top-10 size-14 rounded-full" />
+                    <div className="hero-shape hero-float bg-teal absolute end-16 -bottom-4 size-9 rounded-full" />
+                    <div className="hero-shape drop-br bg-fog/80 absolute -start-10 bottom-10 size-40" />
+                    <div className="hero-photo drop bg-fog relative aspect-[4/5] overflow-hidden shadow-[0_60px_120px_-50px_rgba(9,51,101,0.65)]">
+                        <Img src={data.image} alt={t(site.name)} className="size-full scale-110 object-cover object-[50%_30%]" />
+                        <div className="from-ink/35 absolute inset-0 bg-gradient-to-t via-transparent to-transparent" />
+                    </div>
+                    {badges.map((b, i) => (
+                        <div
+                            key={i}
+                            className={[
+                                'hero-badge hero-float glass text-ink absolute flex items-center gap-2.5 rounded-full py-2 ps-2 pe-4 text-sm font-semibold shadow-[0_20px_40px_-20px_rgba(6,24,46,0.4)]',
+                                ['-start-8 top-[18%]', '-end-4 top-[52%] sm:-end-10', 'start-6 -bottom-5'][i % 3],
+                            ].join(' ')}
+                        >
+                            <span className="drop bg-grad grid size-7 place-items-center text-[0.65rem] font-bold text-white">{i + 1}</span>
+                            {t(b.label)}
+                        </div>
+                    ))}
+                </div>
+            </Container>
+
+            <div className="text-ink/40 absolute start-1/2 bottom-6 hidden -translate-x-1/2 flex-col items-center gap-2 text-[0.65rem] font-bold tracking-[0.3em] uppercase md:flex rtl:translate-x-1/2">
+                {u('scroll')}
+                <span className="bg-ink/15 relative h-10 w-px overflow-hidden">
+                    <span className="bg-grad absolute inset-x-0 top-0 h-1/2 animate-[scrollcue_1.8s_ease-in-out_infinite]" />
+                </span>
+            </div>
+            <style>{`@keyframes scrollcue{0%{transform:translateY(-100%)}100%{transform:translateY(200%)}}`}</style>
+        </section>
+    );
+}

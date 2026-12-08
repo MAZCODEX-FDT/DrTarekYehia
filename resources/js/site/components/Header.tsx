@@ -1,0 +1,217 @@
+import { cn } from '@/lib/utils';
+import { useLenis } from 'lenis/react';
+import { ChevronDown, Menu as MenuIcon, Phone, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { useSite } from '../context';
+import type { MenuItem } from '../types';
+import { gsap, useGSAP } from './gsap';
+import { Button, Img, SiteLink } from './primitives';
+
+export default function Header() {
+    const { bundle, t, u, locale, route, href, navigate } = useSite();
+    const site = bundle.settings.site ?? {};
+    const header = bundle.settings.header ?? {};
+    const items: MenuItem[] = bundle.menus.header ?? [];
+    const [scrolled, setScrolled] = useState(false);
+    const [hidden, setHidden] = useState(false);
+    const [open, setOpen] = useState(false);
+    const lenis = useLenis(({ scroll, direction }) => {
+        setScrolled(scroll > 40);
+        setHidden(scroll > 400 && direction === 1 && !open);
+    });
+
+    useEffect(() => {
+        setOpen(false);
+    }, [route.path]);
+
+    useEffect(() => {
+        if (open) lenis?.stop();
+        else lenis?.start();
+    }, [open, lenis]);
+
+    const otherLocale = locale === 'en' ? 'ar' : 'en';
+    const query = route.query.toString();
+    const switchTo = `${route.path}${query ? `?${query}` : ''}`;
+    const isActive = (url: string) => url !== '/' && route.path.startsWith(url.split('?')[0]);
+    const announcement = t(header.announcement);
+
+    return (
+        <>
+            {announcement && <div className="bg-grad-deep relative z-50 px-4 py-2 text-center text-xs font-semibold text-white">{announcement}</div>}
+            <header
+                className={cn(
+                    'fixed inset-x-0 top-0 z-50 transition-transform duration-500 ease-[cubic-bezier(.2,.8,.2,1)]',
+                    hidden && '-translate-y-full',
+                    announcement && !scrolled && 'top-8',
+                )}
+            >
+                <div className="mx-auto max-w-[1400px] px-3 pt-3 sm:px-5">
+                    <div
+                        className={cn(
+                            'flex items-center justify-between gap-4 rounded-full py-2 ps-2 pe-2 transition-all duration-500 sm:ps-3',
+                            scrolled ? 'glass shadow-[0_20px_50px_-30px_rgba(6,24,46,0.45)]' : 'bg-transparent',
+                        )}
+                    >
+                        <SiteLink to="/" className="flex shrink-0 items-center gap-3" aria-label={t(site.name)}>
+                            <Img src={site.logo} alt="" className="size-11 rounded-full bg-white object-contain p-0.5 shadow-sm" />
+                            <span className="hidden leading-tight sm:block">
+                                <span className="text-ink block text-[0.95rem] font-bold tracking-tight">{t(site.name)}</span>
+                                <span className="text-ink/55 block max-w-[15rem] truncate text-[0.7rem] font-medium">{t(site.tagline)}</span>
+                            </span>
+                        </SiteLink>
+
+                        <nav className="hidden items-center gap-1 lg:flex">
+                            {items.map((item, i) => (
+                                <NavItem key={i} item={item} active={isActive(item.url)} />
+                            ))}
+                        </nav>
+
+                        <div className="flex items-center gap-2">
+                            <a
+                                href={href(switchTo, otherLocale)}
+                                onClick={(e) => {
+                                    e.preventDefault();
+                                    navigate(switchTo, otherLocale);
+                                }}
+                                className="text-ink ring-ink/10 grid h-11 min-w-11 place-items-center rounded-full px-3 text-sm font-bold ring-1 transition hover:bg-white"
+                                lang={otherLocale}
+                            >
+                                {otherLocale === 'ar' ? 'ع' : 'EN'}
+                            </a>
+                            {header.show_phone && site.phone && (
+                                <a
+                                    href={`tel:${site.phone}`}
+                                    className="text-ink ring-ink/10 hidden size-11 place-items-center rounded-full ring-1 transition hover:bg-white md:grid"
+                                    aria-label={u('call')}
+                                >
+                                    <Phone className="size-4" />
+                                </a>
+                            )}
+                            <div className="hidden sm:block">
+                                <Button to={header.cta_url || '/contact'} magnetic={false} className="py-1.5 text-sm">
+                                    {t(header.cta_label) || u('bookVisit')}
+                                </Button>
+                            </div>
+                            <button
+                                onClick={() => setOpen(true)}
+                                className="bg-ink grid size-11 place-items-center rounded-full text-white lg:hidden"
+                                aria-label={u('menu')}
+                            >
+                                <MenuIcon className="size-5" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <MobileMenu open={open} onClose={() => setOpen(false)} items={items} />
+        </>
+    );
+}
+
+function NavItem({ item, active }: { item: MenuItem; active: boolean }) {
+    const { t } = useSite();
+    const [open, setOpen] = useState(false);
+    const hasChildren = !!item.children?.length;
+    return (
+        <div className="relative" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
+            <SiteLink
+                to={item.url || '#'}
+                className={cn(
+                    'relative flex items-center gap-1 rounded-full px-4 py-2.5 text-[0.92rem] font-semibold transition-colors',
+                    active ? 'text-brand' : 'text-ink/75 hover:text-ink',
+                )}
+            >
+                {t(item.label)}
+                {hasChildren && <ChevronDown className={cn('size-3.5 transition-transform', open && 'rotate-180')} />}
+                {active && <span className="bg-grad absolute inset-x-4 -bottom-0.5 h-[3px] rounded-full" />}
+            </SiteLink>
+            {hasChildren && (
+                <div
+                    className={cn(
+                        'absolute start-1/2 top-full pt-3 transition-all duration-300 ltr:-translate-x-1/2 rtl:translate-x-1/2',
+                        open ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-2 opacity-0',
+                    )}
+                >
+                    <div className="glass grid w-[26rem] grid-cols-2 gap-1 rounded-[1.75rem] p-2 shadow-[0_30px_70px_-30px_rgba(6,24,46,0.45)]">
+                        {item.children!.map((c, i) => (
+                            <SiteLink
+                                key={i}
+                                to={c.url}
+                                className="group text-ink/80 hover:text-ink flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-semibold transition hover:bg-white"
+                            >
+                                <span className="drop bg-grad size-2.5 transition-transform duration-300 group-hover:scale-150" />
+                                {t(c.label)}
+                            </SiteLink>
+                        ))}
+                    </div>
+                </div>
+            )}
+        </div>
+    );
+}
+
+function MobileMenu({ open, onClose, items }: { open: boolean; onClose: () => void; items: MenuItem[] }) {
+    const { t, u, bundle } = useSite();
+    const site = bundle.settings.site ?? {};
+    const ref = useRef<HTMLDivElement>(null);
+    const tl = useRef<gsap.core.Timeline | null>(null);
+
+    useGSAP(
+        () => {
+            tl.current = gsap
+                .timeline({ paused: true })
+                .set(ref.current, { autoAlpha: 1 })
+                .fromTo('.mm-bg', { clipPath: 'circle(0% at 92% 4%)' }, { clipPath: 'circle(150% at 92% 4%)', duration: 0.9, ease: 'expo.inOut' })
+                .from('.mm-link', { yPercent: 120, opacity: 0, stagger: 0.06, duration: 0.8, ease: 'expo.out' }, '-=0.4')
+                .from('.mm-foot', { opacity: 0, y: 20, duration: 0.5 }, '-=0.5');
+        },
+        { scope: ref },
+    );
+
+    useEffect(() => {
+        if (!tl.current) return;
+        if (open) tl.current.timeScale(1).play();
+        else tl.current.timeScale(1.6).reverse();
+    }, [open]);
+
+    return (
+        <div ref={ref} className="invisible fixed inset-0 z-[60] opacity-0 lg:hidden" aria-hidden={!open}>
+            <div className="mm-bg bg-ink absolute inset-0 overflow-hidden">
+                <div className="drop bg-grad-deep absolute -end-24 -top-24 size-[28rem] opacity-60 blur-3xl" />
+            </div>
+            <div className="relative flex h-full flex-col px-6 pt-6 pb-10 text-white">
+                <div className="flex justify-end">
+                    <button onClick={onClose} className="grid size-12 place-items-center rounded-full bg-white/10" aria-label={u('close')}>
+                        <X className="size-5" />
+                    </button>
+                </div>
+                <nav className="mt-10 flex flex-1 flex-col gap-2 overflow-y-auto" data-lenis-prevent>
+                    {[{ label: { en: 'Home', ar: 'الرئيسية' }, url: '/' }, ...items].map((item, i) => (
+                        <div key={i} className="overflow-hidden">
+                            <SiteLink to={item.url || '#'} onClick={onClose} className="mm-link font-display block py-1 text-5xl">
+                                {t(item.label)}
+                            </SiteLink>
+                            {item.children && (
+                                <div className="mm-link mt-2 mb-4 flex flex-wrap gap-2">
+                                    {item.children.map((c, j) => (
+                                        <SiteLink key={j} to={c.url} onClick={onClose} className="rounded-full bg-white/10 px-4 py-2 text-sm">
+                                            {t(c.label)}
+                                        </SiteLink>
+                                    ))}
+                                </div>
+                            )}
+                        </div>
+                    ))}
+                </nav>
+                <div className="mm-foot flex flex-col gap-3 border-t border-white/10 pt-6 text-sm text-white/70">
+                    {site.phone && (
+                        <a href={`tel:${site.phone}`} className="text-2xl font-semibold text-white" dir="ltr">
+                            {site.phone}
+                        </a>
+                    )}
+                    <span>{t(site.address)}</span>
+                </div>
+            </div>
+        </div>
+    );
+}

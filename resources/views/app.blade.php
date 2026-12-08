@@ -1,0 +1,36 @@
+@php
+    $locale = $locale ?? 'en';
+    $isSite = ($page['component'] ?? '') === 'site';
+@endphp
+<!DOCTYPE html>
+<html lang="{{ $isSite ? $locale : str_replace('_', '-', app()->getLocale()) }}" dir="{{ $isSite && $locale === 'ar' ? 'rtl' : 'ltr' }}">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#093365">
+
+        <title inertia>{{ $meta['title'] ?? config('app.name', 'Laravel') }}</title>
+        @isset($meta)
+            <meta name="description" content="{{ $meta['description'] }}">
+            <meta property="og:title" content="{{ $meta['title'] }}">
+            <meta property="og:description" content="{{ $meta['description'] }}">
+            <meta property="og:image" content="{{ url('/images/doctor/portrait.jpg') }}">
+            <meta property="og:type" content="website">
+            <link rel="alternate" hreflang="en" href="{{ url(preg_replace('#^/(en|ar)#', '/en', request()->getPathInfo())) }}">
+            <link rel="alternate" hreflang="ar" href="{{ url(preg_replace('#^/(en|ar)#', '/ar', request()->getPathInfo())) }}">
+        @endisset
+        <link rel="icon" type="image/png" href="/favicon.png">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+        @routes
+        @viteReactRefresh
+        @vite(['resources/js/app.tsx', "resources/js/pages/{$page['component']}.tsx"])
+        @inertiaHead
+    </head>
+    <body class="font-sans antialiased">
+        @inertia
+    </body>
+</html>

@@ -1,0 +1,406 @@
+/**
+ * Field schemas that drive every editor in the CMS.
+ * Section types must match resources/js/site/sections/index.tsx.
+ */
+export type Field =
+    | { key: string; label: string; type: 'text' | 'textarea' | 'url' | 'number' | 'date' | 'image' | 'toggle'; help?: string; placeholder?: string }
+    | { key: string; label: string; type: 'i18n' | 'i18nTextarea' | 'i18nList'; help?: string }
+    | { key: string; label: string; type: 'select'; options: { value: string; label: string }[]; help?: string }
+    | { key: string; label: string; type: 'repeater'; fields: Field[]; itemLabel?: string; help?: string };
+
+export const AREA_OPTIONS = [
+    { value: 'ear', label: 'Ear' },
+    { value: 'nose', label: 'Nose & Sinus' },
+    { value: 'throat', label: 'Throat & Voice' },
+    { value: 'head-neck', label: 'Head & Neck' },
+    { value: 'skull-base', label: 'Skull Base' },
+    { value: 'facial', label: 'Facial Plastics' },
+];
+
+const EMPHASIS = 'Wrap a word in *asterisks* to give it the gradient accent.';
+const eyebrow: Field = { key: 'eyebrow', label: 'Eyebrow (small label)', type: 'i18n' };
+const title: Field = { key: 'title', label: 'Title', type: 'i18n', help: EMPHASIS };
+
+export interface SectionSchema {
+    label: string;
+    description: string;
+    fields: Field[];
+    defaults: Record<string, any>;
+}
+
+export const sectionSchemas: Record<string, SectionSchema> = {
+    hero: {
+        label: 'Hero',
+        description: 'Large opening section with portrait, badges and buttons.',
+        fields: [
+            eyebrow,
+            title,
+            { key: 'subtitle', label: 'Subtitle', type: 'i18nTextarea' },
+            { key: 'primary_label', label: 'Main button label', type: 'i18n' },
+            { key: 'primary_url', label: 'Main button link', type: 'url', placeholder: '/contact' },
+            { key: 'secondary_label', label: 'WhatsApp button label', type: 'i18n' },
+            { key: 'image', label: 'Portrait', type: 'image' },
+            {
+                key: 'badges',
+                label: 'Floating badges',
+                type: 'repeater',
+                itemLabel: 'label',
+                fields: [{ key: 'label', label: 'Badge text', type: 'i18n' }],
+            },
+        ],
+        defaults: { title: { en: 'New *headline*', ar: 'عنوان *جديد*' }, badges: [] },
+    },
+    page_hero: {
+        label: 'Page header',
+        description: 'Title area for inner pages, with an optional image.',
+        fields: [
+            eyebrow,
+            title,
+            { key: 'subtitle', label: 'Subtitle', type: 'i18nTextarea' },
+            { key: 'image', label: 'Image (optional)', type: 'image' },
+        ],
+        defaults: { title: { en: 'Page *title*', ar: 'عنوان *الصفحة*' } },
+    },
+    marquee: {
+        label: 'Scrolling marquee',
+        description: 'Endless row of names, e.g. institutions and journals.',
+        fields: [{ key: 'items', label: 'Items', type: 'repeater', itemLabel: 'label', fields: [{ key: 'label', label: 'Text', type: 'i18n' }] }],
+        defaults: { items: [] },
+    },
+    manifesto: {
+        label: 'Statement',
+        description: 'A large quote that inks in word by word on scroll.',
+        fields: [eyebrow, { key: 'text', label: 'Statement', type: 'i18nTextarea' }, { key: 'signature', label: 'Signature', type: 'i18n' }],
+        defaults: {},
+    },
+    anatomy: {
+        label: 'Anatomy explorer',
+        description: 'Interactive head drawing. Lists published conditions by area automatically.',
+        fields: [eyebrow, title, { key: 'subtitle', label: 'Subtitle', type: 'i18nTextarea' }],
+        defaults: { title: { en: 'Explore by area', ar: 'استكشف حسب المنطقة' } },
+    },
+    specialties: {
+        label: 'Specialties (stacking cards)',
+        description: 'Cards that stack as you scroll; each links to its area of conditions.',
+        fields: [
+            eyebrow,
+            title,
+            {
+                key: 'items',
+                label: 'Cards',
+                type: 'repeater',
+                itemLabel: 'title',
+                fields: [
+                    { key: 'area', label: 'Area (for the link)', type: 'select', options: AREA_OPTIONS },
+                    { key: 'title', label: 'Title', type: 'i18n' },
+                    { key: 'text', label: 'Text', type: 'i18nTextarea' },
+                    { key: 'image', label: 'Image', type: 'image' },
+                ],
+            },
+        ],
+        defaults: { items: [] },
+    },
+    technology: {
+        label: 'Technology (dark)',
+        description: 'Dark section with an expanding image and feature cards.',
+        fields: [
+            eyebrow,
+            title,
+            { key: 'text', label: 'Text', type: 'i18nTextarea' },
+            { key: 'image', label: 'Image', type: 'image' },
+            {
+                key: 'items',
+                label: 'Features',
+                type: 'repeater',
+                itemLabel: 'title',
+                fields: [
+                    { key: 'title', label: 'Title', type: 'i18n' },
+                    { key: 'text', label: 'Text', type: 'i18nTextarea' },
+                ],
+            },
+        ],
+        defaults: { items: [] },
+    },
+    timeline: {
+        label: 'Credentials timeline',
+        description: 'Horizontal scroll of milestones (pins on desktop).',
+        fields: [
+            eyebrow,
+            title,
+            {
+                key: 'items',
+                label: 'Milestones',
+                type: 'repeater',
+                itemLabel: 'title',
+                fields: [
+                    { key: 'year', label: 'Year / short label', type: 'text' },
+                    { key: 'title', label: 'Title', type: 'i18n' },
+                    { key: 'text', label: 'Text', type: 'i18nTextarea' },
+                    { key: 'image', label: 'Image', type: 'image' },
+                ],
+            },
+        ],
+        defaults: { items: [] },
+    },
+    journey: {
+        label: 'Patient journey',
+        description: 'Numbered steps joined by an animated line.',
+        fields: [
+            eyebrow,
+            title,
+            {
+                key: 'items',
+                label: 'Steps',
+                type: 'repeater',
+                itemLabel: 'title',
+                fields: [
+                    { key: 'title', label: 'Title', type: 'i18n' },
+                    { key: 'text', label: 'Text', type: 'i18nTextarea' },
+                ],
+            },
+        ],
+        defaults: { items: [] },
+    },
+    press: {
+        label: 'Press & publications',
+        description: '3D tilting cards for articles and journal features.',
+        fields: [
+            eyebrow,
+            title,
+            {
+                key: 'items',
+                label: 'Items',
+                type: 'repeater',
+                itemLabel: 'outlet',
+                fields: [
+                    { key: 'outlet', label: 'Publication', type: 'text' },
+                    { key: 'title', label: 'Title', type: 'i18n' },
+                    { key: 'image', label: 'Image', type: 'image' },
+                ],
+            },
+        ],
+        defaults: { items: [] },
+    },
+    gallery: {
+        label: 'Photo gallery',
+        description: 'Parallax photo collage with a short intro.',
+        fields: [
+            eyebrow,
+            title,
+            { key: 'text', label: 'Text', type: 'i18nTextarea' },
+            {
+                key: 'images',
+                label: 'Photos',
+                type: 'repeater',
+                itemLabel: 'src',
+                fields: [
+                    { key: 'src', label: 'Photo', type: 'image' },
+                    { key: 'caption', label: 'Caption (alt text)', type: 'i18n' },
+                ],
+            },
+        ],
+        defaults: { images: [] },
+    },
+    certificates: {
+        label: 'Certificates',
+        description: 'Framed certificates on a dark background.',
+        fields: [
+            eyebrow,
+            title,
+            {
+                key: 'images',
+                label: 'Certificates',
+                type: 'repeater',
+                itemLabel: 'caption',
+                fields: [
+                    { key: 'src', label: 'Image', type: 'image' },
+                    { key: 'caption', label: 'Caption', type: 'i18n' },
+                ],
+            },
+        ],
+        defaults: { images: [] },
+    },
+    testimonials: {
+        label: 'Testimonials',
+        description: 'Shows published testimonials from Content › Testimonials.',
+        fields: [eyebrow, title],
+        defaults: {},
+    },
+    faq: {
+        label: 'FAQ',
+        description: 'Shows published questions from Content › FAQs.',
+        fields: [eyebrow, title],
+        defaults: {},
+    },
+    image_text: {
+        label: 'Image + text',
+        description: 'Two columns: an image in the teardrop shape and paragraphs.',
+        fields: [
+            eyebrow,
+            title,
+            { key: 'text', label: 'Text (blank line = new paragraph)', type: 'i18nTextarea' },
+            { key: 'image', label: 'Image', type: 'image' },
+            { key: 'reverse', label: 'Image on the other side', type: 'toggle' },
+        ],
+        defaults: {},
+    },
+    rich_text: {
+        label: 'Text block',
+        description: 'Simple heading and paragraphs.',
+        fields: [eyebrow, title, { key: 'text', label: 'Text (blank line = new paragraph)', type: 'i18nTextarea' }],
+        defaults: {},
+    },
+    cta: {
+        label: 'Call to action',
+        description: 'Gradient banner with booking, phone and WhatsApp buttons.',
+        fields: [
+            title,
+            { key: 'text', label: 'Text', type: 'i18nTextarea' },
+            { key: 'button_label', label: 'Button label', type: 'i18n' },
+            { key: 'button_url', label: 'Button link', type: 'url' },
+        ],
+        defaults: { button_url: '/contact' },
+    },
+};
+
+export interface CollectionSchema {
+    label: string;
+    singular: string;
+    description: string;
+    titleKey: string;
+    subtitle?: (item: any) => string;
+    image?: string;
+    publicPath?: (item: any) => string;
+    fields: Field[];
+    defaults: Record<string, any>;
+}
+
+export const collectionSchemas: Record<string, CollectionSchema> = {
+    services: {
+        label: 'Conditions & treatments',
+        singular: 'condition',
+        description: 'Each condition gets its own page and appears in the anatomy explorer and conditions list.',
+        titleKey: 'title',
+        subtitle: (i) => AREA_OPTIONS.find((a) => a.value === i.area)?.label ?? i.area,
+        image: 'image',
+        publicPath: (i) => `/conditions/${i.slug}`,
+        fields: [
+            { key: 'title', label: 'Name', type: 'i18n' },
+            { key: 'slug', label: 'URL slug', type: 'text', help: 'Leave empty to generate from the English name.' },
+            { key: 'area', label: 'Area', type: 'select', options: AREA_OPTIONS },
+            { key: 'summary', label: 'Summary', type: 'i18nTextarea' },
+            { key: 'symptoms', label: 'Common signs (one per line)', type: 'i18nList' },
+            { key: 'treatments', label: 'Treatments (one per line)', type: 'i18nList' },
+            { key: 'image', label: 'Image (optional)', type: 'image' },
+            { key: 'featured', label: 'Featured', type: 'toggle' },
+            { key: 'is_published', label: 'Published', type: 'toggle' },
+            { key: 'sort', label: 'Sort order', type: 'number' },
+        ],
+        defaults: { area: 'ear', is_published: true, featured: false, sort: 99, symptoms: { en: [], ar: [] }, treatments: { en: [], ar: [] } },
+    },
+    posts: {
+        label: 'Articles',
+        singular: 'article',
+        description: 'Articles appear on the Insights page.',
+        titleKey: 'title',
+        subtitle: (i) => i.published_at ?? 'Draft',
+        image: 'cover',
+        publicPath: (i) => `/insights/${i.slug}`,
+        fields: [
+            { key: 'title', label: 'Title', type: 'i18n' },
+            { key: 'slug', label: 'URL slug', type: 'text', help: 'Leave empty to generate from the English title.' },
+            { key: 'excerpt', label: 'Excerpt', type: 'i18nTextarea' },
+            { key: 'body', label: 'Body (blank line = new paragraph)', type: 'i18nTextarea' },
+            { key: 'cover', label: 'Cover image', type: 'image' },
+            { key: 'published_at', label: 'Publish date', type: 'date' },
+            { key: 'is_published', label: 'Published', type: 'toggle' },
+        ],
+        defaults: { is_published: true, published_at: new Date().toISOString().slice(0, 10) },
+    },
+    faqs: {
+        label: 'FAQs',
+        singular: 'question',
+        description: 'Questions shown in any FAQ section.',
+        titleKey: 'question',
+        fields: [
+            { key: 'question', label: 'Question', type: 'i18n' },
+            { key: 'answer', label: 'Answer', type: 'i18nTextarea' },
+            { key: 'is_published', label: 'Published', type: 'toggle' },
+            { key: 'sort', label: 'Sort order', type: 'number' },
+        ],
+        defaults: { is_published: true, sort: 99 },
+    },
+    testimonials: {
+        label: 'Testimonials',
+        singular: 'testimonial',
+        description: 'Shown in any Testimonials section. Only publish with the patient’s consent.',
+        titleKey: 'quote',
+        subtitle: (i) => i.author?.en ?? '',
+        image: 'image',
+        fields: [
+            { key: 'quote', label: 'Quote', type: 'i18nTextarea' },
+            { key: 'author', label: 'Author', type: 'i18n' },
+            { key: 'image', label: 'Image (optional)', type: 'image' },
+            { key: 'is_published', label: 'Published', type: 'toggle' },
+            { key: 'sort', label: 'Sort order', type: 'number' },
+        ],
+        defaults: { is_published: true, sort: 99 },
+    },
+};
+
+export const settingsSchemas: Record<string, { label: string; description: string; fields: Field[] }> = {
+    site: {
+        label: 'Clinic details',
+        description: 'Name, contact details, address, hours and social links used across the website.',
+        fields: [
+            { key: 'name', label: 'Site name', type: 'i18n' },
+            { key: 'tagline', label: 'Tagline', type: 'i18n' },
+            { key: 'logo', label: 'Logo', type: 'image' },
+            { key: 'phone', label: 'Phone', type: 'text' },
+            { key: 'whatsapp', label: 'WhatsApp number (international, digits only)', type: 'text', placeholder: '2015…' },
+            { key: 'email', label: 'Email', type: 'text' },
+            { key: 'address', label: 'Address', type: 'i18n' },
+            { key: 'map_query', label: 'Google Maps search text', type: 'text' },
+            {
+                key: 'hours',
+                label: 'Opening hours',
+                type: 'repeater',
+                itemLabel: 'days',
+                fields: [
+                    { key: 'days', label: 'Days', type: 'i18n' },
+                    { key: 'time', label: 'Hours', type: 'i18n' },
+                ],
+            },
+            { key: 'socials.facebook', label: 'Facebook URL', type: 'url' },
+            { key: 'socials.instagram', label: 'Instagram URL', type: 'url' },
+            { key: 'socials.youtube', label: 'YouTube URL', type: 'url' },
+            { key: 'socials.linkedin', label: 'LinkedIn URL', type: 'url' },
+            { key: 'socials.tiktok', label: 'TikTok URL', type: 'url' },
+        ],
+    },
+    header: {
+        label: 'Header',
+        description: 'The bar at the top of every page. Navigation links are managed under Menus.',
+        fields: [
+            { key: 'cta_label', label: 'Button label', type: 'i18n' },
+            { key: 'cta_url', label: 'Button link', type: 'url' },
+            { key: 'show_phone', label: 'Show phone button', type: 'toggle' },
+            { key: 'announcement', label: 'Announcement bar (leave empty to hide)', type: 'i18n' },
+        ],
+    },
+    footer: {
+        label: 'Footer',
+        description: 'The closing area of every page. Link columns are managed under Menus › Footer.',
+        fields: [
+            { key: 'about', label: 'About text', type: 'i18nTextarea' },
+            { key: 'big_text', label: 'Large gradient line', type: 'i18n' },
+            { key: 'copyright', label: 'Copyright', type: 'i18n' },
+            { key: 'disclaimer', label: 'Medical disclaimer', type: 'i18nTextarea' },
+        ],
+    },
+    seo: {
+        label: 'SEO & sharing',
+        description: 'Defaults used when a page has no specific value.',
+        fields: [{ key: 'default_image', label: 'Default sharing image', type: 'image' }],
+    },
+};

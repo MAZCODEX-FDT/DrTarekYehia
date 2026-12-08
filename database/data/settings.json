@@ -1,0 +1,32 @@
+{
+  "site": {
+    "name": { "en": "Prof. Dr. Tarek Yehia", "ar": "أ.د. طارق يحيى" },
+    "tagline": { "en": "ENT, Head & Neck and Facial Plastic Surgery", "ar": "جراحة الأنف والأذن والحنجرة والرأس والرقبة وتجميل الوجه" },
+    "logo": "/images/brand/logo.png",
+    "phone": "01509095777",
+    "whatsapp": "201509095777",
+    "email": "",
+    "address": { "en": "74 Mosadak St, 1st floor, Dokki, Giza", "ar": "٧٤ ش مصدق - الدور الأول - الدقي - الجيزة" },
+    "map_query": "74 Mosadak Street, Dokki, Giza, Egypt",
+    "hours": [
+      { "days": { "en": "Saturday – Thursday", "ar": "السبت – الخميس" }, "time": { "en": "By appointment", "ar": "بموعد مسبق" } },
+      { "days": { "en": "Friday", "ar": "الجمعة" }, "time": { "en": "Closed", "ar": "مغلق" } }
+    ],
+    "socials": { "facebook": "", "instagram": "", "youtube": "", "linkedin": "", "tiktok": "" }
+  },
+  "header": {
+    "cta_label": { "en": "Book a visit", "ar": "احجز موعد" },
+    "cta_url": "/contact",
+    "show_phone": true,
+    "announcement": { "en": "", "ar": "" }
+  },
+  "footer": {
+    "about": { "en": "Johns Hopkins-trained ENT, head & neck, skull base and facial plastic surgeon, caring for patients in Dokki, Giza.", "ar": "استشاري جراحة الأنف والأذن والحنجرة والرأس والرقبة وقاع الجمجمة وتجميل الوجه، زميل جونز هوبكنز، بعيادته في الدقي - الجيزة." },
+    "big_text": { "en": "Breathe. Hear. Speak.", "ar": "تنفّس. اسمع. تحدّث." },
+    "copyright": { "en": "© Prof. Dr. Tarek Yehia. All rights reserved.", "ar": "© أ.د. طارق يحيى. جميع الحقوق محفوظة." },
+    "disclaimer": { "en": "Information on this website is for education and does not replace a medical consultation.", "ar": "المعلومات على هذا الموقع للتثقيف فقط ولا تغني عن الاستشارة الطبية." }
+  },
+  "seo": {
+    "default_image": "/images/doctor/portrait.jpg"
+  }
+}

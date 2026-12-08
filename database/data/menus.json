@@ -1,0 +1,29 @@
+{
+  "header": [
+    { "label": { "en": "About", "ar": "عن الدكتور" }, "url": "/about" },
+    { "label": { "en": "Conditions", "ar": "الحالات" }, "url": "/conditions", "children": [
+      { "label": { "en": "Ear", "ar": "الأذن" }, "url": "/conditions?area=ear" },
+      { "label": { "en": "Nose & Sinus", "ar": "الأنف والجيوب" }, "url": "/conditions?area=nose" },
+      { "label": { "en": "Throat & Voice", "ar": "الحنجرة والصوت" }, "url": "/conditions?area=throat" },
+      { "label": { "en": "Head & Neck", "ar": "الرأس والرقبة" }, "url": "/conditions?area=head-neck" },
+      { "label": { "en": "Skull Base", "ar": "قاع الجمجمة" }, "url": "/conditions?area=skull-base" },
+      { "label": { "en": "Facial Plastics", "ar": "تجميل الوجه" }, "url": "/conditions?area=facial" }
+    ] },
+    { "label": { "en": "Insights", "ar": "مقالات" }, "url": "/insights" },
+    { "label": { "en": "Contact", "ar": "تواصل" }, "url": "/contact" }
+  ],
+  "footer": [
+    { "label": { "en": "Clinic", "ar": "العيادة" }, "url": "", "children": [
+      { "label": { "en": "About Prof. Yehia", "ar": "عن أ.د. طارق يحيى" }, "url": "/about" },
+      { "label": { "en": "Insights", "ar": "مقالات" }, "url": "/insights" },
+      { "label": { "en": "Contact", "ar": "تواصل معنا" }, "url": "/contact" }
+    ] },
+    { "label": { "en": "Specialties", "ar": "التخصصات" }, "url": "", "children": [
+      { "label": { "en": "Ear", "ar": "الأذن" }, "url": "/conditions?area=ear" },
+      { "label": { "en": "Nose & Sinus", "ar": "الأنف والجيوب" }, "url": "/conditions?area=nose" },
+      { "label": { "en": "Throat & Voice", "ar": "الحنجرة والصوت" }, "url": "/conditions?area=throat" },
+      { "label": { "en": "Head & Neck", "ar": "الرأس والرقبة" }, "url": "/conditions?area=head-neck" },
+      { "label": { "en": "Facial Plastics", "ar": "تجميل الوجه" }, "url": "/conditions?area=facial" }
+    ] }
+  ]
+}

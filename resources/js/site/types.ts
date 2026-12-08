@@ -1,0 +1,55 @@
+export type Locale = 'en' | 'ar';
+export type L = { en?: string; ar?: string } | string | null | undefined;
+export type LList = { en?: string[]; ar?: string[] } | null | undefined;
+
+export type Area = 'ear' | 'nose' | 'throat' | 'head-neck' | 'skull-base' | 'facial';
+
+export interface MenuItem {
+    label: L;
+    url: string;
+    children?: MenuItem[];
+}
+
+export interface Section {
+    type: string;
+    data: Record<string, any>;
+    hidden?: boolean;
+}
+
+export interface Page {
+    slug: string;
+    title: L;
+    seo_title?: L;
+    seo_description?: L;
+    sections: Section[];
+}
+
+export interface Service {
+    slug: string;
+    area: Area;
+    title: L;
+    summary: L;
+    symptoms?: LList;
+    treatments?: LList;
+    image?: string | null;
+    featured?: boolean;
+}
+
+export interface Post {
+    slug: string;
+    title: L;
+    excerpt?: L;
+    body?: L;
+    cover?: string | null;
+    published_at?: string | null;
+}
+
+export interface Bundle {
+    settings: Record<string, any>;
+    menus: Record<string, MenuItem[]>;
+    pages: Record<string, Page>;
+    services: Service[];
+    posts: Post[];
+    faqs: { question: L; answer: L }[];
+    testimonials: { author: L; quote: L; image?: string | null }[];
+}

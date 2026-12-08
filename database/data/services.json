@@ -1,0 +1,344 @@
+[
+  {
+    "slug": "hearing-loss",
+    "area": "ear",
+    "featured": true,
+    "title": { "en": "Hearing Loss", "ar": "ضعف السمع" },
+    "summary": {
+      "en": "Precise diagnosis of conductive and sensorineural hearing loss, with medical, surgical and hearing-rehabilitation options matched to your life.",
+      "ar": "تشخيص دقيق لضعف السمع التوصيلي والحسي العصبي، مع خيارات علاجية وجراحية وتأهيلية تناسب أسلوب حياتك."
+    },
+    "symptoms": {
+      "en": ["Asking people to repeat themselves", "Turning up the TV volume", "Difficulty following speech in noisy rooms", "Muffled sound in one or both ears"],
+      "ar": ["طلب تكرار الكلام كثيرًا", "رفع صوت التلفاز", "صعوبة متابعة الحديث في الأماكن المزدحمة", "إحساس بانسداد أو كتمان الصوت في الأذن"]
+    },
+    "treatments": {
+      "en": ["Audiometry and tympanometry", "Microscopic ear examination", "Middle-ear surgery when indicated", "Hearing aid and implant guidance"],
+      "ar": ["قياس السمع وضغط الأذن الوسطى", "فحص الأذن بالميكروسكوب", "جراحات الأذن الوسطى عند الحاجة", "توجيه لاختيار السماعات والزراعات"]
+    }
+  },
+  {
+    "slug": "ear-infections",
+    "area": "ear",
+    "featured": false,
+    "title": { "en": "Ear Infections & Perforated Eardrum", "ar": "التهابات الأذن وثقب الطبلة" },
+    "summary": {
+      "en": "Treatment of acute and chronic otitis media, ear discharge and eardrum perforations, including microscopic tympanoplasty to restore a sealed, healthy ear.",
+      "ar": "علاج التهابات الأذن الوسطى الحادة والمزمنة والإفرازات وثقوب الطبلة، بما في ذلك ترقيع الطبلة بالميكروسكوب لاستعادة أذن سليمة."
+    },
+    "symptoms": {
+      "en": ["Ear pain or pressure", "Recurring discharge", "Reduced hearing", "Repeated infections in children"],
+      "ar": ["ألم أو ضغط في الأذن", "إفرازات متكررة", "ضعف في السمع", "التهابات متكررة عند الأطفال"]
+    },
+    "treatments": {
+      "en": ["Microscopic ear cleaning", "Targeted medical therapy", "Ventilation tubes for children", "Tympanoplasty and mastoid surgery"],
+      "ar": ["تنظيف الأذن بالميكروسكوب", "علاج دوائي موجّه", "أنابيب تهوية للأطفال", "ترقيع الطبلة وجراحة عظمة الماستويد"]
+    }
+  },
+  {
+    "slug": "tinnitus",
+    "area": "ear",
+    "featured": false,
+    "title": { "en": "Tinnitus", "ar": "طنين الأذن" },
+    "summary": {
+      "en": "A structured work-up for ringing, buzzing or pulsing sounds, looking for treatable causes and building a plan that quiets the noise.",
+      "ar": "تقييم منظم لأصوات الرنين أو الأزيز أو النبض في الأذن، للبحث عن الأسباب القابلة للعلاج ووضع خطة تخفف الإزعاج."
+    },
+    "symptoms": {
+      "en": ["Ringing or buzzing", "Pulsing in time with the heartbeat", "Worse at night or in silence", "Difficulty concentrating or sleeping"],
+      "ar": ["رنين أو أزيز مستمر", "نبض متزامن مع ضربات القلب", "يزداد ليلًا أو في الهدوء", "صعوبة في التركيز أو النوم"]
+    },
+    "treatments": {
+      "en": ["Hearing and imaging assessment", "Treatment of underlying causes", "Sound and habituation therapy", "Lifestyle and sleep guidance"],
+      "ar": ["تقييم السمع والأشعة", "علاج الأسباب الكامنة", "العلاج الصوتي والتعوّد", "إرشادات لنمط الحياة والنوم"]
+    }
+  },
+  {
+    "slug": "vertigo-dizziness",
+    "area": "ear",
+    "featured": false,
+    "title": { "en": "Vertigo & Balance Disorders", "ar": "الدوار واضطرابات الاتزان" },
+    "summary": {
+      "en": "Inner-ear causes of spinning, unsteadiness and imbalance, including BPPV and Ménière's disease, diagnosed carefully and treated at the source.",
+      "ar": "أسباب الدوخة وعدم الاتزان الناتجة عن الأذن الداخلية، مثل دوار الوضعة الحميد ومرض منيير، مع تشخيص دقيق وعلاج للسبب."
+    },
+    "symptoms": {
+      "en": ["Room-spinning episodes", "Dizziness when turning in bed", "Nausea with imbalance", "Fullness or ringing with attacks"],
+      "ar": ["نوبات دوران المكان", "دوخة عند التقلب في السرير", "غثيان مع عدم اتزان", "امتلاء أو طنين مع النوبات"]
+    },
+    "treatments": {
+      "en": ["Bedside vestibular testing", "Repositioning manoeuvres", "Medical and dietary therapy", "Vestibular rehabilitation"],
+      "ar": ["اختبارات الاتزان في العيادة", "مناورات إعادة التموضع", "علاج دوائي وغذائي", "تأهيل جهاز الاتزان"]
+    }
+  },
+  {
+    "slug": "chronic-sinusitis",
+    "area": "nose",
+    "featured": true,
+    "title": { "en": "Chronic Sinusitis", "ar": "التهاب الجيوب الأنفية المزمن" },
+    "summary": {
+      "en": "Lasting relief from blocked, infected sinuses using image-guided, computer-assisted endoscopic sinus surgery when medicine is no longer enough.",
+      "ar": "راحة دائمة من انسداد والتهاب الجيوب الأنفية باستخدام جراحة المناظير الموجهة بالكمبيوتر عندما لا يكفي العلاج الدوائي."
+    },
+    "symptoms": {
+      "en": ["Facial pressure or pain", "Blocked nose for weeks", "Thick post-nasal drip", "Reduced sense of smell"],
+      "ar": ["ضغط أو ألم في الوجه", "انسداد الأنف لأسابيع", "إفرازات خلفية كثيفة", "ضعف حاسة الشم"]
+    },
+    "treatments": {
+      "en": ["Nasal endoscopy in clinic", "CT-based surgical planning", "Image-guided 3D endoscopic sinus surgery", "Long-term medical maintenance"],
+      "ar": ["منظار أنف في العيادة", "تخطيط جراحي بالأشعة المقطعية", "جراحة مناظير الجيوب ثلاثية الأبعاد الموجهة", "متابعة علاجية طويلة المدى"]
+    }
+  },
+  {
+    "slug": "deviated-septum",
+    "area": "nose",
+    "featured": false,
+    "title": { "en": "Deviated Septum & Nasal Obstruction", "ar": "انحراف الحاجز الأنفي وانسداد الأنف" },
+    "summary": {
+      "en": "Restoring clear breathing through septoplasty and turbinate reduction, performed through the nostrils with no visible scars.",
+      "ar": "استعادة التنفس الطبيعي بجراحة تعديل الحاجز الأنفي وتصغير القرينات من داخل الأنف دون أي ندبات ظاهرة."
+    },
+    "symptoms": {
+      "en": ["One-sided blockage", "Mouth breathing and dry mouth", "Snoring", "Frequent nosebleeds"],
+      "ar": ["انسداد في جهة واحدة", "التنفس من الفم وجفافه", "الشخير", "نزيف متكرر من الأنف"]
+    },
+    "treatments": {
+      "en": ["Endoscopic nasal assessment", "Septoplasty", "Turbinate reduction", "Combined functional rhinoplasty"],
+      "ar": ["تقييم الأنف بالمنظار", "تعديل الحاجز الأنفي", "تصغير القرينات", "تجميل الأنف الوظيفي المشترك"]
+    }
+  },
+  {
+    "slug": "nasal-polyps",
+    "area": "nose",
+    "featured": false,
+    "title": { "en": "Nasal Polyps", "ar": "اللحميات الأنفية" },
+    "summary": {
+      "en": "Endoscopic removal of polyps with careful long-term care to keep the airway open and the sense of smell protected.",
+      "ar": "استئصال اللحميات بالمنظار مع رعاية طويلة المدى للحفاظ على مجرى الهواء وحماية حاسة الشم."
+    },
+    "symptoms": {
+      "en": ["Persistent congestion", "Loss of smell or taste", "Runny nose", "Recurrent sinus infections"],
+      "ar": ["احتقان مستمر", "فقدان الشم أو التذوق", "سيلان الأنف", "التهابات جيوب متكررة"]
+    },
+    "treatments": {
+      "en": ["Endoscopic polypectomy", "Steroid-eluting care", "Allergy and asthma coordination", "Biologic therapy guidance"],
+      "ar": ["استئصال اللحميات بالمنظار", "رعاية موضعية بالكورتيزون", "تنسيق علاج الحساسية والربو", "توجيه للعلاجات البيولوجية"]
+    }
+  },
+  {
+    "slug": "allergic-rhinitis",
+    "area": "nose",
+    "featured": false,
+    "title": { "en": "Allergic Rhinitis", "ar": "حساسية الأنف" },
+    "summary": {
+      "en": "Identifying triggers and building a calm, effective plan for sneezing, itching and congestion through Cairo's dusty seasons.",
+      "ar": "تحديد مسببات الحساسية ووضع خطة فعالة للعطس والحكة والاحتقان خلال مواسم الأتربة في القاهرة."
+    },
+    "symptoms": {
+      "en": ["Sneezing fits", "Itchy nose and eyes", "Clear runny nose", "Seasonal congestion"],
+      "ar": ["نوبات عطس", "حكة في الأنف والعين", "سيلان مائي", "احتقان موسمي"]
+    },
+    "treatments": {
+      "en": ["Allergy assessment", "Topical and oral therapy", "Environmental guidance", "Turbinate procedures when needed"],
+      "ar": ["تقييم الحساسية", "علاج موضعي وفموي", "إرشادات بيئية", "إجراءات للقرينات عند الحاجة"]
+    }
+  },
+  {
+    "slug": "tonsils-adenoids",
+    "area": "throat",
+    "featured": true,
+    "title": { "en": "Tonsils & Adenoids", "ar": "اللوزتان واللحمية" },
+    "summary": {
+      "en": "Gentle, modern tonsil and adenoid surgery for children and adults with recurrent infections, snoring or blocked breathing.",
+      "ar": "جراحة حديثة ولطيفة لاستئصال اللوزتين واللحمية للأطفال والكبار في حالات الالتهاب المتكرر أو الشخير أو انسداد التنفس."
+    },
+    "symptoms": {
+      "en": ["Repeated sore throats", "Snoring and mouth breathing in children", "Pauses in breathing during sleep", "Bad breath or tonsil stones"],
+      "ar": ["التهابات حلق متكررة", "شخير وتنفس من الفم عند الأطفال", "توقف التنفس أثناء النوم", "رائحة فم أو حصوات اللوز"]
+    },
+    "treatments": {
+      "en": ["Paediatric airway assessment", "Tonsillectomy", "Endoscopic adenoidectomy", "Day-case recovery plan"],
+      "ar": ["تقييم مجرى التنفس للأطفال", "استئصال اللوزتين", "استئصال اللحمية بالمنظار", "خطة تعافٍ في نفس اليوم"]
+    }
+  },
+  {
+    "slug": "voice-disorders",
+    "area": "throat",
+    "featured": true,
+    "title": { "en": "Voice & Vocal Cord Disorders", "ar": "اضطرابات الصوت والأحبال الصوتية" },
+    "summary": {
+      "en": "Video laryngoscopy and microlaryngeal surgery for nodules, polyps, cysts and paralysis, protecting the voice you live and work with.",
+      "ar": "منظار الحنجرة بالفيديو والجراحات الميكروسكوبية للعقد والزوائد والأكياس وشلل الأحبال الصوتية، لحماية الصوت الذي تعيش وتعمل به."
+    },
+    "symptoms": {
+      "en": ["Hoarseness for more than three weeks", "Voice fatigue", "Loss of vocal range", "Breathy or weak voice"],
+      "ar": ["بحة تستمر أكثر من ثلاثة أسابيع", "إجهاد الصوت", "فقدان طبقات الصوت", "صوت ضعيف أو مصحوب بنفس"]
+    },
+    "treatments": {
+      "en": ["Video laryngostroboscopy", "Microlaryngeal and laser surgery", "Voice therapy coordination", "Vocal cord medialisation"],
+      "ar": ["منظار الحنجرة الاستروبوسكوبي", "جراحة الحنجرة الميكروسكوبية والليزر", "تنسيق جلسات تأهيل الصوت", "تقريب الحبل الصوتي"]
+    }
+  },
+  {
+    "slug": "snoring-sleep-apnea",
+    "area": "throat",
+    "featured": true,
+    "title": { "en": "Snoring & Sleep Apnoea", "ar": "الشخير وانقطاع النفس أثناء النوم" },
+    "summary": {
+      "en": "Finding exactly where the airway collapses and treating it, so you and your family can sleep through the night again.",
+      "ar": "تحديد مكان انسداد مجرى الهواء بدقة وعلاجه، لتنعم أنت وأسرتك بنوم هادئ طوال الليل."
+    },
+    "symptoms": {
+      "en": ["Loud nightly snoring", "Witnessed pauses in breathing", "Morning headaches", "Daytime sleepiness"],
+      "ar": ["شخير عالٍ كل ليلة", "توقف ملحوظ في التنفس", "صداع صباحي", "نعاس أثناء النهار"]
+    },
+    "treatments": {
+      "en": ["Sleep study coordination", "Drug-induced sleep endoscopy", "Nasal and palatal surgery", "CPAP and oral-appliance guidance"],
+      "ar": ["تنسيق دراسة النوم", "منظار النوم المستحث", "جراحات الأنف وسقف الحلق", "توجيه لجهاز CPAP والأجهزة الفموية"]
+    }
+  },
+  {
+    "slug": "reflux-lpr",
+    "area": "throat",
+    "featured": false,
+    "title": { "en": "Throat Reflux (LPR)", "ar": "ارتجاع الحنجرة" },
+    "summary": {
+      "en": "Silent reflux that irritates the throat and voice, confirmed on endoscopy and managed with a clear, practical plan.",
+      "ar": "ارتجاع صامت يهيّج الحلق والصوت، يتم تأكيده بالمنظار وعلاجه بخطة عملية واضحة."
+    },
+    "symptoms": {
+      "en": ["Constant throat clearing", "Lump-in-the-throat feeling", "Morning hoarseness", "Chronic cough"],
+      "ar": ["تنحنح مستمر", "إحساس بكتلة في الحلق", "بحة صباحية", "كحة مزمنة"]
+    },
+    "treatments": {
+      "en": ["Laryngeal endoscopy", "Diet and lifestyle plan", "Medical therapy", "Follow-up voice assessment"],
+      "ar": ["منظار الحنجرة", "خطة غذائية ونمط حياة", "علاج دوائي", "متابعة وتقييم الصوت"]
+    }
+  },
+  {
+    "slug": "thyroid-parathyroid",
+    "area": "head-neck",
+    "featured": true,
+    "title": { "en": "Thyroid & Parathyroid Surgery", "ar": "جراحة الغدة الدرقية والجار درقية" },
+    "summary": {
+      "en": "Expert surgery for thyroid nodules, goitre and thyroid cancer, with careful protection of the voice nerves and parathyroid glands.",
+      "ar": "جراحة متخصصة لعقد الغدة الدرقية والتضخم وأورام الغدة، مع حماية دقيقة لأعصاب الصوت والغدد الجار درقية."
+    },
+    "symptoms": {
+      "en": ["A lump in the front of the neck", "Pressure when swallowing", "Voice change", "Abnormal thyroid tests"],
+      "ar": ["كتلة في مقدمة الرقبة", "ضغط عند البلع", "تغير في الصوت", "تحاليل غدة غير طبيعية"]
+    },
+    "treatments": {
+      "en": ["Ultrasound and FNA review", "Hemi and total thyroidectomy", "Nerve-sparing technique", "Parathyroidectomy"],
+      "ar": ["مراجعة السونار والعينة بالإبرة", "استئصال جزئي أو كلي للغدة", "تقنيات الحفاظ على الأعصاب", "استئصال الغدة الجار درقية"]
+    }
+  },
+  {
+    "slug": "neck-masses",
+    "area": "head-neck",
+    "featured": false,
+    "title": { "en": "Neck Lumps & Salivary Glands", "ar": "كتل الرقبة والغدد اللعابية" },
+    "summary": {
+      "en": "Rapid, organised evaluation of neck swellings and parotid or submandibular gland disease, from diagnosis to surgery.",
+      "ar": "تقييم سريع ومنظم لتورمات الرقبة وأمراض الغدة النكفية وتحت الفك، من التشخيص وحتى الجراحة."
+    },
+    "symptoms": {
+      "en": ["A new or growing neck lump", "Swelling in front of the ear", "Pain when eating", "Dry mouth"],
+      "ar": ["كتلة جديدة أو متزايدة في الرقبة", "تورم أمام الأذن", "ألم مع الأكل", "جفاف الفم"]
+    },
+    "treatments": {
+      "en": ["Ultrasound-guided assessment", "Parotidectomy with facial-nerve protection", "Submandibular gland surgery", "Neck dissection"],
+      "ar": ["تقييم موجه بالسونار", "استئصال الغدة النكفية مع حماية عصب الوجه", "جراحة الغدة تحت الفك", "تشريح الرقبة"]
+    }
+  },
+  {
+    "slug": "head-neck-cancer",
+    "area": "head-neck",
+    "featured": true,
+    "title": { "en": "Head & Neck Cancer", "ar": "أورام الرأس والرقبة" },
+    "summary": {
+      "en": "Organ-preserving cancer surgery for the larynx, mouth and throat, including supracricoid laryngectomy, a technique Prof. Yehia has published on.",
+      "ar": "جراحات أورام تحافظ على الأعضاء في الحنجرة والفم والبلعوم، ومنها استئصال الحنجرة فوق الحلقي، وهي تقنية نشر فيها أ.د. طارق يحيى أبحاثًا."
+    },
+    "symptoms": {
+      "en": ["Persistent hoarseness", "A non-healing mouth ulcer", "Difficulty swallowing", "A firm neck lump"],
+      "ar": ["بحة مستمرة", "قرحة في الفم لا تلتئم", "صعوبة في البلع", "كتلة صلبة في الرقبة"]
+    },
+    "treatments": {
+      "en": ["Endoscopic staging and biopsy", "Transoral laser surgery", "Supracricoid partial laryngectomy", "Multidisciplinary tumour planning"],
+      "ar": ["التقييم بالمنظار وأخذ العينات", "جراحة الليزر عبر الفم", "استئصال الحنجرة الجزئي فوق الحلقي", "تخطيط علاجي متعدد التخصصات"]
+    }
+  },
+  {
+    "slug": "endoscopic-skull-base",
+    "area": "skull-base",
+    "featured": true,
+    "title": { "en": "Endoscopic Skull Base Surgery", "ar": "جراحة قاع الجمجمة بالمناظير" },
+    "summary": {
+      "en": "Advanced microscopic and endoscopic surgery through the nose for pituitary tumours, CSF leaks and skull base lesions, guided by fused CT-MRI imaging.",
+      "ar": "جراحات متقدمة بالمناظير والميكروسكوب عبر الأنف لأورام الغدة النخامية وتسريب السائل النخاعي وأورام قاع الجمجمة، بتوجيه من دمج صور الأشعة المقطعية والرنين."
+    },
+    "symptoms": {
+      "en": ["Clear fluid dripping from one nostril", "Vision or hormonal changes", "Persistent headaches", "A lesion found on imaging"],
+      "ar": ["تسريب سائل شفاف من فتحة أنف واحدة", "تغيرات في الرؤية أو الهرمونات", "صداع مستمر", "ورم مكتشف بالأشعة"]
+    },
+    "treatments": {
+      "en": ["Fused CT-MRI navigation", "Endoscopic transnasal approach", "CSF leak repair", "Joint neurosurgical planning"],
+      "ar": ["الملاحة بدمج الأشعة المقطعية والرنين", "الوصول عبر الأنف بالمنظار", "إصلاح تسريب السائل النخاعي", "تخطيط مشترك مع جراحة المخ"]
+    }
+  },
+  {
+    "slug": "rhinoplasty",
+    "area": "facial",
+    "featured": true,
+    "title": { "en": "Rhinoplasty", "ar": "تجميل الأنف" },
+    "summary": {
+      "en": "A nose that looks natural and breathes better, designed by a surgeon trained in both function and facial aesthetics.",
+      "ar": "أنف يبدو طبيعيًا ويتنفس بشكل أفضل، بتخطيط جراح متخصص في الوظيفة وجماليات الوجه معًا."
+    },
+    "symptoms": {
+      "en": ["Dorsal hump or crooked nose", "Wide or drooping tip", "Breathing difficulty", "Previous unsatisfying surgery"],
+      "ar": ["حدبة أو اعوجاج في الأنف", "أرنبة عريضة أو متدلية", "صعوبة في التنفس", "جراحة سابقة غير مرضية"]
+    },
+    "treatments": {
+      "en": ["Facial analysis and planning", "Functional-aesthetic rhinoplasty", "Revision rhinoplasty", "Structured aftercare"],
+      "ar": ["تحليل الوجه والتخطيط", "تجميل الأنف الوظيفي والجمالي", "تجميل الأنف التصحيحي", "رعاية منظمة بعد الجراحة"]
+    }
+  },
+  {
+    "slug": "facial-reconstruction",
+    "area": "facial",
+    "featured": false,
+    "title": { "en": "Facial Reconstruction", "ar": "ترميم الوجه" },
+    "summary": {
+      "en": "Restoring form and function after skin cancer, trauma or congenital differences, using local flaps and microsurgical techniques.",
+      "ar": "استعادة الشكل والوظيفة بعد أورام الجلد أو الإصابات أو العيوب الخلقية، باستخدام الشرائح الموضعية والجراحات الدقيقة."
+    },
+    "symptoms": {
+      "en": ["Defects after skin-cancer removal", "Facial scars", "Injury to the nose, lip or ear", "Congenital facial differences"],
+      "ar": ["فقدان أنسجة بعد إزالة أورام الجلد", "ندبات الوجه", "إصابات الأنف أو الشفاه أو الأذن", "عيوب خلقية في الوجه"]
+    },
+    "treatments": {
+      "en": ["Local and regional flaps", "Nasal reconstruction", "Scar revision", "Staged reconstructive planning"],
+      "ar": ["الشرائح الموضعية والإقليمية", "ترميم الأنف", "تحسين الندبات", "تخطيط ترميمي على مراحل"]
+    }
+  },
+  {
+    "slug": "facial-paralysis",
+    "area": "facial",
+    "featured": false,
+    "title": { "en": "Facial Paralysis Reanimation", "ar": "علاج شلل الوجه" },
+    "summary": {
+      "en": "Bringing back symmetry and a natural smile after facial-nerve injury, with static and dynamic reanimation techniques.",
+      "ar": "استعادة تناسق الوجه والابتسامة الطبيعية بعد إصابة عصب الوجه، بتقنيات إعادة الحركة الثابتة والديناميكية."
+    },
+    "symptoms": {
+      "en": ["Drooping on one side of the face", "Difficulty closing the eye", "Asymmetric smile", "Speech or eating difficulty"],
+      "ar": ["ارتخاء جانب من الوجه", "صعوبة في إغلاق العين", "ابتسامة غير متناسقة", "صعوبة في الكلام أو الأكل"]
+    },
+    "treatments": {
+      "en": ["Facial-nerve assessment", "Nerve repair and transfer", "Static suspension", "Eyelid protection procedures"],
+      "ar": ["تقييم عصب الوجه", "إصلاح ونقل الأعصاب", "التعليق الثابت", "إجراءات حماية الجفن"]
+    }
+  }
+]
