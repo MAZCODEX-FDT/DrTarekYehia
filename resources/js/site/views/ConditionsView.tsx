@@ -63,14 +63,11 @@ export default function ConditionsView() {
                         )}
                     </div>
                     <div ref={gridRef} className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                        {list.map((s, i) => (
+                        {list.map((s) => (
                             <SiteLink
                                 key={s.slug}
                                 to={`/conditions/${s.slug}`}
-                                className={cn(
-                                    'cd-card group relative flex min-h-[280px] flex-col justify-between overflow-hidden bg-white p-8 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_40px_80px_-50px_rgba(6,24,46,0.6)]',
-                                    i % 3 === 1 ? 'drop-tl rounded-[2rem]' : 'rounded-[2rem]',
-                                )}
+                                className="cd-card group relative flex min-h-[220px] flex-col justify-between overflow-hidden rounded-[1.5rem] bg-white p-6 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_40px_80px_-50px_rgba(6,24,46,0.6)] sm:p-7"
                             >
                                 <div className="bg-grad-deep absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
                                 <div className="relative flex items-center justify-between">
