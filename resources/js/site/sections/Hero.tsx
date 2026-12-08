@@ -57,11 +57,11 @@ export default function Hero({ data }: { data: Record<string, any> }) {
             ref={ref}
             className="relative isolate overflow-hidden pt-24 pb-14 sm:pt-32 lg:flex lg:min-h-[100svh] lg:items-center lg:pt-28 lg:pb-20"
         >
-            <div className="absolute inset-0 -z-20 bg-[radial-gradient(120%_80%_at_80%_0%,#dff3f2_0%,#e3ecf3_45%,#dfe8f0_100%)]" />
+            <div className="absolute inset-0 -z-20 bg-[radial-gradient(120%_80%_at_80%_0%,#dde5eb_0%,#e3e9ee_45%,#ebeff2_100%)]" />
             {showAurora && (
-                <div className="absolute inset-x-0 top-0 -z-10 h-[75%] opacity-60 [mask-image:linear-gradient(to_bottom,black_40%,transparent)]">
+                <div className="absolute inset-x-0 top-0 -z-10 h-[75%] opacity-30 [mask-image:linear-gradient(to_bottom,black_40%,transparent)]">
                     <Suspense fallback={null}>
-                        <Aurora colorStops={['#6dccc3', '#00aeef', '#2064b6']} amplitude={0.9} blend={0.6} speed={0.6} lightMode />
+                        <Aurora colorStops={['#6dccc3', '#2064b6', '#093365']} amplitude={0.9} blend={0.6} speed={0.6} lightMode />
                     </Suspense>
                 </div>
             )}

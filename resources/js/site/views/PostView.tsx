@@ -28,7 +28,7 @@ export default function PostView({ post }: { post: Post }) {
     return (
         <article ref={ref}>
             <div className="pv-progress bg-grad fixed inset-x-0 top-0 z-[70] h-1 origin-left scale-x-0 rtl:origin-right" />
-            <header className="bg-[radial-gradient(120%_90%_at_85%_0%,#dff3f2_0%,#e3ecf3_50%,#dfe8f0_100%)] pt-40 pb-16">
+            <header className="bg-[radial-gradient(120%_90%_at_85%_0%,#dde5eb_0%,#e3e9ee_45%,#ebeff2_100%)] pt-40 pb-16">
                 <Container className="max-w-4xl">
                     <SiteLink to="/insights" className="text-ink/60 hover:text-ink inline-flex items-center gap-2 text-sm font-semibold">
                         <ArrowLeft className="size-4 rtl:-scale-x-100" /> {bundle.pages.insights ? t(bundle.pages.insights.title) : ''}

@@ -29,7 +29,7 @@ export default function PageHero({ data, children }: { data: Record<string, any>
     return (
         <section
             ref={ref}
-            className="relative overflow-hidden bg-[radial-gradient(120%_90%_at_85%_0%,#dff3f2_0%,#e3ecf3_50%,#dfe8f0_100%)] pt-28 pb-12 sm:pt-36 lg:pt-44 lg:pb-20"
+            className="relative overflow-hidden bg-[radial-gradient(120%_90%_at_85%_0%,#dde5eb_0%,#e3e9ee_45%,#ebeff2_100%)] pt-28 pb-12 sm:pt-36 lg:pt-44 lg:pb-20"
         >
             <div className="ph-blob drop bg-grad absolute -end-16 top-24 size-72 opacity-25 blur-2xl" />
             <Container className={hasImage ? 'grid items-center gap-12 lg:grid-cols-[1.2fr_0.8fr]' : ''}>

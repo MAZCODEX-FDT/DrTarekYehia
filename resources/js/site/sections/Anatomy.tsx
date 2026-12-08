@@ -53,7 +53,7 @@ export default function Anatomy({ data }: { data: Record<string, any> }) {
                             <defs>
                                 <linearGradient id="headGrad" x1="0" y1="0" x2="1" y2="1">
                                     <stop offset="0%" stopColor="#6dccc3" />
-                                    <stop offset="55%" stopColor="#00aeef" />
+                                    <stop offset="55%" stopColor="#2f8fc9" />
                                     <stop offset="100%" stopColor="#2064b6" />
                                 </linearGradient>
                                 <radialGradient id="spotGlow">

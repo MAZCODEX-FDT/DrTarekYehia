@@ -48,7 +48,7 @@ export default function Stats({ data }: { data: Record<string, any> }) {
                     {items.map((item, i) => (
                         <div key={i} data-reveal data-reveal-delay={i * 0.08}>
                             <p
-                                className="font-display flex items-baseline bg-[linear-gradient(135deg,#8ee3da,#4cc9f5)] bg-clip-text text-[2.6rem] leading-none text-transparent sm:text-6xl"
+                                className="font-display flex items-baseline bg-[linear-gradient(135deg,#9fe0d9,#6fa8e0)] bg-clip-text text-[2.6rem] leading-none text-transparent sm:text-6xl"
                                 dir="ltr"
                             >
                                 {item.prefix}

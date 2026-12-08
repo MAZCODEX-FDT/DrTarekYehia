@@ -340,7 +340,7 @@
                                 "en": "Hearing loss, chronic ear disease, tinnitus and balance, examined under the microscope.",
                                 "ar": "ضعف السمع وأمراض الأذن المزمنة والطنين والاتزان، بالفحص الميكروسكوبي."
                             },
-                            "image": "/images/surgery/microscope.jpg"
+                            "image": "/images/surgery/operating-room.jpg"
                         },
                         {
                             "area": "nose",
@@ -902,7 +902,7 @@
                             "src": "/images/moments/moment-13.jpg"
                         },
                         {
-                            "src": "/images/surgery/theatre.jpg"
+                            "src": "/images/doctor/scrubs.jpg"
                         },
                         {
                             "src": "/images/moments/moment-17.jpg"
@@ -1079,7 +1079,7 @@
                         "en": "From the ear to the skull base, every part of your care stays with the same specialist who examined you first.",
                         "ar": "من الأذن حتى قاع الجمجمة، تبقى رعايتك بالكامل مع نفس الطبيب الذي فحصك أول مرة."
                     },
-                    "image": "/images/surgery/microscope.jpg"
+                    "image": "/images/surgery/operating-room.jpg"
                 }
             },
             {
@@ -1104,7 +1104,7 @@
                                 "en": "Hearing loss, chronic ear disease, tinnitus and balance, examined under the microscope.",
                                 "ar": "ضعف السمع وأمراض الأذن المزمنة والطنين والاتزان، بالفحص الميكروسكوبي."
                             },
-                            "image": "/images/surgery/microscope.jpg"
+                            "image": "/images/surgery/operating-room.jpg"
                         },
                         {
                             "area": "nose",
@@ -1803,7 +1803,7 @@
                             "src": "/images/moments/moment-13.jpg"
                         },
                         {
-                            "src": "/images/surgery/theatre.jpg"
+                            "src": "/images/doctor/scrubs.jpg"
                         },
                         {
                             "src": "/images/moments/moment-17.jpg"

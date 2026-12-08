@@ -94,7 +94,7 @@ export default function Specialties({ data }: { data: Record<string, any> }) {
                                 </div>
                                 <div className="relative m-3 overflow-hidden rounded-[1.5rem]">
                                     <Img src={item.image} alt={t(item.title)} className="absolute inset-0 size-full object-cover" />
-                                    <div className="from-navy/50 to-sky/10 absolute inset-0 bg-gradient-to-tr via-transparent mix-blend-multiply" />
+                                    <div className="from-navy/50 to-brand/10 absolute inset-0 bg-gradient-to-tr via-transparent mix-blend-multiply" />
                                 </div>
                             </div>
                         </div>
