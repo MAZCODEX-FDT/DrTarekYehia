@@ -50,7 +50,7 @@ export default function Header() {
                     <div
                         className={cn(
                             'flex items-center justify-between gap-4 rounded-full py-2 ps-2 pe-2 transition-all duration-500 sm:ps-3',
-                            scrolled || route.path !== '/' ? 'glass shadow-[0_20px_50px_-30px_rgba(6,24,46,0.45)]' : 'bg-transparent',
+                            scrolled || route.path !== '/' ? 'glass shadow-[0_20px_50px_-30px_rgba(7, 30, 61,0.45)]' : 'bg-transparent',
                         )}
                     >
                         <SiteLink to="/" className="flex shrink-0 items-center gap-3" aria-label={t(site.name)}>
@@ -131,7 +131,7 @@ function NavItem({ item, active }: { item: MenuItem; active: boolean }) {
             >
                 {t(item.label)}
                 {hasChildren && <ChevronDown className={cn('size-3.5 transition-transform', open && 'rotate-180')} />}
-                {active && <span className="bg-grad absolute inset-x-4 -bottom-0.5 h-[3px] rounded-full" />}
+                {active && <span className="bg-coral absolute inset-x-4 -bottom-0.5 h-[3px] rounded-full" />}
             </SiteLink>
             {hasChildren && (
                 <div
@@ -140,7 +140,7 @@ function NavItem({ item, active }: { item: MenuItem; active: boolean }) {
                         open ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-2 opacity-0',
                     )}
                 >
-                    <div className="glass grid w-[26rem] grid-cols-2 gap-1 rounded-[1.75rem] p-2 shadow-[0_30px_70px_-30px_rgba(6,24,46,0.45)]">
+                    <div className="glass shadow-[0_30px_70px_-30px_rgba(7, 30, 61,0.45)] grid w-[26rem] grid-cols-2 gap-1 rounded-[1.75rem] p-2">
                         {item.children!.map((c, i) => (
                             <SiteLink
                                 key={i}

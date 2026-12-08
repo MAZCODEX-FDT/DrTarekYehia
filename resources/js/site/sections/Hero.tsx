@@ -57,11 +57,11 @@ export default function Hero({ data }: { data: Record<string, any> }) {
             ref={ref}
             className="relative isolate overflow-hidden pt-24 pb-14 sm:pt-32 lg:flex lg:min-h-[100svh] lg:items-center lg:pt-28 lg:pb-20"
         >
-            <div className="absolute inset-0 -z-20 bg-[radial-gradient(120%_80%_at_80%_0%,#dde5eb_0%,#e3e9ee_45%,#ebeff2_100%)]" />
+            <div className="absolute inset-0 -z-20 bg-[radial-gradient(120%_80%_at_80%_0%,#cdebf7_0%,#e6f5fb_45%,#f3f9fc_100%)]" />
             {showAurora && (
                 <div className="absolute inset-x-0 top-0 -z-10 h-[75%] opacity-30 [mask-image:linear-gradient(to_bottom,black_40%,transparent)]">
                     <Suspense fallback={null}>
-                        <Aurora colorStops={['#6dccc3', '#2064b6', '#093365']} amplitude={0.9} blend={0.6} speed={0.6} lightMode />
+                        <Aurora colorStops={['#0097a9', '#004c97', '#003a75']} amplitude={0.9} blend={0.6} speed={0.6} lightMode />
                     </Suspense>
                 </div>
             )}
@@ -92,9 +92,9 @@ export default function Hero({ data }: { data: Record<string, any> }) {
                 <div className="hero-visual relative mx-auto w-full max-w-[290px] sm:max-w-[400px] lg:max-w-[500px]">
                     <div className="hero-shape hero-float bg-grad-deep absolute -end-4 -top-4 size-full rotate-3 rounded-[2.5rem] opacity-90" />
                     <div className="hero-shape hero-float bg-brand absolute -start-4 top-10 size-9 rounded-full sm:size-14" />
-                    <div className="hero-shape hero-float bg-teal absolute end-16 -bottom-4 size-6 rounded-full sm:size-9" />
+                    <div className="hero-shape hero-float bg-coral absolute end-16 -bottom-4 size-6 rounded-full sm:size-9" />
                     <div className="hero-shape bg-fog/80 absolute -start-8 bottom-10 size-20 rounded-full sm:size-32" />
-                    <div className="hero-photo bg-fog relative aspect-[4/5] overflow-hidden rounded-[2.5rem] shadow-[0_60px_120px_-50px_rgba(9,51,101,0.65)]">
+                    <div className="hero-photo bg-fog shadow-[0_60px_120px_-50px_rgba(0, 58, 117,0.65)] relative aspect-[4/5] overflow-hidden rounded-[2.5rem]">
                         <Img src={data.image} alt={t(site.name)} className="size-full scale-110 object-cover object-[50%_30%]" />
                         <div className="from-ink/35 absolute inset-0 bg-gradient-to-t via-transparent to-transparent" />
                     </div>
@@ -102,7 +102,7 @@ export default function Hero({ data }: { data: Record<string, any> }) {
                         <div
                             key={i}
                             className={[
-                                'hero-badge hero-float glass text-ink absolute flex items-center gap-2 rounded-full py-1.5 ps-1.5 pe-3 text-[0.68rem] font-semibold whitespace-nowrap shadow-[0_20px_40px_-20px_rgba(6,24,46,0.4)] sm:gap-2.5 sm:py-2 sm:ps-2 sm:pe-4 sm:text-sm',
+                                'hero-badge hero-float glass text-ink shadow-[0_20px_40px_-20px_rgba(7, 30, 61,0.4)] absolute flex items-center gap-2 rounded-full py-1.5 ps-1.5 pe-3 text-[0.68rem] font-semibold whitespace-nowrap sm:gap-2.5 sm:py-2 sm:ps-2 sm:pe-4 sm:text-sm',
                                 ['-start-6 top-[16%] sm:-start-10', '-end-6 top-[52%] sm:-end-10', 'start-4 -bottom-4'][i % 3],
                             ].join(' ')}
                         >

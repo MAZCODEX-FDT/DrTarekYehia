@@ -147,7 +147,7 @@ export function SearchPalette() {
             <button className="bg-ink/50 absolute inset-0 backdrop-blur-sm" onClick={() => setOpen(false)} aria-label={u('close')} />
             <div
                 ref={panel}
-                className="relative w-full max-w-xl overflow-hidden rounded-[1.5rem] bg-white shadow-[0_40px_120px_-30px_rgba(6,24,46,0.6)]"
+                className="shadow-[0_40px_120px_-30px_rgba(7, 30, 61,0.6)] relative w-full max-w-xl overflow-hidden rounded-[1.5rem] bg-white"
             >
                 <div className="border-ink/8 flex items-center gap-3 border-b px-4">
                     <Search className="text-brand size-4 shrink-0" />
@@ -241,7 +241,7 @@ export function MobileDock() {
             )}
             style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
         >
-            <div className="glass mx-auto flex max-w-md items-center gap-1 rounded-[1.4rem] p-1.5 shadow-[0_20px_50px_-20px_rgba(6,24,46,0.5)]">
+            <div className="glass shadow-[0_20px_50px_-20px_rgba(7, 30, 61,0.5)] mx-auto flex max-w-md items-center gap-1 rounded-[1.4rem] p-1.5">
                 {site.phone && (
                     <a href={`tel:${site.phone}`} className={item}>
                         <Phone className="text-brand size-[18px]" />
@@ -256,7 +256,7 @@ export function MobileDock() {
                 )}
                 <button
                     onClick={() => navigate(header.cta_url || '/contact')}
-                    className="bg-grad-deep flex flex-[1.3] items-center justify-center gap-2 rounded-2xl py-3.5 text-xs font-bold text-white shadow-[0_10px_25px_-10px_rgba(32,100,182,0.9)] transition active:scale-95"
+                    className="bg-grad-deep shadow-[0_10px_25px_-10px_rgba(0, 76, 151,0.9)] flex flex-[1.3] items-center justify-center gap-2 rounded-2xl py-3.5 text-xs font-bold text-white transition active:scale-95"
                 >
                     <CalendarCheck className="size-4" />
                     {t(header.cta_label) || u('book')}
@@ -302,10 +302,10 @@ export function FloatingActions() {
             <button
                 onClick={() => lenis?.scrollTo(0)}
                 aria-label={u('top')}
-                className="group relative grid size-12 place-items-center rounded-full bg-white shadow-[0_15px_35px_-15px_rgba(6,24,46,0.5)]"
+                className="group shadow-[0_15px_35px_-15px_rgba(7, 30, 61,0.5)] relative grid size-12 place-items-center rounded-full bg-white"
             >
                 <svg viewBox="0 0 44 44" className="absolute inset-0 -rotate-90">
-                    <circle cx="22" cy="22" r="20" fill="none" stroke="#ebeff2" strokeWidth="2.5" />
+                    <circle cx="22" cy="22" r="20" fill="none" stroke="#eaf5fb" strokeWidth="2.5" />
                     <circle
                         ref={ring}
                         cx="22"
@@ -320,8 +320,8 @@ export function FloatingActions() {
                     />
                     <defs>
                         <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0%" stopColor="#6dccc3" />
-                            <stop offset="100%" stopColor="#2064b6" />
+                            <stop offset="0%" stopColor="#0097a9" />
+                            <stop offset="100%" stopColor="#004c97" />
                         </linearGradient>
                     </defs>
                 </svg>

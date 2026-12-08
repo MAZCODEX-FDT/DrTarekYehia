@@ -47,7 +47,7 @@ export function Rich({ text }: { text: string }) {
 
 export function Eyebrow({ children, className, light }: { children: ReactNode; className?: string; light?: boolean }) {
     if (!children) return null;
-    return <p className={cn('eyebrow', light ? 'text-teal' : 'text-brand', className)}>{children}</p>;
+    return <p className={cn('eyebrow', light ? 'text-sky' : 'text-brand', className)}>{children}</p>;
 }
 
 type ButtonProps = {
@@ -61,9 +61,9 @@ type ButtonProps = {
 
 export function Button({ to, children, variant = 'primary', className, icon, magnetic = true }: ButtonProps) {
     const styles = {
-        primary: 'bg-grad-deep text-white shadow-[0_18px_40px_-18px_rgba(32,100,182,0.9)]',
+        primary: 'bg-grad-deep text-white shadow-[0_18px_40px_-18px_rgba(0, 76, 151,0.9)]',
         dark: 'bg-ink text-white',
-        light: 'bg-white text-ink shadow-[0_10px_30px_-15px_rgba(6,24,46,0.35)]',
+        light: 'bg-white text-ink shadow-[0_10px_30px_-15px_rgba(7, 30, 61,0.35)]',
         ghost: 'bg-white/0 text-ink ring-1 ring-ink/15 hover:bg-white',
         'outline-light': 'text-white ring-1 ring-white/30 hover:bg-white/10',
     }[variant];

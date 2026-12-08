@@ -57,7 +57,7 @@ export default function Specialties({ data }: { data: Record<string, any> }) {
                             key={i}
                             data-reveal
                             data-reveal-delay={i * 0.06}
-                            className="flex h-full flex-col overflow-hidden rounded-[1.5rem] bg-white p-2 shadow-[0_24px_50px_-40px_rgba(6,24,46,0.6)]"
+                            className="shadow-[0_24px_50px_-40px_rgba(7, 30, 61,0.6)] flex h-full flex-col overflow-hidden rounded-[1.5rem] bg-white p-2"
                         >
                             <div className="bg-fog relative aspect-[16/11] overflow-hidden rounded-[1.1rem]">
                                 <Img src={item.image} alt={t(item.title)} className="absolute inset-0 size-full object-cover" />
@@ -79,7 +79,7 @@ export default function Specialties({ data }: { data: Record<string, any> }) {
                 <div className="mt-12 hidden space-y-6 lg:block">
                     {items.map((item, i) => (
                         <div key={i} className="sp-card sticky" style={{ top: `${96 + i * 14}px` }}>
-                            <div className="sp-inner relative grid min-h-[400px] origin-top grid-cols-[1.1fr_1fr] overflow-hidden rounded-[2rem] bg-white shadow-[0_40px_80px_-50px_rgba(6,24,46,0.5)]">
+                            <div className="sp-inner shadow-[0_40px_80px_-50px_rgba(7, 30, 61,0.5)] relative grid min-h-[400px] origin-top grid-cols-[1.1fr_1fr] overflow-hidden rounded-[2rem] bg-white">
                                 <div className="sp-shade bg-ink pointer-events-none absolute inset-0 z-10 opacity-0" />
                                 <div className="flex flex-col justify-between gap-8 p-10">
                                     <div className="flex items-center justify-between">

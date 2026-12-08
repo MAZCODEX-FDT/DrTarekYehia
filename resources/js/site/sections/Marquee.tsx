@@ -7,7 +7,7 @@ export default function Marquee({ data }: { data: Record<string, any> }) {
         node: (
             <span className="flex items-center gap-6 text-[0.95rem] font-semibold whitespace-nowrap text-white/90 sm:text-lg">
                 {t(item.label)}
-                <span className="drop bg-teal inline-block size-2.5" />
+                <span className="drop bg-coral inline-block size-2.5" />
             </span>
         ),
         title: t(item.label),

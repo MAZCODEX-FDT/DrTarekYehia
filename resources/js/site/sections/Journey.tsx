@@ -44,7 +44,7 @@ export default function Journey({ data }: { data: Record<string, any> }) {
                             data-reveal
                             data-reveal-delay={i * 0.1}
                         >
-                            <div className="jr-dot drop bg-grad-deep relative grid size-12 shrink-0 place-items-center text-base font-bold text-white shadow-[0_20px_40px_-15px_rgba(32,100,182,0.55)] md:mx-auto md:size-16 md:text-lg">
+                            <div className="jr-dot drop bg-grad-deep shadow-[0_20px_40px_-15px_rgba(0, 76, 151,0.55)] relative grid size-12 shrink-0 place-items-center text-base font-bold text-white md:mx-auto md:size-16 md:text-lg">
                                 {i + 1}
                             </div>
                             <div>

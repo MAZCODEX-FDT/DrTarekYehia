@@ -102,7 +102,7 @@ export default function ConditionsView() {
                             <SiteLink
                                 key={s.slug}
                                 to={`/conditions/${s.slug}`}
-                                className="cd-card group relative flex flex-col overflow-hidden rounded-[1.5rem] bg-white p-6 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_40px_80px_-50px_rgba(6,24,46,0.6)] sm:p-7"
+                                className="cd-card group hover:shadow-[0_40px_80px_-50px_rgba(7, 30, 61,0.6)] relative flex flex-col overflow-hidden rounded-[1.5rem] bg-white p-6 transition-all duration-500 hover:-translate-y-1 sm:p-7"
                             >
                                 <div className="bg-grad-deep absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
                                 <div className="relative flex items-center justify-between">

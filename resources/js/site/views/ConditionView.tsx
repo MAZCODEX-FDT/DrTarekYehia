@@ -37,7 +37,7 @@ export default function ConditionView({ service }: { service: Service }) {
 
     return (
         <div ref={ref}>
-            <section className="relative overflow-hidden bg-[radial-gradient(120%_90%_at_85%_0%,#dde5eb_0%,#e3e9ee_45%,#ebeff2_100%)] pt-36 pb-20 lg:pt-44">
+            <section className="relative overflow-hidden bg-[radial-gradient(120%_90%_at_85%_0%,#cdebf7_0%,#e6f5fb_45%,#f3f9fc_100%)] pt-36 pb-20 lg:pt-44">
                 <Container className="grid items-center gap-12 lg:grid-cols-[1.2fr_0.8fr]">
                     <div>
                         <SiteLink

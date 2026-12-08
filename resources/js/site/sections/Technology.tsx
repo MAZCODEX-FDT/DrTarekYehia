@@ -30,7 +30,7 @@ export default function Technology({ data }: { data: Record<string, any> }) {
     );
     const items: any[] = data.items ?? [];
     return (
-        <section ref={ref} className="grain bg-ink relative overflow-hidden py-28 text-white lg:py-36">
+        <section ref={ref} className="grain bg-navy-grad relative overflow-hidden py-28 text-white lg:py-36">
             <div className="drop bg-grad-deep pointer-events-none absolute -start-40 top-40 size-[40rem] opacity-20 blur-[140px]" />
             <Container className="relative">
                 <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-end">
@@ -51,11 +51,11 @@ export default function Technology({ data }: { data: Record<string, any> }) {
                         <div key={i} data-reveal data-reveal-delay={i * 0.08} className="h-full">
                             <SpotlightCard
                                 theme="dark"
-                                spotlightColor="rgba(109, 204, 195, 0.35)"
-                                className="!bg-navy/70 h-full !rounded-[1.75rem] backdrop-blur-xl"
+                                spotlightColor="rgba(0, 151, 169, 0.35)"
+                                className="h-full !rounded-[1.75rem] !bg-white/10 backdrop-blur-xl"
                             >
                                 <div className="p-5 sm:p-6">
-                                    <span className="text-teal text-xs font-bold">0{i + 1}</span>
+                                    <span className="text-sky text-xs font-bold">0{i + 1}</span>
                                     <h3 className="mt-4 text-base leading-snug font-bold">{t(item.title)}</h3>
                                     <p className="mt-3 text-sm leading-relaxed text-white/60">{t(item.text)}</p>
                                 </div>

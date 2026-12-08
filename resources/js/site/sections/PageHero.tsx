@@ -40,7 +40,7 @@ export default function PageHero({ data, children, aside }: { data: Record<strin
             ref={ref}
             className={cn(
                 'relative isolate overflow-hidden pt-28 pb-12 sm:pt-36 lg:pt-40 lg:pb-20',
-                dark ? 'bg-navy-grad grain text-white' : 'bg-[radial-gradient(120%_90%_at_85%_0%,#dde5eb_0%,#e3e9ee_45%,#ebeff2_100%)]',
+                dark ? 'bg-navy-grad grain text-white' : 'bg-[radial-gradient(120%_90%_at_85%_0%,#cdebf7_0%,#e6f5fb_45%,#f3f9fc_100%)]',
             )}
         >
             {dark && (
@@ -51,7 +51,7 @@ export default function PageHero({ data, children, aside }: { data: Record<strin
                             className="ph-ring absolute rounded-full border border-white/10"
                             style={{
                                 inset: `${i * 11}%`,
-                                background: i === 3 ? 'linear-gradient(135deg,rgba(109,204,195,.25),rgba(32,100,182,.35))' : undefined,
+                                background: i === 3 ? 'linear-gradient(135deg,rgba(0, 151, 169,.25),rgba(0, 76, 151,.35))' : undefined,
                             }}
                         />
                     ))}

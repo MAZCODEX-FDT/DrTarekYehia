@@ -71,7 +71,7 @@ export default function Finder({ data }: { data: Record<string, any> }) {
                                     className={cn(
                                         'inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[0.8rem] font-semibold transition-all duration-300 active:scale-95',
                                         on
-                                            ? 'bg-ink text-white shadow-[0_10px_25px_-12px_rgba(6,24,46,0.8)]'
+                                            ? 'bg-ink shadow-[0_10px_25px_-12px_rgba(7, 30, 61,0.8)] text-white'
                                             : 'text-ink/75 ring-ink/10 hover:ring-ink/25 bg-white ring-1',
                                     )}
                                 >
@@ -90,7 +90,7 @@ export default function Finder({ data }: { data: Record<string, any> }) {
                     </div>
                 </div>
 
-                <div data-reveal className="rounded-[1.5rem] bg-white p-4 shadow-[0_30px_70px_-50px_rgba(6,24,46,0.6)] sm:p-6 lg:self-start">
+                <div data-reveal className="shadow-[0_30px_70px_-50px_rgba(7, 30, 61,0.6)] rounded-[1.5rem] bg-white p-4 sm:p-6 lg:self-start">
                     <p className="text-ink flex items-center gap-2 text-sm font-bold">
                         <Sparkles className="text-teal size-4" /> {u('finderMatches')}
                     </p>

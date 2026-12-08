@@ -22,7 +22,7 @@ export default function Testimonials({ data }: { data: Record<string, any> }) {
                             key={i}
                             data-reveal
                             data-reveal-delay={i * 0.08}
-                            className="group relative flex h-full flex-col overflow-hidden rounded-[1.5rem] bg-white p-3 shadow-[0_30px_60px_-45px_rgba(6,24,46,0.5)]"
+                            className="group shadow-[0_30px_60px_-45px_rgba(7, 30, 61,0.5)] relative flex h-full flex-col overflow-hidden rounded-[1.5rem] bg-white p-3"
                         >
                             {item.image && (
                                 <div className="bg-mist overflow-hidden rounded-[1.1rem]">

@@ -12,13 +12,15 @@
 @theme {
     --font-display: 'Plus Jakarta Sans', 'Readex Pro', ui-sans-serif, system-ui, sans-serif;
     --font-arabic: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', sans-serif;
-    --color-mist: #ebeff2;
-    --color-fog: #dae1e7;
-    --color-teal: #6dccc3;
-    --color-sky: #00aeef;
-    --color-brand: #2064b6;
-    --color-navy: #093365;
-    --color-ink: #06182e;
+    --color-mist: #eaf5fb;
+    --color-fog: #d6eaf5;
+    --color-teal: #0097a9;
+    --color-sky: #71c5e8;
+    --color-brand: #004c97;
+    --color-navy: #003a75;
+    --color-ink: #071e3d;
+    --color-ocean: #007fa3;
+    --color-coral: #ee2737;
 
     --font-sans:
         'Plus Jakarta Sans', 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
@@ -97,9 +99,9 @@
     --card-foreground: hsl(0, 0%, 3.9%);
     --popover: hsl(0, 0%, 100%);
     --popover-foreground: hsl(0, 0%, 3.9%);
-    --primary: #2064b6;
+    --primary: #004c97;
     --primary-foreground: #ffffff;
-    --secondary: #ebeff2;
+    --secondary: #eaf5fb;
     --secondary-foreground: hsl(0, 0%, 9%);
     --muted: #f1f4f6;
     --muted-foreground: hsl(0, 0%, 45.1%);
@@ -109,19 +111,19 @@
     --destructive-foreground: hsl(0, 0%, 98%);
     --border: hsl(0, 0%, 92.8%);
     --input: hsl(0, 0%, 89.8%);
-    --ring: #2064b6;
-    --chart-1: #2064b6;
-    --chart-2: #6dccc3;
-    --chart-3: #00aeef;
-    --chart-4: #093365;
-    --chart-5: #dae1e7;
+    --ring: #004c97;
+    --chart-1: #004c97;
+    --chart-2: #0097a9;
+    --chart-3: #71c5e8;
+    --chart-4: #003a75;
+    --chart-5: #d6eaf5;
     --radius: 0.75rem;
     --sidebar-background: #f5f7f9;
     --sidebar-foreground: hsl(240, 5.3%, 30%);
-    --sidebar-primary: #2064b6;
+    --sidebar-primary: #004c97;
     --sidebar-primary-foreground: hsl(0, 0%, 98%);
     --sidebar-accent: #e6eef8;
-    --sidebar-accent-foreground: #093365;
+    --sidebar-accent-foreground: #003a75;
     --sidebar-border: hsl(0, 0%, 91%);
     --sidebar-ring: hsl(217.2, 91.2%, 59.8%);
 }
@@ -173,9 +175,9 @@
 
 /* ───────────────────────── Public website ───────────────────────── */
 .site {
-    --grad: linear-gradient(135deg, #6dccc3 0%, #2f8fc9 100%);
-    --grad-deep: linear-gradient(135deg, #3fa9a6 0%, #2064b6 55%, #093365 100%);
-    background: #ebeff2;
+    --grad: linear-gradient(135deg, #0097a9 0%, #71c5e8 100%);
+    --grad-deep: linear-gradient(135deg, #0097a9 0%, #007fa3 45%, #004c97 100%);
+    background: #f3f9fc;
     color: var(--color-ink);
     font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, sans-serif;
     font-size: 15px;
@@ -283,7 +285,7 @@
     border: 1px solid rgba(255, 255, 255, 0.7);
 }
 .glass-dark {
-    background: rgba(9, 51, 101, 0.35);
+    background: rgba(0, 58, 117, 0.35);
     backdrop-filter: blur(18px) saturate(140%);
     -webkit-backdrop-filter: blur(18px) saturate(140%);
     border: 1px solid rgba(255, 255, 255, 0.12);
@@ -297,8 +299,8 @@
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 .site ::selection {
-    background: #6dccc3;
-    color: #06182e;
+    background: #71c5e8;
+    color: #071e3d;
 }
 .eyebrow {
     display: inline-flex;
@@ -317,7 +319,7 @@
     content: '';
     width: 0.55rem;
     height: 0.55rem;
-    background: var(--grad);
+    background: #ee2737;
     border-radius: 50% 50% 50% 0;
 }
 .prose-site p {
@@ -340,7 +342,7 @@
 }
 /* SplitText wraps words in their own boxes; repaint the gradient on them */
 .site em.accent * {
-    background-image: linear-gradient(135deg, #3fa9a6 0%, #2064b6 55%, #093365 100%);
+    background-image: linear-gradient(135deg, #0097a9 0%, #007fa3 45%, #004c97 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -349,19 +351,20 @@
 /* Section backgrounds: tinted, never plain white */
 .bg-aqua {
     background:
-        radial-gradient(70% 60% at 0% 0%, rgba(109, 204, 195, 0.12) 0%, transparent 70%),
-        #ebeff2;
+        radial-gradient(70% 60% at 0% 0%, rgba(0, 151, 169, 0.16) 0%, transparent 70%),
+        radial-gradient(60% 60% at 100% 100%, rgba(113, 197, 232, 0.22) 0%, transparent 70%),
+        #eaf6f8;
 }
 .bg-skyish {
     background:
-        radial-gradient(80% 70% at 100% 0%, rgba(32, 100, 182, 0.07) 0%, transparent 65%),
-        #dae1e7;
+        radial-gradient(80% 70% at 100% 0%, rgba(113, 197, 232, 0.35) 0%, transparent 65%),
+        linear-gradient(180deg, #e6f4fb 0%, #d8edf7 100%);
 }
 .bg-navy-grad {
     background:
-        radial-gradient(70% 120% at 100% 0%, rgba(32, 100, 182, 0.35) 0%, transparent 60%),
-        radial-gradient(60% 100% at 0% 100%, rgba(109, 204, 195, 0.12) 0%, transparent 60%),
-        #06182e;
+        radial-gradient(70% 120% at 100% 0%, rgba(0, 151, 169, 0.55) 0%, transparent 60%),
+        radial-gradient(60% 100% at 0% 100%, rgba(113, 197, 232, 0.3) 0%, transparent 60%),
+        linear-gradient(135deg, #004c97 0%, #003a75 100%);
 }
 .pattern-dots {
     position: relative;
@@ -373,23 +376,24 @@
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background-image: radial-gradient(rgba(9, 51, 101, 0.1) 1px, transparent 1.2px);
+    background-image: radial-gradient(rgba(0, 127, 163, 0.18) 1px, transparent 1.2px);
     background-size: 22px 22px;
     mask-image: radial-gradient(80% 70% at 50% 40%, black 0%, transparent 100%);
 }
 /* CMS override: the "Background" picker on any section */
 .sbg-mist > section {
-    background: #ebeff2 !important;
+    background: #eaf5fb !important;
 }
 .sbg-aqua > section {
     background:
-        radial-gradient(70% 60% at 0% 0%, rgba(109, 204, 195, 0.12) 0%, transparent 70%),
-        #ebeff2 !important;
+        radial-gradient(70% 60% at 0% 0%, rgba(0, 151, 169, 0.16) 0%, transparent 70%),
+        radial-gradient(60% 60% at 100% 100%, rgba(113, 197, 232, 0.22) 0%, transparent 70%),
+        #eaf6f8 !important;
 }
 .sbg-sky > section {
     background:
-        radial-gradient(80% 70% at 100% 0%, rgba(32, 100, 182, 0.07) 0%, transparent 65%),
-        #dae1e7 !important;
+        radial-gradient(80% 70% at 100% 0%, rgba(113, 197, 232, 0.35) 0%, transparent 65%),
+        linear-gradient(180deg, #e6f4fb 0%, #d8edf7 100%) !important;
 }
 .sbg-white > section {
     background: #fff !important;
@@ -401,16 +405,16 @@
 .site .cd-card,
 .site .ba-card {
     box-shadow:
-        0 0 0 1px rgba(6, 24, 46, 0.06),
-        0 2px 4px rgba(6, 24, 46, 0.05),
-        0 18px 40px -18px rgba(6, 24, 46, 0.28);
+        0 0 0 1px rgba(7, 30, 61, 0.06),
+        0 2px 4px rgba(7, 30, 61, 0.05),
+        0 18px 40px -18px rgba(7, 30, 61, 0.28);
 }
 .site .bg-white[class*='rounded']:is(a, button):hover,
 .site .cd-card:hover {
     box-shadow:
-        0 0 0 1px rgba(32, 100, 182, 0.14),
-        0 4px 8px rgba(6, 24, 46, 0.06),
-        0 28px 60px -22px rgba(6, 24, 46, 0.4);
+        0 0 0 1px rgba(0, 76, 151, 0.14),
+        0 4px 8px rgba(7, 30, 61, 0.06),
+        0 28px 60px -22px rgba(7, 30, 61, 0.4);
 }
 .site .glass-dark[class*='rounded'] {
     box-shadow:

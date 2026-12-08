@@ -52,9 +52,9 @@ export default function Anatomy({ data }: { data: Record<string, any> }) {
                         <svg viewBox="0 0 400 520" className="relative w-full rtl:-scale-x-100" role="img" aria-label={u('selectArea')}>
                             <defs>
                                 <linearGradient id="headGrad" x1="0" y1="0" x2="1" y2="1">
-                                    <stop offset="0%" stopColor="#6dccc3" />
-                                    <stop offset="55%" stopColor="#2f8fc9" />
-                                    <stop offset="100%" stopColor="#2064b6" />
+                                    <stop offset="0%" stopColor="#0097a9" />
+                                    <stop offset="55%" stopColor="#007fa3" />
+                                    <stop offset="100%" stopColor="#004c97" />
                                 </linearGradient>
                                 <radialGradient id="spotGlow">
                                     <stop offset="0%" stopColor="#fff" stopOpacity="0.9" />
@@ -101,7 +101,7 @@ export default function Anatomy({ data }: { data: Record<string, any> }) {
                                             cy={p.y}
                                             r={on ? 13 : 9}
                                             fill={on ? '#fff' : '#ffffffcc'}
-                                            stroke={on ? '#093365' : 'none'}
+                                            stroke={on ? '#003a75' : 'none'}
                                             strokeWidth="4"
                                             className="transition-all duration-300"
                                         />

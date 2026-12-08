@@ -71,7 +71,7 @@ export default function Footer() {
                     </div>
                     {columns.map((col, i) => (
                         <div key={i}>
-                            <p className="eyebrow text-teal">{t(col.label)}</p>
+                            <p className="eyebrow text-sky">{t(col.label)}</p>
                             <ul className="mt-5 space-y-3">
                                 {(col.children ?? []).map((c, j) => (
                                     <li key={j}>
@@ -84,15 +84,15 @@ export default function Footer() {
                         </div>
                     ))}
                     <div>
-                        <p className="eyebrow text-teal">{u('visit')}</p>
+                        <p className="eyebrow text-sky">{u('visit')}</p>
                         <ul className="mt-5 space-y-4 text-white/75">
                             <li className="flex gap-3">
-                                <MapPin className="text-teal mt-0.5 size-4 shrink-0" />
+                                <MapPin className="text-sky mt-0.5 size-4 shrink-0" />
                                 <span>{t(site.address)}</span>
                             </li>
                             {site.phone && (
                                 <li className="flex gap-3">
-                                    <Phone className="text-teal mt-0.5 size-4 shrink-0" />
+                                    <Phone className="text-sky mt-0.5 size-4 shrink-0" />
                                     <a href={`tel:${site.phone}`} dir="ltr" className="hover:text-white">
                                         {site.phone}
                                     </a>
@@ -100,7 +100,7 @@ export default function Footer() {
                             )}
                             {site.whatsapp && (
                                 <li className="flex gap-3">
-                                    <MessageCircle className="text-teal mt-0.5 size-4 shrink-0" />
+                                    <MessageCircle className="text-sky mt-0.5 size-4 shrink-0" />
                                     <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noreferrer" className="hover:text-white">
                                         {u('whatsapp')}
                                     </a>

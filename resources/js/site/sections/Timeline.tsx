@@ -61,7 +61,7 @@ export default function Timeline({ data }: { data: Record<string, any> }) {
                     {items.map((item, i) => (
                         <article
                             key={i}
-                            className="group relative flex w-[78%] shrink-0 snap-start flex-col overflow-hidden rounded-[1.5rem] bg-white p-2.5 shadow-[0_30px_60px_-45px_rgba(6,24,46,0.5)] sm:w-[46%] lg:w-[22rem]"
+                            className="group shadow-[0_30px_60px_-45px_rgba(7, 30, 61,0.5)] relative flex w-[78%] shrink-0 snap-start flex-col overflow-hidden rounded-[1.5rem] bg-white p-2.5 sm:w-[46%] lg:w-[22rem]"
                         >
                             <div className="bg-mist relative aspect-[4/3] overflow-hidden rounded-[1.5rem]">
                                 <Img
