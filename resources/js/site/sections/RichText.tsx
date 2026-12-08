@@ -8,7 +8,7 @@ export default function RichText({ data }: { data: Record<string, any> }) {
     useReveal(ref);
     const paragraphs = t(data.text).split(/\n+/).filter(Boolean);
     return (
-        <section ref={ref} className="bg-white py-24">
+        <section ref={ref} className="sec bg-mist">
             <Container className="max-w-3xl">
                 <Eyebrow>{t(data.eyebrow)}</Eyebrow>
                 {t(data.title) && <RevealHeading text={t(data.title)} className="text-ink t-h2 mt-4" />}

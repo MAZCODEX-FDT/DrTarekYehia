@@ -38,7 +38,7 @@ export default function ContactView() {
     return (
         <div ref={ref}>
             <PageHero data={hero} />
-            <section className="bg-[#f6f8fa] pb-28">
+            <section className="bg-skyish pb-28">
                 <Container className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
                     <div data-reveal className="rounded-[1.75rem] bg-white p-6 sm:p-10 lg:rounded-[2.5rem]">
                         <h2 className="font-display text-ink text-2xl sm:text-3xl">{u('contactForm')}</h2>

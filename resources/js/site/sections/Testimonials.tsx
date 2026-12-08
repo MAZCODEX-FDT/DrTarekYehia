@@ -10,7 +10,7 @@ export default function Testimonials({ data }: { data: Record<string, any> }) {
     const items = bundle.testimonials;
     if (!items.length) return null;
     return (
-        <section ref={ref} className="bg-mist sec relative overflow-hidden">
+        <section ref={ref} className="bg-aqua sec relative overflow-hidden">
             <Container>
                 <div className="max-w-2xl">
                     <Eyebrow>{t(data.eyebrow)}</Eyebrow>

@@ -21,6 +21,20 @@ const EMPHASIS = 'Wrap a word in *asterisks* to give it the gradient accent.';
 const eyebrow: Field = { key: 'eyebrow', label: 'Eyebrow (small label)', type: 'i18n' };
 const title: Field = { key: 'title', label: 'Title', type: 'i18n', help: EMPHASIS };
 
+/** Appended to every section in the page builder. */
+export const BACKGROUND_FIELD: Field = {
+    key: 'bg',
+    label: 'Background',
+    type: 'select',
+    options: [
+        { value: '', label: 'Default for this section' },
+        { value: 'aqua', label: 'Aqua tint' },
+        { value: 'sky', label: 'Sky tint' },
+        { value: 'mist', label: 'Light grey' },
+        { value: 'white', label: 'White' },
+    ],
+};
+
 export interface SectionSchema {
     label: string;
     description: string;

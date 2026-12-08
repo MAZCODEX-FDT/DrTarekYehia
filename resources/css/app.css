@@ -175,7 +175,7 @@
 .site {
     --grad: linear-gradient(135deg, #6dccc3 0%, #00aeef 100%);
     --grad-deep: linear-gradient(135deg, #6dccc3 0%, #00aeef 45%, #2064b6 100%);
-    background: #f6f8fa;
+    background: #e9eff4;
     color: var(--color-ink);
     font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, sans-serif;
     font-size: 15px;
@@ -344,4 +344,55 @@
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+}
+
+/* Section backgrounds: tinted, never plain white */
+.bg-aqua {
+    background:
+        radial-gradient(70% 60% at 0% 0%, rgba(109, 204, 195, 0.28) 0%, transparent 70%),
+        radial-gradient(60% 60% at 100% 100%, rgba(0, 174, 239, 0.14) 0%, transparent 70%),
+        #e8f1f4;
+}
+.bg-skyish {
+    background:
+        radial-gradient(80% 70% at 100% 0%, rgba(0, 174, 239, 0.16) 0%, transparent 65%),
+        linear-gradient(180deg, #e4eef6 0%, #dbe5ee 100%);
+}
+.bg-navy-grad {
+    background:
+        radial-gradient(70% 120% at 100% 0%, rgba(0, 174, 239, 0.35) 0%, transparent 60%),
+        radial-gradient(60% 100% at 0% 100%, rgba(109, 204, 195, 0.22) 0%, transparent 60%),
+        #082a52;
+}
+.pattern-dots {
+    position: relative;
+    isolation: isolate;
+}
+.pattern-dots::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: radial-gradient(rgba(32, 100, 182, 0.16) 1px, transparent 1.2px);
+    background-size: 22px 22px;
+    mask-image: radial-gradient(80% 70% at 50% 40%, black 0%, transparent 100%);
+}
+/* CMS override: the "Background" picker on any section */
+.sbg-mist > section {
+    background: #ebeff2 !important;
+}
+.sbg-aqua > section {
+    background:
+        radial-gradient(70% 60% at 0% 0%, rgba(109, 204, 195, 0.28) 0%, transparent 70%),
+        radial-gradient(60% 60% at 100% 100%, rgba(0, 174, 239, 0.14) 0%, transparent 70%),
+        #e8f1f4 !important;
+}
+.sbg-sky > section {
+    background:
+        radial-gradient(80% 70% at 100% 0%, rgba(0, 174, 239, 0.16) 0%, transparent 65%),
+        linear-gradient(180deg, #e4eef6 0%, #dbe5ee 100%) !important;
+}
+.sbg-white > section {
+    background: #fff !important;
 }

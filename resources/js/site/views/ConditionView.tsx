@@ -37,7 +37,7 @@ export default function ConditionView({ service }: { service: Service }) {
 
     return (
         <div ref={ref}>
-            <section className="relative overflow-hidden bg-[radial-gradient(120%_90%_at_85%_0%,#dff3f2_0%,#ebeff2_50%,#f6f8fa_100%)] pt-36 pb-20 lg:pt-44">
+            <section className="relative overflow-hidden bg-[radial-gradient(120%_90%_at_85%_0%,#dff3f2_0%,#e3ecf3_50%,#dfe8f0_100%)] pt-36 pb-20 lg:pt-44">
                 <Container className="grid items-center gap-12 lg:grid-cols-[1.2fr_0.8fr]">
                     <div>
                         <SiteLink
@@ -60,7 +60,7 @@ export default function ConditionView({ service }: { service: Service }) {
                 </Container>
             </section>
 
-            <section className="bg-white py-24">
+            <section className="sec bg-aqua">
                 <Container className="grid gap-6 md:grid-cols-2">
                     {[
                         { title: u('symptoms'), list: symptoms, dark: false },
@@ -90,7 +90,7 @@ export default function ConditionView({ service }: { service: Service }) {
             </section>
 
             {related.length > 0 && (
-                <section className="bg-white pb-24">
+                <section className="bg-aqua pb-24">
                     <Container>
                         <p className="eyebrow text-brand">{u('related')}</p>
                         <div className="mt-8 grid gap-5 md:grid-cols-3">

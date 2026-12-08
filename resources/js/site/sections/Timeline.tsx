@@ -41,7 +41,7 @@ export default function Timeline({ data }: { data: Record<string, any> }) {
     );
 
     return (
-        <section ref={ref} className="relative overflow-hidden bg-[#f6f8fa] py-24 lg:flex lg:h-screen lg:flex-col lg:justify-center lg:py-0">
+        <section ref={ref} className="bg-skyish relative overflow-hidden py-16 sm:py-24 lg:flex lg:h-screen lg:flex-col lg:justify-center lg:py-0">
             <Container>
                 <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
                     <div>

@@ -36,7 +36,7 @@ export default function Anatomy({ data }: { data: Record<string, any> }) {
     );
 
     return (
-        <section ref={ref} className="sec relative overflow-hidden bg-white">
+        <section ref={ref} className="sec bg-skyish relative overflow-hidden">
             <Container>
                 <div className="max-w-2xl">
                     <Eyebrow>{t(data.eyebrow)}</Eyebrow>
@@ -48,7 +48,7 @@ export default function Anatomy({ data }: { data: Record<string, any> }) {
 
                 <div className="mt-8 grid items-center gap-8 lg:mt-12 lg:grid-cols-[1fr_1fr] lg:gap-12">
                     <div data-reveal className="relative mx-auto w-full max-w-[230px] sm:max-w-[340px] lg:max-w-[480px]">
-                        <div className="drop bg-mist absolute inset-[6%]" />
+                        <div className="drop absolute inset-[6%] bg-white/70" />
                         <svg viewBox="0 0 400 520" className="relative w-full rtl:-scale-x-100" role="img" aria-label={u('selectArea')}>
                             <defs>
                                 <linearGradient id="headGrad" x1="0" y1="0" x2="1" y2="1">

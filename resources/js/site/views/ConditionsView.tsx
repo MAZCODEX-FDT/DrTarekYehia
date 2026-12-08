@@ -44,7 +44,7 @@ export default function ConditionsView() {
                     />
                 </div>
             </PageHero>
-            <section className="bg-[#f6f8fa] pb-28">
+            <section className="bg-skyish pb-28">
                 <Container>
                     <div className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 pb-2">
                         {[{ key: null as Area | null, label: u('all') }, ...areas.map((a) => ({ key: a.key as Area | null, label: a[locale] }))].map(

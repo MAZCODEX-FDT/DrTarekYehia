@@ -28,7 +28,7 @@ export default function Gallery({ data }: { data: Record<string, any> }) {
     const site = bundle.settings.site ?? {};
 
     return (
-        <section ref={ref} className="sec overflow-hidden bg-white">
+        <section ref={ref} className="sec bg-skyish overflow-hidden">
             <Container className="grid gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
                 <div>
                     <Eyebrow>{t(data.eyebrow)}</Eyebrow>
@@ -39,7 +39,10 @@ export default function Gallery({ data }: { data: Record<string, any> }) {
                         </p>
                     )}
                     {isClinic && (
-                        <p data-reveal className="bg-mist text-ink mt-8 inline-flex items-center gap-3 rounded-full px-5 py-3 text-sm font-semibold">
+                        <p
+                            data-reveal
+                            className="text-ink mt-8 inline-flex items-center gap-3 rounded-full bg-white/80 px-5 py-3 text-sm font-semibold"
+                        >
                             <MapPin className="text-brand size-4" /> {t(site.address)}
                         </p>
                     )}

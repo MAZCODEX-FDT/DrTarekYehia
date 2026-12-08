@@ -8,7 +8,7 @@ export default function Certificates({ data }: { data: Record<string, any> }) {
     useReveal(ref);
     const images: any[] = data.images ?? [];
     return (
-        <section ref={ref} className="bg-ink py-28 text-white lg:py-36">
+        <section ref={ref} className="bg-navy-grad sec text-white">
             <Container>
                 <Eyebrow light>{t(data.eyebrow)}</Eyebrow>
                 <RevealHeading text={t(data.title)} className="t-h2 mt-4" />

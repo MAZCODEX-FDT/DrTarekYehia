@@ -18,7 +18,7 @@ export default function InsightsView() {
     return (
         <div ref={ref}>
             <PageHero data={hero} />
-            <section className="bg-[#f6f8fa] pb-28">
+            <section className="bg-skyish pb-28">
                 <Container>
                     {first && (
                         <SiteLink

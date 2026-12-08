@@ -12,7 +12,7 @@ export default function Faq({ data }: { data: Record<string, any> }) {
     const items = bundle.faqs;
     if (!items.length) return null;
     return (
-        <section ref={ref} className="sec bg-white">
+        <section ref={ref} className="sec bg-mist">
             <Container className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
                 <div>
                     <Eyebrow>{t(data.eyebrow)}</Eyebrow>

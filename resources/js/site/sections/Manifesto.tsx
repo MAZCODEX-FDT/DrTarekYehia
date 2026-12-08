@@ -28,7 +28,7 @@ export default function Manifesto({ data }: { data: Record<string, any> }) {
         { scope: ref },
     );
     return (
-        <section ref={ref} className="sec relative overflow-hidden">
+        <section ref={ref} className="sec bg-aqua pattern-dots relative overflow-hidden">
             <div className="mf-drop drop bg-grad absolute -end-24 top-16 size-64 opacity-20 blur-2xl" />
             <Container className="max-w-[1100px]">
                 <Eyebrow>{t(data.eyebrow)}</Eyebrow>

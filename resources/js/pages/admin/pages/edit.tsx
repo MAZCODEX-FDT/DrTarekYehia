@@ -1,6 +1,6 @@
 import { SchemaForm, Switch } from '@/admin/fields';
 import type { Field } from '@/admin/schemas';
-import { sectionSchemas } from '@/admin/schemas';
+import { BACKGROUND_FIELD, sectionSchemas } from '@/admin/schemas';
 import { PageHeader, pick } from '@/admin/ui';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -204,7 +204,7 @@ export default function EditPage({ page }: { page: PageModel | null }) {
                                         <CardContent className="border-t pt-5">
                                             <p className="text-muted-foreground mb-5 text-xs">{schema.description}</p>
                                             <SchemaForm
-                                                fields={schema.fields}
+                                                fields={[...schema.fields, BACKGROUND_FIELD]}
                                                 value={s.data}
                                                 onChange={(data) => setSections(model.sections.map((x, j) => (j === i ? { ...x, data } : x)))}
                                             />

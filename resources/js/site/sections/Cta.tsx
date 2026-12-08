@@ -22,7 +22,7 @@ export default function Cta({ data }: { data: Record<string, any> }) {
         { scope: ref },
     );
     return (
-        <section ref={ref} className="bg-white px-3 pb-3 sm:px-5 sm:pb-5">
+        <section ref={ref} className="bg-mist px-3 pb-3 sm:px-5 sm:pb-5">
             <div className="cta-card bg-grad-deep relative overflow-hidden rounded-[1.75rem] py-24 text-white sm:py-32 lg:rounded-[2.5rem]">
                 <div className="cta-blob drop absolute -end-20 -top-24 size-[26rem] bg-white/15" />
                 <div className="cta-blob drop-br bg-navy/25 absolute -start-16 -bottom-32 size-[22rem]" />

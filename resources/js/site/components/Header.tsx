@@ -55,13 +55,13 @@ export default function Header() {
                     >
                         <SiteLink to="/" className="flex shrink-0 items-center gap-3" aria-label={t(site.name)}>
                             <Img src={site.logo} alt="" className="size-10 rounded-full bg-white object-contain p-0.5 shadow-sm" />
-                            <span className="hidden leading-tight sm:block">
+                            <span className="hidden leading-tight sm:block lg:hidden 2xl:block">
                                 <span className="text-ink block text-[0.95rem] font-bold tracking-tight">{t(site.name)}</span>
                                 <span className="text-ink/55 block max-w-[15rem] truncate text-[0.7rem] font-medium">{t(site.tagline)}</span>
                             </span>
                         </SiteLink>
 
-                        <nav className="hidden items-center gap-1 lg:flex">
+                        <nav className="hidden items-center gap-0.5 lg:flex">
                             {items.map((item, i) => (
                                 <NavItem key={i} item={item} active={isActive(item.url)} />
                             ))}
@@ -89,14 +89,14 @@ export default function Header() {
                             {header.show_phone && site.phone && (
                                 <a
                                     href={`tel:${site.phone}`}
-                                    className="text-ink ring-ink/10 hidden size-10 place-items-center rounded-full ring-1 transition hover:bg-white md:grid"
+                                    className="text-ink ring-ink/10 hidden size-10 place-items-center rounded-full ring-1 transition hover:bg-white xl:grid"
                                     aria-label={u('call')}
                                 >
                                     <Phone className="size-4" />
                                 </a>
                             )}
                             <div className="hidden sm:block">
-                                <Button to={header.cta_url || '/contact'} magnetic={false} className="py-1.5 text-sm">
+                                <Button to={header.cta_url || '/contact'} magnetic={false} className="py-1.5 text-sm whitespace-nowrap">
                                     {t(header.cta_label) || u('bookVisit')}
                                 </Button>
                             </div>
@@ -125,7 +125,7 @@ function NavItem({ item, active }: { item: MenuItem; active: boolean }) {
             <SiteLink
                 to={item.url || '#'}
                 className={cn(
-                    'relative flex items-center gap-1 rounded-full px-3.5 py-2 text-[0.88rem] font-semibold transition-colors',
+                    'relative flex items-center gap-1 rounded-full px-2.5 py-2 text-[0.85rem] font-semibold transition-colors xl:px-3.5',
                     active ? 'text-brand' : 'text-ink/75 hover:text-ink',
                 )}
             >

@@ -27,7 +27,7 @@ export default function Journey({ data }: { data: Record<string, any> }) {
     );
     const items: any[] = data.items ?? [];
     return (
-        <section ref={ref} className="sec bg-white">
+        <section ref={ref} className="sec bg-aqua pattern-dots relative overflow-hidden">
             <Container>
                 <div className="mx-auto max-w-3xl text-center">
                     <Eyebrow className="justify-center">{t(data.eyebrow)}</Eyebrow>

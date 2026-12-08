@@ -16,11 +16,11 @@ export default function ImageText({ data }: { data: Record<string, any> }) {
     );
     const paragraphs = t(data.text).split(/\n+/).filter(Boolean);
     return (
-        <section ref={ref} className="sec bg-white">
+        <section ref={ref} className="sec bg-aqua">
             <Container className={`grid items-center gap-14 lg:grid-cols-2 ${data.reverse ? 'lg:[&>*:first-child]:order-2' : ''}`}>
                 <div className="relative">
-                    <div className="drop-br bg-mist absolute -start-6 -bottom-6 size-2/3" />
-                    <div className="drop bg-mist relative aspect-[4/5] overflow-hidden">
+                    <div className="drop-br bg-grad absolute -start-6 -bottom-6 size-2/3 opacity-30" />
+                    <div className="drop bg-fog relative aspect-[4/5] overflow-hidden">
                         <Img src={data.image} alt="" className="it-img size-full scale-[1.18] object-cover" />
                     </div>
                 </div>

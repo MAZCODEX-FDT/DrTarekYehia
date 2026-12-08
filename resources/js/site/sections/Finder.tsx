@@ -41,7 +41,7 @@ export default function Finder({ data }: { data: Record<string, any> }) {
     const max = Math.max(1, ...matches.map((m) => m.n));
 
     return (
-        <section ref={ref} className="sec relative overflow-hidden bg-[#f6f8fa]">
+        <section ref={ref} className="sec bg-aqua pattern-dots relative overflow-hidden">
             <div className="drop bg-grad pointer-events-none absolute -start-24 top-10 size-64 opacity-15 blur-3xl" />
             <Container className="relative grid gap-8 lg:grid-cols-[1fr_1fr] lg:gap-14">
                 <div>

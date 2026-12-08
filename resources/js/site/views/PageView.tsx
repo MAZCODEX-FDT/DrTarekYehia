@@ -7,7 +7,15 @@ export default function PageView({ page, children }: { page: Page; children?: Re
         <>
             {sections.map((s, i) => {
                 const C = sectionComponents[s.type];
-                return C ? <C key={`${s.type}-${i}`} data={s.data ?? {}} /> : null;
+                if (!C) return null;
+                const bg = s.data?.bg;
+                return bg ? (
+                    <div key={`${s.type}-${i}`} className={`sbg-${bg}`}>
+                        <C data={s.data ?? {}} />
+                    </div>
+                ) : (
+                    <C key={`${s.type}-${i}`} data={s.data ?? {}} />
+                );
             })}
             {children}
         </>
