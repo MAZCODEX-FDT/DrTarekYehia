@@ -398,13 +398,13 @@ export default function Lightbox() {
                 onPointerUp={onPointerUp}
                 onPointerCancel={onPointerUp}
             >
-                <div ref={imgWrap} className="pointer-events-none absolute inset-0 grid place-items-center p-3 sm:p-10">
+                <div ref={imgWrap} className="pointer-events-none absolute inset-0">
                     <img
                         key={item.src}
                         src={item.src}
                         alt={item.alt ?? ''}
                         draggable={false}
-                        className="max-h-full max-w-full rounded-xl object-contain shadow-[0_30px_80px_-20px_rgba(0,0,0,0.6)]"
+                        className="absolute inset-0 m-auto h-auto max-h-[calc(100%-1.5rem)] w-auto max-w-[calc(100%-1.5rem)] rounded-xl shadow-[0_30px_80px_-20px_rgba(0,0,0,0.6)] sm:max-h-[calc(100%-5rem)] sm:max-w-[calc(100%-7rem)]"
                     />
                 </div>
                 {items.length > 1 && (
@@ -437,7 +437,7 @@ export default function Lightbox() {
             <div className="lb-chrome px-3 pt-2 pb-4 sm:px-5 sm:pb-5">
                 {item.alt && <p className="mx-auto mb-3 max-w-2xl text-center text-sm text-white/75">{item.alt}</p>}
                 {items.length > 1 && (
-                    <div ref={thumbs} className="no-scrollbar mx-auto flex max-w-4xl gap-2 overflow-x-auto px-1 py-1">
+                    <div ref={thumbs} className="no-scrollbar mx-auto flex w-fit max-w-full gap-2 overflow-x-auto px-1 py-1">
                         {items.map((it, i) => (
                             <button
                                 key={it.src}
