@@ -117,4 +117,30 @@ class NewsArticlesBlogTest extends TestCase
         $this->assertSame('/storage/media/own.jpg', $hero()['image']);
         $this->assertFalse($hero()['cutout']);
     }
+
+    public function test_new_section_images_replace_only_the_original_photos()
+    {
+        $migration = require database_path('migrations/2026_12_22_000005_use_new_section_images.php');
+        $seeded = Page::orderBy('id')->pluck('sections', 'id')->all();
+        $cards = fn () => collect(Page::where('slug', 'home')->first()->sections)->firstWhere('type', 'specialties')['data']['items'];
+
+        $migration->down();
+        $this->assertSame('/images/surgery/operating-room.jpg', $cards()[0]['image']);
+        $migration->up();
+        $this->assertSame($seeded, Page::orderBy('id')->pluck('sections', 'id')->all());
+        foreach ($cards() as $card) {
+            $this->assertFileExists(public_path($card['image']));
+        }
+
+        $home = Page::where('slug', 'home')->first();
+        $home->update(['sections' => array_map(function ($s) {
+            if ($s['type'] === 'specialties') {
+                $s['data']['items'][0]['image'] = '/storage/media/own.jpg';
+            }
+
+            return $s;
+        }, $home->sections)]);
+        $migration->up();
+        $this->assertSame('/storage/media/own.jpg', $cards()[0]['image']);
+    }
 }
