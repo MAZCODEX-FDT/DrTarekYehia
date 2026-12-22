@@ -1,6 +1,6 @@
 import { cn } from '@/lib/utils';
 import { useLenis } from 'lenis/react';
-import { ChevronDown, Menu as MenuIcon, Phone, Search, X } from 'lucide-react';
+import { ChevronDown, Menu as MenuIcon, Phone, Search, UserRound, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useSite } from '../context';
 import type { MenuItem } from '../types';
@@ -9,7 +9,7 @@ import { gsap, useGSAP } from './gsap';
 import { Button, Img, SiteLink } from './primitives';
 
 export default function Header() {
-    const { bundle, t, u, locale, route, href, navigate } = useSite();
+    const { bundle, t, u, locale, route, href, navigate, mode } = useSite();
     const site = bundle.settings.site ?? {};
     const header = bundle.settings.header ?? {};
     const items: MenuItem[] = bundle.menus.header ?? [];
@@ -99,6 +99,18 @@ export default function Header() {
                                     <Phone className="size-4" />
                                 </a>
                             )}
+                            {mode === 'laravel' && (
+                                <a
+                                    href={`/login?lang=${locale}`}
+                                    rel="nofollow"
+                                    className="text-ink ring-ink/10 hidden h-10 min-w-10 items-center justify-center gap-2 rounded-full text-sm font-bold ring-1 transition hover:bg-white min-[1440px]:px-4 sm:inline-flex"
+                                    aria-label={u('staffLogin')}
+                                    title={u('staffLogin')}
+                                >
+                                    <UserRound className="size-4" />
+                                    <span className="hidden whitespace-nowrap min-[1440px]:inline">{u('login')}</span>
+                                </a>
+                            )}
                             <div className="hidden sm:block">
                                 <Button to={header.cta_url || '/contact'} magnetic={false} className="py-1.5 text-sm whitespace-nowrap">
                                     {t(header.cta_label) || u('bookVisit')}
@@ -129,7 +141,7 @@ function NavItem({ item, active }: { item: MenuItem; active: boolean }) {
             <SiteLink
                 to={item.url || '#'}
                 className={cn(
-                    'relative flex items-center gap-1 rounded-full px-2.5 py-2 text-[0.85rem] font-semibold transition-colors xl:px-3.5',
+                    'relative flex items-center gap-1 rounded-full px-1.5 py-2 text-[0.85rem] font-semibold transition-colors min-[1100px]:px-2.5 xl:px-3',
                     active ? 'text-brand' : 'text-ink/75 hover:text-ink',
                 )}
             >
@@ -163,7 +175,7 @@ function NavItem({ item, active }: { item: MenuItem; active: boolean }) {
 }
 
 function MobileMenu({ open, onClose, items }: { open: boolean; onClose: () => void; items: MenuItem[] }) {
-    const { t, u, bundle } = useSite();
+    const { t, u, bundle, locale, mode } = useSite();
     const site = bundle.settings.site ?? {};
     const ref = useRef<HTMLDivElement>(null);
     const tl = useRef<gsap.core.Timeline | null>(null);
@@ -209,6 +221,16 @@ function MobileMenu({ open, onClose, items }: { open: boolean; onClose: () => vo
                         </a>
                     )}
                     <span>{t(site.address)}</span>
+                    {mode === 'laravel' && (
+                        <a
+                            href={`/login?lang=${locale}`}
+                            rel="nofollow"
+                            className="mt-2 inline-flex items-center gap-2 self-start rounded-full bg-white/10 px-5 py-2.5 font-bold text-white"
+                        >
+                            <UserRound className="size-4" />
+                            {u('staffLogin')}
+                        </a>
+                    )}
                 </div>
             </div>
         </div>
