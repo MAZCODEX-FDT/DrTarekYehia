@@ -48,6 +48,14 @@
         }
     },
     "header": {
+        "brand_name": {
+            "en": "Prof. Tarek Yehia",
+            "ar": "أ.د. طارق يحيى"
+        },
+        "brand_title": {
+            "en": "ENT & Facial Plastics",
+            "ar": "أنف وأذن وحنجرة"
+        },
         "cta_label": {
             "en": "Book a visit",
             "ar": "احجز ميعاد"

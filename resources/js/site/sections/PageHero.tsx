@@ -1,7 +1,7 @@
 import { cn } from '@/lib/utils';
 import { useRef } from 'react';
 import { introDelay } from '../components/Extras';
-import { gsap, prefersReducedMotion, SplitText, useGSAP } from '../components/gsap';
+import { gsap, prefersReducedMotion, splitWords, useGSAP } from '../components/gsap';
 import { Container, Eyebrow, Img, Rich } from '../components/primitives';
 import { useSite } from '../context';
 
@@ -18,9 +18,9 @@ export default function PageHero({ data, children, aside }: { data: Record<strin
     useGSAP(
         () => {
             if (prefersReducedMotion()) return;
-            const split = SplitText.create('.ph-title', { type: 'words', mask: 'words' });
+            const split = splitWords('.ph-title');
             gsap.timeline({ delay: introDelay(), defaults: { ease: 'expo.out' } })
-                .from(split.words, { yPercent: 120, duration: 1.2, stagger: 0.06 })
+                .from(split.words, { yPercent: 110, duration: 1.2, stagger: 0.06 })
                 .from('.ph-fade', { y: 20, opacity: 0, duration: 0.9, stagger: 0.1 }, '-=0.8')
                 .from('.ph-img', { clipPath: 'inset(100% 0 0 0)', duration: 1.4, ease: 'expo.inOut' }, 0.1)
                 .from('.ph-ring', { scale: 0.6, opacity: 0, duration: 1.6, stagger: 0.12 }, 0.1);

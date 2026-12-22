@@ -1,7 +1,7 @@
 import { MessageCircle } from 'lucide-react';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { introDelay } from '../components/Extras';
-import { gsap, prefersReducedMotion, SplitText, useGSAP } from '../components/gsap';
+import { gsap, prefersReducedMotion, splitWords, useGSAP } from '../components/gsap';
 import { Button, Container, Img, Rich } from '../components/primitives';
 import { useSite } from '../context';
 
@@ -20,10 +20,10 @@ export default function Hero({ data }: { data: Record<string, any> }) {
     useGSAP(
         () => {
             if (prefersReducedMotion()) return;
-            const split = SplitText.create('.hero-title', { type: 'words', mask: 'words' });
+            const split = splitWords('.hero-title');
             const tl = gsap.timeline({ delay: introDelay(), defaults: { ease: 'expo.out' } });
             tl.from('.hero-eyebrow', { y: 20, opacity: 0, duration: 0.8 })
-                .from(split.words, { yPercent: 120, duration: 1.3, stagger: 0.07 }, '-=0.5')
+                .from(split.words, { yPercent: 110, duration: 1.3, stagger: 0.07 }, '-=0.5')
                 .from('.hero-sub', { y: 24, opacity: 0, duration: 1 }, '-=0.9')
                 .from('.hero-cta', { y: 24, opacity: 0, duration: 1, stagger: 0.1 }, '-=0.8')
                 .from('.hero-shape', { scale: 0.6, opacity: 0, rotate: -12, duration: 1.6, stagger: 0.08 }, 0.2)

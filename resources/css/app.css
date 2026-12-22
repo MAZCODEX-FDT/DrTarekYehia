@@ -202,8 +202,17 @@
     font-weight: 500;
     letter-spacing: 0;
 }
+/* Room for tall marks and deep tails around each revealed word (mask and gradient), without changing the layout. */
+.reveal-word {
+    padding: 0.4em 0.15em;
+}
+.reveal-word-mask {
+    margin: -0.4em -0.15em;
+}
 .site em.accent {
     font-style: normal;
+    /* The gradient only paints inside this box, so extend it past the letters' tails. */
+    padding-block: 0.35em;
     background: var(--grad-deep);
     -webkit-background-clip: text;
     background-clip: text;
@@ -234,7 +243,7 @@
 [dir='rtl'] .t-hero,
 [dir='rtl'] .t-h1,
 [dir='rtl'] .t-h2 {
-    line-height: 1.4;
+    line-height: 1.5;
 }
 .sec {
     padding-block: clamp(3.5rem, 2.4rem + 4.5vw, 7rem);

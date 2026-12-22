@@ -56,8 +56,10 @@ export default function Header() {
                         <SiteLink to="/" className="flex shrink-0 items-center gap-3" aria-label={t(site.name)}>
                             <Img src={site.logo} alt="" className="size-10 rounded-full bg-white object-contain p-0.5 shadow-sm" />
                             <span className="hidden leading-tight sm:block lg:hidden 2xl:block">
-                                <span className="text-ink block text-[0.95rem] font-bold tracking-tight">{t(site.name)}</span>
-                                <span className="text-ink/55 block max-w-[15rem] truncate text-[0.7rem] font-medium">{t(site.tagline)}</span>
+                                <span className="text-ink block text-[0.95rem] font-bold tracking-tight whitespace-nowrap rtl:leading-normal rtl:tracking-normal">
+                                    {t(header.brand_name) || t(site.name)}
+                                </span>
+                                <span className="text-ink/55 block text-[0.72rem] font-medium whitespace-nowrap">{t(header.brand_title)}</span>
                             </span>
                         </SiteLink>
 
@@ -218,7 +220,7 @@ function MobileItem({ item, onClose }: { item: MenuItem; onClose: () => void }) 
     return (
         <div className="shrink-0 border-b border-white/10">
             <div className="mm-link flex items-center justify-between gap-3">
-                <SiteLink to={item.url || '#'} onClick={onClose} className="font-display block py-3 text-[1.6rem] leading-[1.2]">
+                <SiteLink to={item.url || '#'} onClick={onClose} className="font-display block py-3 text-[1.6rem] leading-[1.2] rtl:leading-[1.7]">
                     {t(item.label)}
                 </SiteLink>
                 {kids.length > 0 && (
