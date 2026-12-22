@@ -1,5 +1,5 @@
 import { CalendarCheck } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useSite, type BookingApi, type BookingDay } from '../context';
 import { areas, type UIKey } from '../i18n';
 
@@ -28,6 +28,12 @@ export default function BookingForm({ days, book, reload, inputClass }: Props) {
     const [state, setState] = useState<'idle' | 'sending' | 'booked' | 'requested'>('idle');
     const [errors, setErrors] = useState<Record<string, string>>({});
     const [notice, setNotice] = useState<UIKey | null>(null);
+
+    // The confirmation is much shorter than the form, so bring it into view.
+    const doneRef = useRef<HTMLDivElement>(null);
+    useEffect(() => {
+        if (state === 'booked' || state === 'requested') doneRef.current?.scrollIntoView({ block: 'center' });
+    }, [state]);
 
     // Until the visitor picks a day, or if their day fills up, show the soonest one.
     const day = days.find((d) => d.date === pickedDate) ?? days[0];
@@ -65,7 +71,7 @@ export default function BookingForm({ days, book, reload, inputClass }: Props) {
 
     if (state === 'booked') {
         return (
-            <div className="bg-grad-deep mt-8 rounded-[2rem] p-8 text-white" role="status">
+            <div ref={doneRef} className="bg-grad-deep mt-8 rounded-[2rem] p-8 text-white" role="status">
                 <CalendarCheck className="size-8" />
                 <p className="font-display mt-4 text-2xl">{u('booked')}</p>
                 <p className="t-lead mt-2">
@@ -79,7 +85,7 @@ export default function BookingForm({ days, book, reload, inputClass }: Props) {
     }
     if (state === 'requested') {
         return (
-            <div className="bg-grad-deep t-lead mt-8 rounded-[2rem] p-8 text-white" role="status">
+            <div ref={doneRef} className="bg-grad-deep t-lead mt-8 rounded-[2rem] p-8 text-white" role="status">
                 {u('sent')}
             </div>
         );
