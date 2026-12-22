@@ -90,20 +90,38 @@ export default function Hero({ data }: { data: Record<string, any> }) {
                 </div>
 
                 <div className="hero-visual relative mx-auto w-full max-w-[290px] sm:max-w-[400px] lg:max-w-[500px]">
-                    <div className="hero-shape hero-float bg-grad-deep absolute -end-4 -top-4 size-full rotate-3 rounded-[2.5rem] opacity-90" />
+                    {!data.cutout && (
+                        <div className="hero-shape hero-float bg-grad-deep absolute -end-4 -top-4 size-full rotate-3 rounded-[2.5rem] opacity-90" />
+                    )}
                     <div className="hero-shape hero-float bg-brand absolute -start-4 top-10 size-9 rounded-full sm:size-14" />
                     <div className="hero-shape hero-float bg-coral absolute end-16 -bottom-4 size-6 rounded-full sm:size-9" />
                     <div className="hero-shape bg-fog/80 absolute -start-8 bottom-10 size-20 rounded-full sm:size-32" />
-                    <div className="hero-photo bg-fog shadow-[0_60px_120px_-50px_rgba(0, 58, 117,0.65)] relative aspect-[4/5] overflow-hidden rounded-[2.5rem]">
-                        <Img src={data.image} alt={t(site.name)} className="size-full scale-110 object-cover object-[50%_30%]" />
-                        <div className="from-ink/35 absolute inset-0 bg-gradient-to-t via-transparent to-transparent" />
-                    </div>
+                    {data.cutout ? (
+                        <div className="hero-photo relative aspect-[4/5]">
+                            <div className="bg-grad-deep absolute inset-x-0 top-[13%] bottom-0 overflow-hidden rounded-[2.5rem] shadow-[0_60px_120px_-50px_rgba(0,58,117,0.65)]">
+                                <div className="absolute start-1/2 top-[8%] aspect-square w-[95%] -translate-x-1/2 rounded-full border border-white/15 rtl:translate-x-1/2" />
+                                <div className="absolute start-1/2 top-[20%] aspect-square w-[75%] -translate-x-1/2 rounded-full bg-white/10 rtl:translate-x-1/2" />
+                            </div>
+                            <div className="absolute inset-0 overflow-hidden rounded-b-[2.5rem]">
+                                <Img src={data.image} alt={t(site.name)} className="size-full object-contain object-bottom" />
+                            </div>
+                        </div>
+                    ) : (
+                        <div className="hero-photo bg-fog shadow-[0_60px_120px_-50px_rgba(0, 58, 117,0.65)] relative aspect-[4/5] overflow-hidden rounded-[2.5rem]">
+                            <Img src={data.image} alt={t(site.name)} className="size-full scale-110 object-cover object-[50%_30%]" />
+                            <div className="from-ink/35 absolute inset-0 bg-gradient-to-t via-transparent to-transparent" />
+                        </div>
+                    )}
                     {badges.map((b, i) => (
                         <div
                             key={i}
                             className={[
                                 'hero-badge hero-float glass text-ink shadow-[0_20px_40px_-20px_rgba(7, 30, 61,0.4)] absolute flex items-center gap-2 rounded-full py-1.5 ps-1.5 pe-3 text-[0.68rem] font-semibold whitespace-nowrap sm:gap-2.5 sm:py-2 sm:ps-2 sm:pe-4 sm:text-sm',
-                                ['-start-6 top-[16%] sm:-start-10', '-end-6 top-[52%] sm:-end-10', 'start-4 -bottom-4'][i % 3],
+                                [
+                                    data.cutout ? '-start-6 top-[60%] sm:-start-12' : '-start-6 top-[16%] sm:-start-10',
+                                    data.cutout ? '-end-6 top-[75%] sm:-end-10' : '-end-6 top-[52%] sm:-end-10',
+                                    'start-4 -bottom-4',
+                                ][i % 3],
                             ].join(' ')}
                         >
                             <span className="drop bg-grad grid size-5 place-items-center text-[0.55rem] font-bold text-white sm:size-7 sm:text-[0.65rem]">

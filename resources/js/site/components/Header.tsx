@@ -54,12 +54,14 @@ export default function Header() {
                         )}
                     >
                         <SiteLink to="/" className="flex shrink-0 items-center gap-3" aria-label={t(site.name)}>
-                            <Img src={site.logo} alt="" className="size-10 rounded-full bg-white object-contain p-0.5 shadow-sm" />
-                            <span className="hidden leading-tight sm:block lg:hidden 2xl:block">
-                                <span className="text-ink block text-[0.95rem] font-bold tracking-tight whitespace-nowrap rtl:leading-normal rtl:tracking-normal">
+                            <Img src={site.logo} alt="" className="size-11 rounded-full bg-white object-contain p-0.5 shadow-sm sm:size-14" />
+                            <span className="leading-tight max-[379px]:hidden lg:max-[1339px]:hidden">
+                                <span className="text-ink block text-[1.05rem] font-bold tracking-tight whitespace-nowrap md:text-xl rtl:leading-normal rtl:tracking-normal">
                                     {t(header.brand_name) || t(site.name)}
                                 </span>
-                                <span className="text-ink/55 block text-[0.72rem] font-medium whitespace-nowrap">{t(header.brand_title)}</span>
+                                <span className="text-ink/65 block text-[0.8rem] font-medium whitespace-nowrap md:text-[0.95rem]">
+                                    {t(header.brand_title)}
+                                </span>
                             </span>
                         </SiteLink>
 

@@ -60,6 +60,7 @@ export const sectionSchemas: Record<string, SectionSchema> = {
             { key: 'primary_url', label: 'Main button link', type: 'url', placeholder: '/contact' },
             { key: 'secondary_label', label: 'WhatsApp button label', type: 'i18n' },
             { key: 'image', label: 'Portrait', type: 'image' },
+            { key: 'cutout', label: 'Portrait has no background', type: 'toggle', help: 'Turn on only for a transparent PNG or WebP photo.' },
             {
                 key: 'badges',
                 label: 'Floating badges',

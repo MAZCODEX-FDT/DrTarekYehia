@@ -98,4 +98,23 @@ class NewsArticlesBlogTest extends TestCase
         $this->assertSame(3, Page::whereIn('slug', ['news', 'articles', 'blog'])->count());
         $this->assertFalse(Page::where('slug', 'insights')->exists());
     }
+
+    public function test_new_home_portrait_replaces_only_the_original_photo()
+    {
+        $migration = require database_path('migrations/2026_12_22_000004_use_cutout_portrait_in_home_hero.php');
+        $hero = fn () => collect(Page::where('slug', 'home')->first()->sections)->firstWhere('type', 'hero')['data'];
+
+        $migration->down();
+        $this->assertSame('/images/doctor/portrait.jpg', $hero()['image']);
+        $migration->up();
+        $this->assertSame('/images/doctor/portrait-cutout.webp', $hero()['image']);
+        $this->assertTrue($hero()['cutout']);
+        $this->assertFileExists(public_path($hero()['image']));
+
+        $home = Page::where('slug', 'home')->first();
+        $home->update(['sections' => array_map(fn ($s) => $s['type'] === 'hero' ? [...$s, 'data' => [...$s['data'], 'image' => '/storage/media/own.jpg', 'cutout' => false]] : $s, $home->sections)]);
+        $migration->up();
+        $this->assertSame('/storage/media/own.jpg', $hero()['image']);
+        $this->assertFalse($hero()['cutout']);
+    }
 }

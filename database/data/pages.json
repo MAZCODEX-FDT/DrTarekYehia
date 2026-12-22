@@ -39,7 +39,8 @@
                         "en": "Chat on WhatsApp",
                         "ar": "كلّمنا على واتساب"
                     },
-                    "image": "/images/doctor/portrait.jpg",
+                    "image": "/images/doctor/portrait-cutout.webp",
+                    "cutout": true,
                     "badges": [
                         {
                             "label": {

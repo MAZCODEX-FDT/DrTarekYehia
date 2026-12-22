@@ -209,6 +209,9 @@
 .reveal-word-mask {
     margin: -0.4em -0.15em;
 }
+.site .hero-title.font-display {
+    font-weight: 700;
+}
 .site em.accent {
     font-style: normal;
     /* The gradient only paints inside this box, so extend it past the letters' tails. */
