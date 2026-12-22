@@ -1,6 +1,6 @@
 import { ArrowLeft, Check } from 'lucide-react';
 import { useRef } from 'react';
-import { gsap, prefersReducedMotion, SplitText, useGSAP } from '../components/gsap';
+import { gsap, prefersReducedMotion, splitWords, useGSAP } from '../components/gsap';
 import { Container, Eyebrow, Img, Rich, SiteLink, useReveal } from '../components/primitives';
 import { useSite } from '../context';
 import { areas } from '../i18n';
@@ -23,8 +23,8 @@ export default function ConditionView({ service }: { service: Service }) {
     useGSAP(
         () => {
             if (prefersReducedMotion()) return;
-            const split = SplitText.create('.cv-title', { type: 'words', mask: 'words' });
-            gsap.from(split.words, { yPercent: 120, duration: 1.2, stagger: 0.06, ease: 'expo.out' });
+            const split = splitWords('.cv-title');
+            gsap.from(split.words, { yPercent: 110, duration: 1.2, stagger: 0.06, ease: 'expo.out' });
             gsap.from('.cv-img', { clipPath: 'inset(100% 0 0 0)', duration: 1.4, ease: 'expo.inOut' });
             return () => split.revert();
         },

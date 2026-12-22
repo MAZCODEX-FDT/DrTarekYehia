@@ -3,7 +3,7 @@ import { cn } from '@/lib/utils';
 import { ArrowUpRight } from 'lucide-react';
 import { Children, Fragment, useRef, type AnchorHTMLAttributes, type ReactNode } from 'react';
 import { isExternal, useSite } from '../context';
-import { gsap, prefersReducedMotion, ScrollTrigger, SplitText, useGSAP } from './gsap';
+import { gsap, prefersReducedMotion, ScrollTrigger, splitWords, useGSAP } from './gsap';
 
 /** Internal links go through the site router; external ones are plain anchors. */
 export function SiteLink({ to, children, className, ...rest }: { to: string; children: ReactNode } & AnchorHTMLAttributes<HTMLAnchorElement>) {
@@ -101,7 +101,7 @@ export function RevealHeading({ text, as: Tag = 'h2', className }: { text: strin
     useGSAP(
         () => {
             if (!ref.current || prefersReducedMotion()) return;
-            const split = SplitText.create(ref.current, { type: 'words', mask: 'words' });
+            const split = splitWords(ref.current);
             gsap.from(split.words, {
                 yPercent: 110,
                 opacity: 0,

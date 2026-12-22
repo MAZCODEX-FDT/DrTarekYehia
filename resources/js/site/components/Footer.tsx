@@ -122,9 +122,9 @@ export default function Footer() {
                     {[0, 1, 2, 3].map((k) => (
                         <p
                             key={k}
-                            className="font-display text-grad flex items-center gap-[4vw] pe-[4vw] text-[16vw] leading-[1.1] whitespace-nowrap lg:text-[9vw]"
+                            className="font-display text-grad flex items-center gap-[4vw] py-[0.1em] pe-[4vw] text-[16vw] leading-[1.3] whitespace-nowrap lg:text-[9vw] rtl:leading-[1.7]"
                         >
-                            {t(footer.big_text)}
+                            <span dir="auto">{t(footer.big_text)}</span>
                             <span className="drop bg-grad inline-block size-[0.35em]" />
                         </p>
                     ))}

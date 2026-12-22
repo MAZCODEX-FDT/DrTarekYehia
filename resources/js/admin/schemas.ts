@@ -60,6 +60,7 @@ export const sectionSchemas: Record<string, SectionSchema> = {
             { key: 'primary_url', label: 'Main button link', type: 'url', placeholder: '/contact' },
             { key: 'secondary_label', label: 'WhatsApp button label', type: 'i18n' },
             { key: 'image', label: 'Portrait', type: 'image' },
+            { key: 'cutout', label: 'Portrait has no background', type: 'toggle', help: 'Turn on only for a transparent PNG or WebP photo.' },
             {
                 key: 'badges',
                 label: 'Floating badges',
@@ -546,6 +547,8 @@ export const settingsSchemas: Record<string, { label: string; description: strin
         label: 'Header',
         description: 'The bar at the top of every page. Navigation links are managed under Menus.',
         fields: [
+            { key: 'brand_name', label: 'Name beside the logo', type: 'i18n', help: 'Leave empty to use the clinic name from Site settings.' },
+            { key: 'brand_title', label: 'Short title under the name', type: 'i18n', help: 'Keep it to two or three words.' },
             { key: 'cta_label', label: 'Button label', type: 'i18n' },
             { key: 'cta_url', label: 'Button link', type: 'url' },
             { key: 'show_phone', label: 'Show phone button', type: 'toggle' },
