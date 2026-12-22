@@ -10,10 +10,11 @@ declare global {
     const route: typeof routeFn;
 }
 
-const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
+const appName = import.meta.env.VITE_APP_NAME || 'Dr. Tarek Yehia';
 
 createInertiaApp({
-    title: (title) => (title ? `${title} · ${appName}` : appName),
+    // The public site sets its own document.title, so only name pages that pass one.
+    title: (title) => (title ? `${title} · ${appName}` : ''),
     resolve: (name) => resolvePageComponent(`./pages/${name}.tsx`, import.meta.glob('./pages/**/*.tsx')),
     setup({ el, App, props }) {
         const root = createRoot(el);

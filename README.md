@@ -42,19 +42,24 @@ composer run dev                  # or: php artisan serve + npm run dev
 
 Site: http://localhost:8000/en (Arabic at `/ar`). CMS: http://localhost:8000/admin
 
-Default admin: `admin@drtarekyehia.com` / `ChangeMe!2026` — set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `.env` before seeding in production, and change the password from Settings › Password after first login.
+Default admin: `admin@drtarekyehia.com` / `ChangeMe!2026` — local only. In production the seeder refuses to run without `ADMIN_PASSWORD` in `.env`; change the password from Settings › Password after first login.
 
 ## Deploying
 
-The full CMS needs PHP 8.2+ hosting (e.g. Laravel Cloud, Forge, Hostinger, any VPS) with MySQL/PostgreSQL or SQLite:
+The live site runs on Bluehost shared hosting (PHP 8.4, SQLite) from `~/drtarekyehia`, with the domain's document root on `public/`. That server has no Node, so the compiled assets in `public/build` are committed: run `npm run build` and commit the result whenever anything in `resources/` changes.
+
+First install:
 
 ```bash
 composer install --no-dev --optimize-autoloader
-npm ci && npm run build
-php artisan migrate --seed --force
+cp .env.example .env && php artisan key:generate   # then set APP_ENV, APP_DEBUG, APP_URL, ADMIN_PASSWORD
+touch database/database.sqlite
+php artisan migrate --seed --force                  # seed once only: it overwrites page edits made in the CMS
 php artisan storage:link
-php artisan config:cache route:cache view:cache
+php artisan optimize
 ```
+
+Updates: `bash deploy.sh` on the server (pulls, installs, migrates, refreshes caches, never seeds).
 
 ### GitHub Pages preview
 
