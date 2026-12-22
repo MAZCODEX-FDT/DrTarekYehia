@@ -28,6 +28,12 @@ Bilingual (English / Arabic, RTL) website for Prof. Dr. Tarek Yehia's ENT, Head 
 
 Every text field is edited in English and Arabic side by side. Wrap a word in `*asterisks*` in a title to give it the gradient accent.
 
+### Online booking (MazMed)
+
+The Contact page books straight into the clinic's MazMed calendar once a key is saved under **Admin > Online booking**.
+The key is stored encrypted in the `integrations` table (never in `settings`, which is public) and all calls are made by the server.
+Without a key, a doctor or free times, visitors see the appointment request form instead. Every booking is also copied to the Inbox.
+
 ## Run locally
 
 ```bash

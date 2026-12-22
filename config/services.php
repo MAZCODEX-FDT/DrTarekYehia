@@ -14,6 +14,11 @@ return [
     |
     */
 
+    // The clinic's key is entered in the dashboard (Online booking) and stored encrypted.
+    'mazmed' => [
+        'url' => env('MAZMED_URL', 'https://mazmed.net/api/v1'),
+    ],
+
     'postmark' => [
         'token' => env('POSTMARK_TOKEN'),
     ],
