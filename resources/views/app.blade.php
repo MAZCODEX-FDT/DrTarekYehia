@@ -9,7 +9,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#003a75">
 
-        <title inertia>{{ $meta['title'] ?? config('app.name', 'Laravel') }}</title>
+        <title @unless($isSite) inertia @endunless>{{ $meta['title'] ?? config('app.name', 'Laravel') }}</title>
         @isset($meta)
             <meta name="description" content="{{ $meta['description'] }}">
             <meta property="og:title" content="{{ $meta['title'] }}">
