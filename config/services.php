@@ -15,8 +15,9 @@ return [
     */
 
     // The clinic's key is entered in the dashboard (Online booking) and stored encrypted.
+    // Use the clinic's own address: mazmed.net itself answers servers with a Cloudflare browser check.
     'mazmed' => [
-        'url' => env('MAZMED_URL', 'https://mazmed.net/api/v1'),
+        'url' => env('MAZMED_URL', 'https://drtarekyehia.mazmed.net/api/v1'),
     ],
 
     'postmark' => [
