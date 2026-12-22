@@ -16,7 +16,7 @@ class MediaController extends Controller
         return Inertia::render('admin/media', ['items' => self::library()]);
     }
 
-    /** JSON list used by the image picker. */
+    /** JSON list used by the image and PDF pickers. */
     public function list()
     {
         return response()->json(self::library());
@@ -24,7 +24,7 @@ class MediaController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate(['files' => 'required|array', 'files.*' => 'file|mimes:jpg,jpeg,png,webp,gif,svg,mp4|max:20480']);
+        $request->validate(['files' => 'required|array', 'files.*' => 'file|mimes:jpg,jpeg,png,webp,gif,svg,mp4,pdf|max:20480']);
 
         foreach ($request->file('files') as $file) {
             $path = $file->store('media', 'public');

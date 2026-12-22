@@ -1,8 +1,22 @@
 import { cn } from '@/lib/utils';
 import { useLenis } from 'lenis/react';
-import { ArrowUp, ArrowUpRight, CalendarCheck, CornerDownLeft, FileText, MessageCircle, Phone, Search, Stethoscope, X } from 'lucide-react';
+import {
+    ArrowUp,
+    ArrowUpRight,
+    CalendarCheck,
+    CornerDownLeft,
+    FileText,
+    MessageCircle,
+    Newspaper,
+    NotebookPen,
+    Phone,
+    Search,
+    Stethoscope,
+    X,
+} from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSite } from '../context';
+import { postPath } from '../views/PostsView';
 import { gsap, prefersReducedMotion, useGSAP } from './gsap';
 import { Img } from './primitives';
 
@@ -74,7 +88,7 @@ export function ScrollProgress() {
 
 export const openSearch = () => window.dispatchEvent(new Event('dty:search'));
 
-type Result = { group: 'conditions' | 'articles' | 'pages'; title: string; sub: string; to: string };
+type Result = { group: 'conditions' | 'news' | 'articles' | 'blog' | 'pages'; title: string; sub: string; to: string };
 
 export function SearchPalette() {
     const { bundle, t, u, navigate } = useSite();
@@ -118,7 +132,18 @@ export function SearchPalette() {
     const all = useMemo<Result[]>(
         () => [
             ...bundle.services.map((s) => ({ group: 'conditions' as const, title: t(s.title), sub: t(s.summary), to: `/conditions/${s.slug}` })),
-            ...bundle.posts.map((p) => ({ group: 'articles' as const, title: t(p.title), sub: t(p.excerpt), to: `/insights/${p.slug}` })),
+            ...bundle.posts.map((p) => ({
+                group: p.kind === 'article' ? ('articles' as const) : ('blog' as const),
+                title: t(p.title),
+                sub: t(p.excerpt),
+                to: postPath(p),
+            })),
+            ...bundle.news.map((n) => ({
+                group: 'news' as const,
+                title: t(n.title),
+                sub: n.source || t(n.excerpt ?? undefined),
+                to: `/news?item=${n.id}`,
+            })),
             ...Object.values(bundle.pages)
                 .filter((p) => p.slug !== 'home')
                 .map((p) => ({ group: 'pages' as const, title: t(p.title), sub: '', to: `/${p.slug}` })),
@@ -130,7 +155,7 @@ export function SearchPalette() {
         const needle = q.trim().toLowerCase();
         const list = needle
             ? all.filter((r) => `${r.title} ${r.sub}`.toLowerCase().includes(needle))
-            : all.filter((r) => r.group !== 'articles').slice(0, 8);
+            : all.filter((r) => r.group === 'conditions' || r.group === 'pages').slice(0, 8);
         return list.slice(0, 12);
     }, [q, all]);
 
@@ -141,7 +166,7 @@ export function SearchPalette() {
     };
 
     if (!open) return null;
-    const icons = { conditions: Stethoscope, articles: FileText, pages: ArrowUpRight };
+    const icons = { conditions: Stethoscope, news: Newspaper, articles: FileText, blog: NotebookPen, pages: ArrowUpRight };
     return (
         <div className="fixed inset-0 z-[90] flex items-start justify-center px-3 pt-[12vh] sm:pt-[14vh]" role="dialog" aria-modal="true">
             <button className="bg-ink/50 absolute inset-0 backdrop-blur-sm" onClick={() => setOpen(false)} aria-label={u('close')} />

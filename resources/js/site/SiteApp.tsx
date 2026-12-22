@@ -9,9 +9,10 @@ import { useSite } from './context';
 import ConditionsView from './views/ConditionsView';
 import ConditionView from './views/ConditionView';
 import ContactView from './views/ContactView';
-import InsightsView from './views/InsightsView';
+import NewsView from './views/NewsView';
 import NotFound from './views/NotFound';
 import PageView from './views/PageView';
+import PostsView, { postSections } from './views/PostsView';
 import PostView from './views/PostView';
 
 /** Resolves the current path to a view and wraps it in the site chrome. */
@@ -31,11 +32,14 @@ export default function SiteApp() {
         const service = bundle.services.find((s) => s.slug === parts[1]);
         view = service ? <ConditionView service={service} /> : <NotFound />;
         if (service) title = `${t(service.title)} | ${title}`;
-    } else if (parts[0] === 'insights' && parts.length === 1) {
-        view = <InsightsView />;
-        title = t(bundle.pages.insights?.seo_title) || title;
-    } else if (parts[0] === 'insights' && parts.length === 2) {
-        const post = bundle.posts.find((p) => p.slug === parts[1]);
+    } else if (parts[0] === 'news' && parts.length === 1) {
+        view = <NewsView />;
+        title = t(bundle.pages.news?.seo_title) || title;
+    } else if (postSections[parts[0]] && parts.length === 1) {
+        view = <PostsView section={parts[0]} />;
+        title = t(bundle.pages[parts[0]]?.seo_title) || title;
+    } else if (postSections[parts[0]] && parts.length === 2) {
+        const post = bundle.posts.find((p) => p.slug === parts[1] && p.kind === postSections[parts[0]]);
         view = post ? <PostView post={post} /> : <NotFound />;
         if (post) title = `${t(post.title)} | ${title}`;
     } else if (parts[0] === 'contact' && parts.length === 1) {

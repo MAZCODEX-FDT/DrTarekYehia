@@ -26,7 +26,7 @@ class CmsTest extends TestCase
     {
         $this->get('/')->assertRedirect('/en');
         foreach (['en', 'ar'] as $lc) {
-            foreach (['', '/about', '/conditions', '/conditions/chronic-sinusitis', '/insights', '/contact'] as $path) {
+            foreach (['', '/about', '/conditions', '/conditions/chronic-sinusitis', '/news', '/articles', '/blog', '/contact'] as $path) {
                 $this->get("/{$lc}{$path}")->assertOk();
             }
         }

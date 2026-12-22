@@ -23,8 +23,8 @@
                 },
                 {
                     "label": {
-                        "en": "Press & media",
-                        "ar": "الإعلام والنشر"
+                        "en": "Research & awards",
+                        "ar": "الأبحاث والجوايز"
                     },
                     "url": "/media"
                 }
@@ -85,6 +85,13 @@
                         "ar": "تجميل الوجه"
                     },
                     "url": "/conditions?area=facial"
+                },
+                {
+                    "label": {
+                        "en": "Technology",
+                        "ar": "التقنيات"
+                    },
+                    "url": "/technology"
                 }
             ]
         },
@@ -93,19 +100,13 @@
                 "en": "Conditions",
                 "ar": "الحالات"
             },
-            "url": "/conditions"
-        },
-        {
-            "label": {
-                "en": "Technology",
-                "ar": "التقنيات"
-            },
-            "url": "/technology"
+            "url": "/conditions",
+            "children": []
         },
         {
             "label": {
                 "en": "Patients",
-                "ar": "المرضى"
+                "ar": "للمرضى"
             },
             "url": "/patient-guide",
             "children": [
@@ -126,32 +127,47 @@
                 {
                     "label": {
                         "en": "Conditions A to Z",
-                        "ar": "الحالات من أ إلى ي"
+                        "ar": "كل الحالات بالترتيب الأبجدي"
                     },
                     "url": "/conditions"
                 },
                 {
                     "label": {
-                        "en": "Insights",
-                        "ar": "مقالات"
+                        "en": "Blog",
+                        "ar": "المدونة"
                     },
-                    "url": "/insights"
+                    "url": "/blog"
                 }
             ]
         },
         {
             "label": {
-                "en": "Insights",
-                "ar": "مقالات"
+                "en": "News",
+                "ar": "الأخبار"
             },
-            "url": "/insights"
+            "url": "/news"
+        },
+        {
+            "label": {
+                "en": "Articles",
+                "ar": "مقالات طبية"
+            },
+            "url": "/articles"
+        },
+        {
+            "label": {
+                "en": "Blog",
+                "ar": "المدونة"
+            },
+            "url": "/blog"
         },
         {
             "label": {
                 "en": "Contact",
-                "ar": "تواصل"
+                "ar": "كلّمنا"
             },
-            "url": "/contact"
+            "url": "/contact",
+            "children": []
         }
     ],
     "footer": [
@@ -178,15 +194,29 @@
                 },
                 {
                     "label": {
-                        "en": "Press & media",
-                        "ar": "الإعلام والنشر"
+                        "en": "Research & awards",
+                        "ar": "الأبحاث والجوايز"
                     },
                     "url": "/media"
                 },
                 {
                     "label": {
+                        "en": "News",
+                        "ar": "الأخبار"
+                    },
+                    "url": "/news"
+                },
+                {
+                    "label": {
+                        "en": "Articles",
+                        "ar": "مقالات طبية"
+                    },
+                    "url": "/articles"
+                },
+                {
+                    "label": {
                         "en": "Contact",
-                        "ar": "تواصل معنا"
+                        "ar": "كلّمنا"
                     },
                     "url": "/contact"
                 }
@@ -195,7 +225,7 @@
         {
             "label": {
                 "en": "Care",
-                "ar": "الرعاية"
+                "ar": "الرعاية الطبية"
             },
             "url": "",
             "children": [
@@ -229,10 +259,10 @@
                 },
                 {
                     "label": {
-                        "en": "Insights",
-                        "ar": "مقالات"
+                        "en": "Blog",
+                        "ar": "المدونة"
                     },
-                    "url": "/insights"
+                    "url": "/blog"
                 }
             ]
         }

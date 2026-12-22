@@ -1,0 +1,110 @@
+[
+    {
+        "slug": "news",
+        "title": {
+            "en": "News",
+            "ar": "الأخبار"
+        },
+        "seo_title": {
+            "en": "News | Prof. Dr. Tarek Yehia",
+            "ar": "الأخبار | أ.د. طارق يحيى"
+        },
+        "seo_description": {
+            "en": "Interviews, press coverage, talks and awards of Prof. Dr. Tarek Yehia.",
+            "ar": "لقاءات ومقالات صحفية ومؤتمرات وجوايز أ.د. طارق يحيى."
+        },
+        "sections": [
+            {
+                "type": "page_hero",
+                "data": {
+                    "eyebrow": {
+                        "en": "News",
+                        "ar": "الأخبار"
+                    },
+                    "title": {
+                        "en": "In the *news*",
+                        "ar": "د. طارق في *الإعلام*"
+                    },
+                    "subtitle": {
+                        "en": "Interviews, magazine features, talks and awards.",
+                        "ar": "لقاءات ومقالات في المجلات ومؤتمرات وجوايز."
+                    },
+                    "image": ""
+                }
+            }
+        ],
+        "is_published": true
+    },
+    {
+        "slug": "articles",
+        "title": {
+            "en": "Articles",
+            "ar": "مقالات طبية"
+        },
+        "seo_title": {
+            "en": "Articles | Prof. Dr. Tarek Yehia",
+            "ar": "مقالات طبية | أ.د. طارق يحيى"
+        },
+        "seo_description": {
+            "en": "Medical and academic articles in otolaryngology, head and neck and skull base surgery.",
+            "ar": "مقالات طبية وأكاديمية في جراحة الأنف والأذن والحنجرة والرأس والرقبة وقاع الجمجمة."
+        },
+        "sections": [
+            {
+                "type": "page_hero",
+                "data": {
+                    "eyebrow": {
+                        "en": "Articles",
+                        "ar": "مقالات طبية"
+                    },
+                    "title": {
+                        "en": "Medical & *academic* articles",
+                        "ar": "مقالات طبية و*أكاديمية*"
+                    },
+                    "subtitle": {
+                        "en": "Research, techniques and clinical evidence.",
+                        "ar": "أبحاث وتقنيات جراحية ودليل علمي."
+                    },
+                    "image": ""
+                }
+            }
+        ],
+        "is_published": true
+    },
+    {
+        "slug": "blog",
+        "title": {
+            "en": "Blog",
+            "ar": "المدونة"
+        },
+        "seo_title": {
+            "en": "Blog | Prof. Dr. Tarek Yehia",
+            "ar": "المدونة | أ.د. طارق يحيى"
+        },
+        "seo_description": {
+            "en": "Simple, clear answers about ear, nose and throat health for patients and families.",
+            "ar": "إجابات بسيطة وواضحة عن صحة الأنف والأذن والحنجرة، ليك ولأسرتك."
+        },
+        "sections": [
+            {
+                "type": "page_hero",
+                "data": {
+                    "eyebrow": {
+                        "en": "Blog",
+                        "ar": "المدونة"
+                    },
+                    "title": {
+                        "en": "Your health, *simply* explained",
+                        "ar": "صحتك، بكلام *بسيط*"
+                    },
+                    "subtitle": {
+                        "en": "Easy reading for patients and families, without the medical jargon.",
+                        "ar": "كلام سهل ليك ولأسرتك، من غير مصطلحات معقدة."
+                    },
+                    "image": ""
+                }
+            }
+        ],
+        "is_published": true
+    }
+]

@@ -10,6 +10,7 @@ import { createRoot } from 'react-dom/client';
 import cases from '../../../database/data/cases.json';
 import faqs from '../../../database/data/faqs.json';
 import menus from '../../../database/data/menus.json';
+import news from '../../../database/data/news.json';
 import pages from '../../../database/data/pages.json';
 import posts from '../../../database/data/posts.json';
 import services from '../../../database/data/services.json';
@@ -23,6 +24,7 @@ const bundle = {
     pages: Object.fromEntries(pages.map((p) => [p.slug, p])),
     services,
     posts: [...posts].sort((a, b) => String(b.published_at).localeCompare(String(a.published_at))),
+    news: news.map((n, i) => ({ id: i, ...n })).sort((a, b) => String(b.published_at ?? '').localeCompare(String(a.published_at ?? ''))),
     faqs,
     testimonials,
     cases,

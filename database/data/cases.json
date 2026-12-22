@@ -22,7 +22,7 @@
         },
         "caption": {
             "en": "Restoring symmetry and movement to the face.",
-            "ar": "استعادة تناسق الوجه وحركته."
+            "ar": "الوجه رجع له تناسقه وحركته."
         },
         "before_image": "/images/results/reanimation-1-before.jpg",
         "after_image": "/images/results/reanimation-1-after.jpg",
@@ -52,7 +52,7 @@
         },
         "caption": {
             "en": "A straighter, more balanced nose.",
-            "ar": "أنف أكثر استقامة وتناسقًا."
+            "ar": "أنف أكتر استقامة وتناسق."
         },
         "before_image": "/images/results/nose-2-before.jpg",
         "after_image": "/images/results/nose-2-after.jpg",
@@ -67,7 +67,7 @@
         },
         "caption": {
             "en": "A more even smile and facial balance.",
-            "ar": "ابتسامة أكثر توازنًا وتناسقًا للوجه."
+            "ar": "ابتسامة أكتر توازن وتناسق للوجه."
         },
         "before_image": "/images/results/reanimation-2-before.jpg",
         "after_image": "/images/results/reanimation-2-after.jpg",
@@ -82,7 +82,7 @@
         },
         "caption": {
             "en": "Lesion removed with a natural-looking repair.",
-            "ar": "استئصال الورم مع ترميم طبيعي المظهر."
+            "ar": "استئصال الورم مع ترميم شكله طبيعي."
         },
         "before_image": "/images/results/reconstruction-3-before.jpg",
         "after_image": "/images/results/reconstruction-3-after.jpg",
