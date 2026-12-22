@@ -3,7 +3,13 @@
  * Section types must match resources/js/site/sections/index.tsx.
  */
 export type Field =
-    | { key: string; label: string; type: 'text' | 'textarea' | 'url' | 'number' | 'date' | 'image' | 'toggle'; help?: string; placeholder?: string }
+    | {
+          key: string;
+          label: string;
+          type: 'text' | 'textarea' | 'url' | 'number' | 'date' | 'image' | 'pdf' | 'toggle';
+          help?: string;
+          placeholder?: string;
+      }
     | { key: string; label: string; type: 'i18n' | 'i18nTextarea' | 'i18nList'; help?: string }
     | { key: string; label: string; type: 'select'; options: { value: string; label: string }[]; help?: string }
     | { key: string; label: string; type: 'repeater'; fields: Field[]; itemLabel?: string; help?: string };
@@ -330,6 +336,14 @@ export const sectionSchemas: Record<string, SectionSchema> = {
     },
 };
 
+export const NEWS_CATEGORY_OPTIONS = [
+    { value: 'press', label: 'Magazine or newspaper article' },
+    { value: 'interview', label: 'Interview (TV, YouTube)' },
+    { value: 'podcast', label: 'Podcast or radio' },
+    { value: 'event', label: 'Conference or talk' },
+    { value: 'award', label: 'Award' },
+];
+
 export interface CollectionSchema {
     label: string;
     singular: string;
@@ -365,19 +379,70 @@ export const collectionSchemas: Record<string, CollectionSchema> = {
         ],
         defaults: { area: 'ear', is_published: true, featured: false, sort: 99, symptoms: { en: [], ar: [] }, treatments: { en: [], ar: [] } },
     },
-    posts: {
+    news: {
+        label: 'News',
+        singular: 'news item',
+        description: 'The doctor’s media coverage. Add a link, a YouTube video, a PDF or photos: the News page shows each one the right way.',
+        titleKey: 'title',
+        subtitle: (i) =>
+            [NEWS_CATEGORY_OPTIONS.find((c) => c.value === i.category)?.label, i.source, i.published_at?.slice(0, 7)].filter(Boolean).join(' · '),
+        image: 'image',
+        publicPath: () => '/news',
+        fields: [
+            { key: 'category', label: 'Type of news', type: 'select', options: NEWS_CATEGORY_OPTIONS },
+            { key: 'title', label: 'Title', type: 'i18n', help: 'One language is enough. Visitors see it in both.' },
+            { key: 'source', label: 'Magazine, channel or event', type: 'text', placeholder: 'ENT Today' },
+            {
+                key: 'url',
+                label: 'Link',
+                type: 'url',
+                placeholder: 'https://…',
+                help: 'Magazine article, YouTube interview, podcast, Facebook post… YouTube videos play inside the website.',
+            },
+            { key: 'file', label: 'PDF', type: 'pdf' },
+            { key: 'image', label: 'Main photo', type: 'image', help: 'Leave empty for YouTube: the video’s own picture is used.' },
+            { key: 'gallery', label: 'More photos', type: 'repeater', itemLabel: 'src', fields: [{ key: 'src', label: 'Photo', type: 'image' }] },
+            { key: 'excerpt', label: 'Short description', type: 'i18nTextarea' },
+            { key: 'published_at', label: 'Date', type: 'date' },
+            { key: 'is_published', label: 'Published', type: 'toggle' },
+        ],
+        defaults: { category: 'press', is_published: true, published_at: new Date().toISOString().slice(0, 10), gallery: [] },
+    },
+    articles: {
         label: 'Articles',
         singular: 'article',
-        description: 'Articles appear on the Insights page.',
+        description: 'Medical and academic articles. For simple posts written for patients, use Blog.',
         titleKey: 'title',
-        subtitle: (i) => i.published_at ?? 'Draft',
+        subtitle: (i) => [i.source, i.published_at ?? 'No date'].filter(Boolean).join(' · '),
         image: 'cover',
-        publicPath: (i) => `/insights/${i.slug}`,
+        publicPath: (i) => `/articles/${i.slug}`,
         fields: [
             { key: 'title', label: 'Title', type: 'i18n' },
             { key: 'slug', label: 'URL slug', type: 'text', help: 'Leave empty to generate from the English title.' },
-            { key: 'excerpt', label: 'Excerpt', type: 'i18nTextarea' },
-            { key: 'body', label: 'Body (blank line = new paragraph)', type: 'i18nTextarea' },
+            { key: 'source', label: 'Journal or publisher', type: 'text', placeholder: 'The Laryngoscope' },
+            { key: 'url', label: 'Link to the original (journal, PubMed, DOI)', type: 'url', placeholder: 'https://…' },
+            { key: 'file', label: 'Full text PDF', type: 'pdf', help: 'Upload only papers the doctor is allowed to share.' },
+            { key: 'excerpt', label: 'Summary', type: 'i18nTextarea' },
+            { key: 'body', label: 'Text (blank line = new paragraph)', type: 'i18nTextarea' },
+            { key: 'cover', label: 'Cover image', type: 'image' },
+            { key: 'published_at', label: 'Publish date', type: 'date' },
+            { key: 'is_published', label: 'Published', type: 'toggle' },
+        ],
+        defaults: { is_published: true, published_at: new Date().toISOString().slice(0, 10) },
+    },
+    blog: {
+        label: 'Blog',
+        singular: 'blog post',
+        description: 'Simple posts for patients and families, in everyday language.',
+        titleKey: 'title',
+        subtitle: (i) => i.published_at ?? 'No date',
+        image: 'cover',
+        publicPath: (i) => `/blog/${i.slug}`,
+        fields: [
+            { key: 'title', label: 'Title', type: 'i18n' },
+            { key: 'slug', label: 'URL slug', type: 'text', help: 'Leave empty to generate from the English title.' },
+            { key: 'excerpt', label: 'Short introduction', type: 'i18nTextarea' },
+            { key: 'body', label: 'Text (blank line = new paragraph)', type: 'i18nTextarea' },
             { key: 'cover', label: 'Cover image', type: 'image' },
             { key: 'published_at', label: 'Publish date', type: 'date' },
             { key: 'is_published', label: 'Published', type: 'toggle' },

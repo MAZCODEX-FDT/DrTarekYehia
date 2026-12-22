@@ -1,0 +1,101 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\News;
+use App\Models\Page;
+use App\Models\Post;
+use App\Models\Setting;
+use App\Models\User;
+use App\Support\ContentUpgrades\NewsArticlesBlog;
+use App\Support\SiteContent;
+use Database\Seeders\CmsSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
+use Tests\TestCase;
+
+class NewsArticlesBlogTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->seed(CmsSeeder::class);
+        $this->actingAs(User::factory()->create());
+    }
+
+    public function test_news_can_be_a_link_a_pdf_or_photos()
+    {
+        $this->post('/admin/c/news', ['category' => 'interview', 'title' => ['ar' => 'لقاء'], 'url' => 'www.youtube.com/watch?v=dQw4w9WgXcQ', 'is_published' => true])->assertSessionHasNoErrors();
+        $this->post('/admin/c/news', ['category' => 'press', 'title' => ['en' => 'Feature'], 'file' => '/storage/media/a.pdf', 'is_published' => true])->assertSessionHasNoErrors();
+        $this->post('/admin/c/news', ['category' => 'event', 'title' => ['en' => 'Talk'], 'gallery' => [['src' => '/images/a.jpg']], 'is_published' => false])->assertSessionHasNoErrors();
+
+        $this->assertDatabaseHas('news', ['url' => 'https://www.youtube.com/watch?v=dQw4w9WgXcQ']);
+        $titles = SiteContent::bundle()['news']->pluck('title');
+        $this->assertTrue($titles->contains(['ar' => 'لقاء']));
+        $this->assertFalse($titles->contains(['en' => 'Talk']));
+    }
+
+    public function test_news_rejects_unsafe_links_and_empty_items()
+    {
+        $count = News::count();
+        foreach (['javascript:alert(1)', 'data:text/html,x', 'not a link'] as $url) {
+            $this->post('/admin/c/news', ['title' => ['en' => 'X'], 'url' => $url])->assertSessionHasErrors('url');
+        }
+        $this->post('/admin/c/news', ['title' => ['en' => 'X'], 'file' => 'javascript:alert(1)'])->assertSessionHasErrors('file');
+        $this->post('/admin/c/news', ['title' => ['en' => 'X']])->assertSessionHasErrors('url');
+        $this->post('/admin/c/news', ['url' => 'https://example.com'])->assertSessionHasErrors('title.en');
+        $this->assertSame($count, News::count());
+    }
+
+    public function test_pdfs_can_be_uploaded()
+    {
+        Storage::fake('public');
+        $this->post('/admin/media', ['files' => [UploadedFile::fake()->create('paper.pdf', 50, 'application/pdf')]])->assertSessionHasNoErrors();
+        $this->assertDatabaseHas('media', ['name' => 'paper.pdf']);
+    }
+
+    public function test_articles_and_blog_are_separate()
+    {
+        $this->post('/admin/c/articles', ['title' => ['en' => 'Neck study'], 'url' => 'https://doi.org/10.1/x', 'is_published' => true])->assertSessionHasNoErrors();
+        $this->post('/admin/c/blog', ['title' => ['en' => 'Ear tips'], 'is_published' => true])->assertSessionHasNoErrors();
+
+        $this->assertDatabaseHas('posts', ['slug' => 'neck-study', 'kind' => 'article']);
+        $this->assertDatabaseHas('posts', ['slug' => 'ear-tips', 'kind' => 'blog']);
+        $this->get('/en/articles/neck-study')->assertOk();
+        $this->get('/en/blog/neck-study')->assertNotFound();
+        $this->get('/en/blog/ear-tips')->assertOk();
+
+        $article = Post::where('slug', 'neck-study')->first();
+        $this->put("/admin/c/blog/{$article->id}", ['title' => ['en' => 'Hijack']])->assertNotFound();
+        $this->delete("/admin/c/blog/{$article->id}")->assertNotFound();
+    }
+
+    public function test_old_insights_links_redirect()
+    {
+        $this->get('/ar/insights')->assertRedirect('/ar/blog');
+        $this->get('/en/insights/snoring-is-not-just-noise')->assertRedirect('/en/blog/snoring-is-not-just-noise');
+        $this->get('/en/insights/saving-the-voice-supracricoid-laryngectomy')->assertRedirect('/en/articles/saving-the-voice-supracricoid-laryngectomy');
+        $this->get('/en/insights/unknown')->assertRedirect('/en/blog');
+    }
+
+    public function test_upgrade_keeps_text_edited_in_the_dashboard()
+    {
+        News::query()->delete();
+        Page::whereIn('slug', ['news', 'articles'])->delete();
+        Page::where('slug', 'blog')->update(['slug' => 'insights']);
+        $site = Setting::where('key', 'site')->first();
+        $site->update(['value' => [...$site->value, 'hours_test' => ['ar' => 'بموعد مسبق'], 'edited' => ['ar' => 'نص كتبته العيادة']]]);
+
+        NewsArticlesBlog::run();
+
+        $value = $site->fresh()->value;
+        $this->assertSame('بميعاد سابق', $value['hours_test']['ar']);
+        $this->assertSame('نص كتبته العيادة', $value['edited']['ar']);
+        $this->assertSame(4, News::count());
+        $this->assertSame(3, Page::whereIn('slug', ['news', 'articles', 'blog'])->count());
+        $this->assertFalse(Page::where('slug', 'insights')->exists());
+    }
+}

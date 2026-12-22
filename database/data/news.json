@@ -1,0 +1,66 @@
+[
+    {
+        "category": "press",
+        "source": "Physician's Weekly",
+        "title": {
+            "en": "Supracricoid laryngectomy: good functional recovery, excellent oncologic outcome",
+            "ar": "استئصال الحنجرة فوق الحلقي: رجوع كويس للوظائف ونتائج ممتازة في علاج الورم"
+        },
+        "excerpt": {
+            "en": "A feature on the Johns Hopkins study of voice-preserving surgery for laryngeal cancer.",
+            "ar": "مقال عن دراسة جونز هوبكنز في الجراحة اللي بتحافظ على الصوت لمرضى أورام الحنجرة."
+        },
+        "image": "/images/press/physicians-weekly.jpg",
+        "url": null,
+        "file": null,
+        "published_at": null
+    },
+    {
+        "category": "award",
+        "source": "Facial Plastic Times",
+        "title": {
+            "en": "Research grant and award recipients",
+            "ar": "الفايزين بمنح وجوايز البحث"
+        },
+        "excerpt": {
+            "en": "Named among the AAFPRS award recipients recognised at the Fall Meeting in Chicago.",
+            "ar": "ضمن الفايزين بجوايز الأكاديمية الأمريكية لجراحة تجميل الوجه في مؤتمر الخريف في شيكاغو."
+        },
+        "image": "/images/press/facial-plastic-times.jpg",
+        "url": null,
+        "file": null,
+        "published_at": "2008-09-01"
+    },
+    {
+        "category": "press",
+        "source": "ENT Today",
+        "title": {
+            "en": "Updates on management of papillary thyroid carcinoma",
+            "ar": "الجديد في علاج سرطان الغدة الدرقية الحليمي"
+        },
+        "excerpt": {
+            "en": "Coverage of the research he presented at the American Head and Neck Society meeting.",
+            "ar": "تغطية للبحث اللي قدّمه في مؤتمر الجمعية الأمريكية للرأس والرقبة."
+        },
+        "image": "/images/press/ent-today-thyroid.jpg",
+        "url": null,
+        "file": null,
+        "published_at": "2007-07-01"
+    },
+    {
+        "category": "press",
+        "source": "ENT Today",
+        "title": {
+            "en": "A practical protocol: thyroidectomy patients at low risk for hypocalcemia",
+            "ar": "بروتوكول عملي لمرضى استئصال الغدة الدرقية الأقل عرضة لنقص الكالسيوم"
+        },
+        "excerpt": {
+            "en": "Coverage of his research on safer, earlier discharge after thyroid surgery.",
+            "ar": "تغطية لبحثه عن الخروج المبكر والآمن من المستشفى بعد جراحة الغدة الدرقية."
+        },
+        "image": "/images/press/ent-today-protocol.jpg",
+        "url": null,
+        "file": null,
+        "published_at": "2006-10-01"
+    }
+]

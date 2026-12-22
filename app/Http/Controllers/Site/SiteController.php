@@ -15,10 +15,21 @@ use Inertia\Inertia;
 
 class SiteController extends Controller
 {
+    /** Public path => kind of post it lists. */
+    private const POSTS = ['articles' => 'article', 'blog' => 'blog'];
+
     public function show(Request $request, string $locale, ?string $path = null)
     {
         app()->setLocale($locale);
         $path = trim((string) $path, '/');
+
+        // Links shared before Insights became Articles and Blog keep working.
+        if ($path === 'insights' || str_starts_with($path, 'insights/')) {
+            $slug = substr($path, 9);
+            $kind = $slug === '' ? null : Post::where('slug', $slug)->value('kind');
+
+            return redirect("/{$locale}/".($kind === 'article' ? 'articles' : 'blog').($kind ? "/{$slug}" : ''), 301);
+        }
 
         $response = Inertia::render('site', [
             'locale' => $locale,
@@ -37,9 +48,9 @@ class SiteController extends Controller
 
         return match (true) {
             count($s) === 0 => true,
-            count($s) === 1 => in_array($s[0], ['conditions', 'insights', 'contact']) || Page::where('slug', $s[0])->where('is_published', true)->exists(),
+            count($s) === 1 => in_array($s[0], ['conditions', 'news', 'articles', 'blog', 'contact']) || Page::where('slug', $s[0])->where('is_published', true)->exists(),
             count($s) === 2 && $s[0] === 'conditions' => Service::where('slug', $s[1])->where('is_published', true)->exists(),
-            count($s) === 2 && $s[0] === 'insights' => Post::where('slug', $s[1])->where('is_published', true)->exists(),
+            count($s) === 2 && isset(self::POSTS[$s[0]]) => Post::where('kind', self::POSTS[$s[0]])->where('slug', $s[1])->where('is_published', true)->exists(),
             default => false,
         };
     }
@@ -72,7 +83,7 @@ class SiteController extends Controller
         if (count($segments) === 2 && $segments[0] === 'conditions' && $s = Service::where('slug', $segments[1])->first()) {
             $title = ($s->title[$locale] ?? '').' | '.$name;
             $description = $s->summary[$locale] ?? $description;
-        } elseif (count($segments) === 2 && $segments[0] === 'insights' && $p = Post::where('slug', $segments[1])->first()) {
+        } elseif (count($segments) === 2 && isset(self::POSTS[$segments[0]]) && $p = Post::where('slug', $segments[1])->first()) {
             $title = ($p->title[$locale] ?? '').' | '.$name;
             $description = $p->excerpt[$locale] ?? $description;
         } elseif ($page = Page::where('slug', $segments[0] ?? 'home')->first()) {

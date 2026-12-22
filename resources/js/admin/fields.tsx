@@ -3,7 +3,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { cn } from '@/lib/utils';
-import { ArrowDown, ArrowUp, ChevronDown, Copy, ImagePlus, Plus, Trash2, Upload, X } from 'lucide-react';
+import { ArrowDown, ArrowUp, ChevronDown, Copy, FileText, ImagePlus, Plus, Trash2, Upload, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { Field } from './schemas';
 
@@ -87,6 +87,44 @@ export function ImageField({ value, onChange }: { value: string; onChange: (v: s
     );
 }
 
+/** PDF chooser: library picker + manual URL. */
+export function PdfField({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+    const [open, setOpen] = useState(false);
+    return (
+        <div className="space-y-2">
+            <Input value={value ?? ''} onChange={(e) => onChange(e.target.value)} placeholder="Upload a PDF or paste its link" />
+            <div className="flex gap-2">
+                <Button type="button" size="sm" variant="outline" onClick={() => setOpen(true)}>
+                    <FileText /> Upload or choose a PDF
+                </Button>
+                {value && (
+                    <>
+                        <Button type="button" size="sm" variant="ghost" asChild>
+                            <a href={value} target="_blank" rel="noreferrer">
+                                Open
+                            </a>
+                        </Button>
+                        <Button type="button" size="sm" variant="ghost" onClick={() => onChange('')}>
+                            Remove
+                        </Button>
+                    </>
+                )}
+            </div>
+            <MediaPicker
+                kind="pdf"
+                open={open}
+                onOpenChange={setOpen}
+                onPick={(url) => {
+                    onChange(url);
+                    setOpen(false);
+                }}
+            />
+        </div>
+    );
+}
+
+export const isPdf = (url: string) => /\.pdf$/i.test(url);
+
 export interface MediaItem {
     id: number | null;
     name: string;
@@ -113,7 +151,14 @@ export async function uploadFiles(files: FileList | File[]) {
     if (!res.ok && res.status !== 302) throw new Error('Upload failed');
 }
 
-export function MediaPicker({ open, onOpenChange, onPick }: { open: boolean; onOpenChange: (o: boolean) => void; onPick: (url: string) => void }) {
+interface MediaPickerProps {
+    kind?: 'image' | 'pdf';
+    open: boolean;
+    onOpenChange: (o: boolean) => void;
+    onPick: (url: string) => void;
+}
+
+export function MediaPicker({ kind = 'image', open, onOpenChange, onPick }: MediaPickerProps) {
     const [items, setItems] = useState<MediaItem[]>([]);
     const [q, setQ] = useState('');
     const [busy, setBusy] = useState(false);
@@ -125,7 +170,7 @@ export function MediaPicker({ open, onOpenChange, onPick }: { open: boolean; onO
     useEffect(() => {
         if (open) load();
     }, [open]);
-    const list = items.filter((i) => !q || i.url.toLowerCase().includes(q.toLowerCase()));
+    const list = items.filter((i) => isPdf(i.url) === (kind === 'pdf') && (!q || `${i.name} ${i.url}`.toLowerCase().includes(q.toLowerCase())));
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
             <DialogContent className="max-h-[85vh] max-w-4xl overflow-hidden">
@@ -138,12 +183,12 @@ export function MediaPicker({ open, onOpenChange, onPick }: { open: boolean; onO
                         ref={fileRef}
                         type="file"
                         multiple
-                        accept="image/*"
+                        accept={kind === 'pdf' ? 'application/pdf' : 'image/*'}
                         className="hidden"
                         onChange={async (e) => {
                             if (!e.target.files?.length) return;
                             setBusy(true);
-                            await uploadFiles(e.target.files).catch(() => alert('Upload failed'));
+                            await uploadFiles(e.target.files).catch(() => alert('Upload failed. Files can be up to 20 MB.'));
                             setBusy(false);
                             load();
                         }}
@@ -160,10 +205,21 @@ export function MediaPicker({ open, onOpenChange, onPick }: { open: boolean; onO
                             onClick={() => onPick(m.url)}
                             className="group hover:ring-primary overflow-hidden rounded-lg border text-left hover:ring-2"
                         >
-                            <img src={m.url} alt="" loading="lazy" className="aspect-square w-full object-cover" />
-                            <p className="text-muted-foreground truncate px-2 py-1 text-[11px]">{m.url.split('/').slice(-2).join('/')}</p>
+                            {kind === 'pdf' ? (
+                                <span className="bg-muted grid aspect-square w-full place-items-center">
+                                    <FileText className="text-muted-foreground size-8" />
+                                </span>
+                            ) : (
+                                <img src={m.url} alt="" loading="lazy" className="aspect-square w-full object-cover" />
+                            )}
+                            <p className="text-muted-foreground truncate px-2 py-1 text-[11px]">
+                                {kind === 'pdf' ? m.name : m.url.split('/').slice(-2).join('/')}
+                            </p>
                         </button>
                     ))}
+                    {list.length === 0 && (
+                        <p className="text-muted-foreground col-span-full py-8 text-center text-sm">Nothing here yet. Use Upload.</p>
+                    )}
                 </div>
             </DialogContent>
         </Dialog>
@@ -198,6 +254,8 @@ function FieldInput({ field, value, onChange }: { field: Field; value: any; onCh
             return <Switch checked={!!value} onChange={onChange} label={value ? 'On' : 'Off'} />;
         case 'image':
             return <ImageField value={value ?? ''} onChange={onChange} />;
+        case 'pdf':
+            return <PdfField value={value ?? ''} onChange={onChange} />;
         case 'select':
             return (
                 <select

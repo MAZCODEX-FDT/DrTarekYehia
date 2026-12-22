@@ -1,14 +1,17 @@
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, FileText } from 'lucide-react';
 import { useRef } from 'react';
 import { gsap, prefersReducedMotion, useGSAP } from '../components/gsap';
 import { Container, Img, SiteLink, useReveal } from '../components/primitives';
 import { useSite } from '../context';
 import Cta from '../sections/Cta';
 import type { Post } from '../types';
-import { formatDate } from './InsightsView';
+import { formatDate, postPath } from './PostsView';
+
+const sourceButton = 'bg-mist text-ink hover:bg-fog inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition';
 
 export default function PostView({ post }: { post: Post }) {
-    const { t, u, locale, bundle } = useSite();
+    const { t, u, locale, bundle, asset } = useSite();
+    const section = post.kind === 'article' ? 'articles' : 'blog';
     const ref = useRef<HTMLElement>(null);
     useReveal(ref, [post.slug]);
     useGSAP(
@@ -24,17 +27,18 @@ export default function PostView({ post }: { post: Post }) {
     );
     const paragraphs = t(post.body).split(/\n+/).filter(Boolean);
     const words = t(post.body).split(/\s+/).length;
-    const more = bundle.posts.filter((p) => p.slug !== post.slug).slice(0, 2);
+    const more = bundle.posts.filter((p) => p.kind === post.kind && p.slug !== post.slug).slice(0, 2);
     return (
         <article ref={ref}>
             <div className="pv-progress bg-grad fixed inset-x-0 top-0 z-[70] h-1 origin-left scale-x-0 rtl:origin-right" />
             <header className="bg-[radial-gradient(120%_90%_at_85%_0%,#cdebf7_0%,#e6f5fb_45%,#f3f9fc_100%)] pt-40 pb-16">
                 <Container className="max-w-4xl">
-                    <SiteLink to="/insights" className="text-ink/60 hover:text-ink inline-flex items-center gap-2 text-sm font-semibold">
-                        <ArrowLeft className="size-4 rtl:-scale-x-100" /> {bundle.pages.insights ? t(bundle.pages.insights.title) : ''}
+                    <SiteLink to={`/${section}`} className="text-ink/60 hover:text-ink inline-flex items-center gap-2 text-sm font-semibold">
+                        <ArrowLeft className="size-4 rtl:-scale-x-100" /> {t(bundle.pages[section]?.title)}
                     </SiteLink>
                     <h1 className="font-display text-ink t-h1 mt-6 leading-[1.05] rtl:leading-[1.35]">{t(post.title)}</h1>
                     <p className="text-ink/50 mt-6 text-sm font-semibold">
+                        {post.source && <span className="text-brand">{post.source} · </span>}
                         {formatDate(post.published_at, locale)} · {Math.max(1, Math.round(words / 200))} {u('minRead')}
                     </p>
                 </Container>
@@ -55,13 +59,27 @@ export default function PostView({ post }: { post: Post }) {
                         </p>
                     ))}
                 </div>
+                {(post.url || post.file) && (
+                    <div className="mt-10 flex flex-wrap gap-3">
+                        {post.url && (
+                            <a href={post.url} target="_blank" rel="noreferrer" className={sourceButton}>
+                                <ArrowUpRight className="size-4 rtl:-scale-x-100" /> {u('readOriginal')}
+                            </a>
+                        )}
+                        {post.file && (
+                            <a href={asset(post.file)} target="_blank" rel="noreferrer" className={sourceButton}>
+                                <FileText className="size-4" /> {u('openPdf')}
+                            </a>
+                        )}
+                    </div>
+                )}
             </Container>
             {more.length > 0 && (
                 <Container className="pb-20">
                     <p className="eyebrow text-brand">{u('latest')}</p>
                     <div className="mt-6 grid gap-5 md:grid-cols-2">
                         {more.map((p) => (
-                            <SiteLink key={p.slug} to={`/insights/${p.slug}`} className="bg-mist hover:bg-fog rounded-[2rem] p-8 transition">
+                            <SiteLink key={p.slug} to={postPath(p)} className="bg-mist hover:bg-fog rounded-[2rem] p-8 transition">
                                 <h3 className="font-display text-ink text-lg sm:text-xl">{t(p.title)}</h3>
                             </SiteLink>
                         ))}

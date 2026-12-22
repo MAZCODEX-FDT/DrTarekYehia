@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\CaseStudy;
 use App\Models\Faq;
 use App\Models\Menu;
+use App\Models\News;
 use App\Models\Page;
 use App\Models\Post;
 use App\Models\Service;
@@ -36,7 +37,7 @@ class CmsSeeder extends Seeder
         foreach ($this->data('pages') as $page) {
             Page::updateOrCreate(['slug' => $page['slug']], [
                 ...$page,
-                'is_system' => in_array($page['slug'], ['home', 'about', 'conditions', 'insights', 'contact']),
+                'is_system' => in_array($page['slug'], ['home', 'about', 'conditions', 'news', 'articles', 'blog', 'contact']),
             ]);
         }
 
@@ -46,6 +47,12 @@ class CmsSeeder extends Seeder
 
         foreach ($this->data('posts') as $i => $post) {
             Post::updateOrCreate(['slug' => $post['slug']], [...$post, 'sort' => $i]);
+        }
+
+        if (News::count() === 0) {
+            foreach ($this->data('news') as $item) {
+                News::create($item);
+            }
         }
 
         if (Faq::count() === 0) {

@@ -1,7 +1,20 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import AppLayout from '@/layouts/app-layout';
 import { Head, Link } from '@inertiajs/react';
-import { ArrowRight, FileText, HelpCircle, Images, Inbox, ListTree, Newspaper, PanelsTopLeft, Quote, Stethoscope } from 'lucide-react';
+import {
+    ArrowRight,
+    FileText,
+    GraduationCap,
+    HelpCircle,
+    Images,
+    Inbox,
+    ListTree,
+    Newspaper,
+    NotebookPen,
+    PanelsTopLeft,
+    Quote,
+    Stethoscope,
+} from 'lucide-react';
 
 interface Props {
     counts: Record<string, number>;
@@ -12,7 +25,9 @@ interface Props {
 const stats = [
     { key: 'pages', label: 'Pages', icon: FileText, href: '/admin/pages' },
     { key: 'services', label: 'Conditions', icon: Stethoscope, href: '/admin/c/services' },
-    { key: 'posts', label: 'Articles', icon: Newspaper, href: '/admin/c/posts' },
+    { key: 'news', label: 'News', icon: Newspaper, href: '/admin/c/news' },
+    { key: 'articles', label: 'Articles', icon: GraduationCap, href: '/admin/c/articles' },
+    { key: 'blog', label: 'Blog', icon: NotebookPen, href: '/admin/c/blog' },
     { key: 'faqs', label: 'FAQs', icon: HelpCircle, href: '/admin/c/faqs' },
     { key: 'testimonials', label: 'Testimonials', icon: Quote, href: '/admin/c/testimonials' },
     { key: 'media', label: 'Uploads', icon: Images, href: '/admin/media' },
@@ -22,7 +37,9 @@ const quick = [
     { label: 'Edit the home page', href: '/admin/pages/1/edit', icon: FileText },
     { label: 'Change menu links', href: '/admin/menus', icon: ListTree },
     { label: 'Edit header & footer', href: '/admin/settings/header', icon: PanelsTopLeft },
-    { label: 'Write an article', href: '/admin/c/posts?new=1', icon: Newspaper },
+    { label: 'Add news', href: '/admin/c/news?new=1', icon: Newspaper },
+    { label: 'Write an article', href: '/admin/c/articles?new=1', icon: GraduationCap },
+    { label: 'Write a blog post', href: '/admin/c/blog?new=1', icon: NotebookPen },
 ];
 
 export default function Dashboard({ counts, messages, recent }: Props) {
@@ -47,7 +64,7 @@ export default function Dashboard({ counts, messages, recent }: Props) {
                     </div>
                 </div>
 
-                <div className="grid gap-4 sm:grid-cols-3 xl:grid-cols-6">
+                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                     {stats.map((s) => (
                         <Link key={s.key} href={s.href} className="group">
                             <Card className="group-hover:border-primary/40 transition group-hover:shadow-md">

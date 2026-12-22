@@ -37,10 +37,28 @@ export interface Service {
 
 export interface Post {
     slug: string;
+    kind: 'article' | 'blog';
     title: L;
     excerpt?: L;
     body?: L;
     cover?: string | null;
+    /** Articles only: journal, link to the original and full-text PDF. */
+    source?: string | null;
+    url?: string | null;
+    file?: string | null;
+    published_at?: string | null;
+}
+
+export interface NewsItem {
+    id: number;
+    category: string;
+    title: L;
+    source?: string | null;
+    excerpt?: L | null;
+    image?: string | null;
+    gallery?: { src?: string | null }[] | null;
+    url?: string | null;
+    file?: string | null;
     published_at?: string | null;
 }
 
@@ -50,6 +68,7 @@ export interface Bundle {
     pages: Record<string, Page>;
     services: Service[];
     posts: Post[];
+    news: NewsItem[];
     faqs: { question: L; answer: L }[];
     testimonials: { author: L; quote: L; image?: string | null }[];
     cases: CaseItem[];
