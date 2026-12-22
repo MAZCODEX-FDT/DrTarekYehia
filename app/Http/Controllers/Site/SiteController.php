@@ -8,6 +8,7 @@ use App\Models\Page;
 use App\Models\Post;
 use App\Models\Service;
 use App\Models\Setting;
+use App\Services\MazMed;
 use App\Support\SiteContent;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -23,6 +24,7 @@ class SiteController extends Controller
             'locale' => $locale,
             'path' => '/'.$path,
             'bundle' => SiteContent::bundle(),
+            'onlineBooking' => app(MazMed::class)->connected(),
         ])->withViewData(['meta' => $this->meta($locale, $path), 'locale' => $locale])->toResponse($request);
 
         return $this->exists($path) ? $response : $response->setStatusCode(404);

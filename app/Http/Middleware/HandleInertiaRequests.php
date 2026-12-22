@@ -48,6 +48,7 @@ class HandleInertiaRequests extends Middleware
             ],
             'flash' => [
                 'success' => fn () => $request->session()->get('success'),
+                'booking' => fn () => $request->session()->get('booking'),
             ],
             'cms' => fn () => $request->user() ? ['unread' => Message::whereNull('read_at')->count()] : null,
         ]);

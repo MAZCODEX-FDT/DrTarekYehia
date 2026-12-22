@@ -9,6 +9,18 @@ export interface SiteRoute {
     query: URLSearchParams;
 }
 
+export interface BookingDay {
+    date: string; // YYYY-MM-DD, clinic time
+    slots: string[]; // "09:00 AM - 09:30 AM"
+}
+
+/** Live booking in the clinic's calendar. Absent when it isn't connected (and in the static preview). */
+export interface BookingApi {
+    loadDays: () => Promise<BookingDay[]>;
+    /** "requested" means the calendar couldn't be reached and the clinic will confirm by phone. */
+    book: (data: Record<string, string>) => Promise<'booked' | 'requested'>;
+}
+
 interface SiteContextValue {
     locale: Locale;
     dir: 'ltr' | 'rtl';
@@ -25,6 +37,7 @@ interface SiteContextValue {
     tl: (value: LList) => string[];
     u: (key: UIKey) => string;
     submitContact: (data: Record<string, string>) => Promise<void>;
+    booking?: BookingApi;
 }
 
 const SiteContext = createContext<SiteContextValue | null>(null);
@@ -47,10 +60,11 @@ interface ProviderProps {
     basePath?: string; // static mode: e.g. "/DrTarekYehia/"
     onNavigate: (url: string) => void;
     submitContact: (data: Record<string, string>) => Promise<void>;
+    booking?: BookingApi;
     children: ReactNode;
 }
 
-export function SiteProvider({ locale, mode, bundle, route, basePath = '/', onNavigate, submitContact, children }: ProviderProps) {
+export function SiteProvider({ locale, mode, bundle, route, basePath = '/', onNavigate, submitContact, booking, children }: ProviderProps) {
     const href = useCallback(
         (path: string, lc: Locale = locale) => {
             if (!path) return '#';
@@ -84,8 +98,9 @@ export function SiteProvider({ locale, mode, bundle, route, basePath = '/', onNa
             tl: (v) => (v ? v[locale] || v.en || [] : []),
             u: (key) => ui[locale][key] ?? ui.en[key],
             submitContact,
+            booking,
         }),
-        [locale, mode, bundle, route, href, basePath, onNavigate, submitContact],
+        [locale, mode, bundle, route, href, basePath, onNavigate, submitContact, booking],
     );
 
     return <SiteContext.Provider value={value}>{children}</SiteContext.Provider>;

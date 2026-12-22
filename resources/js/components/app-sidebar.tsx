@@ -15,6 +15,7 @@ import {
 import { type NavItem } from '@/types';
 import { Link, usePage } from '@inertiajs/react';
 import {
+    CalendarCheck,
     FileText,
     Globe,
     HelpCircle,
@@ -56,6 +57,7 @@ const groups: { label: string; items: (NavItem & { badgeKey?: string })[] }[] = 
         label: 'Clinic',
         items: [
             { title: 'Inbox', url: '/admin/messages', icon: Inbox, badgeKey: 'unread' },
+            { title: 'Online booking', url: '/admin/booking', icon: CalendarCheck },
             { title: 'Site settings', url: '/admin/settings/site', icon: Settings2 },
         ],
     },

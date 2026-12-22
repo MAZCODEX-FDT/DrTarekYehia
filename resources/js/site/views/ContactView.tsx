@@ -1,12 +1,13 @@
 import { Clock, MapPin, MessageCircle, Navigation, Phone } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import BookingForm from '../components/BookingForm';
 import { Container, useReveal } from '../components/primitives';
-import { useSite } from '../context';
+import { useSite, type BookingDay } from '../context';
 import { areas } from '../i18n';
 import PageHero from '../sections/PageHero';
 
 export default function ContactView() {
-    const { bundle, t, u, locale, mode, submitContact } = useSite();
+    const { bundle, t, u, locale, mode, submitContact, booking } = useSite();
     const site = bundle.settings.site ?? {};
     const hero = bundle.pages.contact?.sections?.find((s) => s.type === 'page_hero')?.data ?? {};
     const ref = useRef<HTMLDivElement>(null);
@@ -14,6 +15,23 @@ export default function ContactView() {
     const [form, setForm] = useState({ name: '', phone: '', email: '', subject: '', message: '' });
     const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
     const [errors, setErrors] = useState<Record<string, string>>({});
+
+    // null while loading; an empty list means "use the request form".
+    const [days, setDays] = useState<BookingDay[] | null>(booking ? null : []);
+    const loadDays = useCallback(
+        () =>
+            booking
+                ?.loadDays()
+                .then(setDays)
+                .catch(() => setDays([])),
+        [booking],
+    );
+    useEffect(() => {
+        loadDays();
+    }, [loadDays]);
+    // Once shown, the booking form stays, so its confirmation and errors are not swapped away.
+    const [bookingShown, setBookingShown] = useState(false);
+    if (!bookingShown && days?.length) setBookingShown(true);
 
     const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
         setForm((f) => ({ ...f, [k]: e.target.value }));
@@ -40,9 +58,17 @@ export default function ContactView() {
             <PageHero data={hero} />
             <section className="bg-skyish pb-28">
                 <Container className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
-                    <div data-reveal className="rounded-[1.75rem] bg-white p-6 sm:p-10 lg:rounded-[2.5rem]">
-                        <h2 className="font-display text-ink text-2xl sm:text-3xl">{u('contactForm')}</h2>
-                        {state === 'sent' ? (
+                    <div data-reveal className="min-w-0 rounded-[1.75rem] bg-white p-6 sm:p-10 lg:rounded-[2.5rem]">
+                        <h2 className="font-display text-ink text-2xl sm:text-3xl">
+                            {u(days === null || bookingShown ? 'bookTitle' : 'contactForm')}
+                        </h2>
+                        {days === null ? (
+                            <p className="text-ink/60 mt-8" role="status">
+                                {u('bookLoading')}
+                            </p>
+                        ) : bookingShown && booking ? (
+                            <BookingForm days={days} book={booking.book} reload={loadDays} inputClass={input} />
+                        ) : state === 'sent' ? (
                             <div className="bg-grad-deep t-lead mt-8 rounded-[2rem] p-8 text-white">{u('sent')}</div>
                         ) : mode === 'static' ? (
                             <div className="mt-8 space-y-4">
