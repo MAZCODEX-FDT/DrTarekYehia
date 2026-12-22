@@ -1,9 +1,10 @@
 @php
     $locale = $locale ?? 'en';
     $isSite = ($page['component'] ?? '') === 'site';
+    $isLocalized = $isSite || ($page['component'] ?? '') === 'auth/choose';
 @endphp
 <!DOCTYPE html>
-<html lang="{{ $isSite ? $locale : str_replace('_', '-', app()->getLocale()) }}" dir="{{ $isSite && $locale === 'ar' ? 'rtl' : 'ltr' }}">
+<html lang="{{ $isLocalized ? $locale : str_replace('_', '-', app()->getLocale()) }}" dir="{{ $isLocalized && $locale === 'ar' ? 'rtl' : 'ltr' }}">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">

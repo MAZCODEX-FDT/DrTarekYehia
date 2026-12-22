@@ -1,5 +1,5 @@
 import { useLenis } from 'lenis/react';
-import { ArrowUp, Facebook, Instagram, Linkedin, MapPin, MessageCircle, Phone, Youtube } from 'lucide-react';
+import { ArrowUp, Facebook, Instagram, Linkedin, LogIn, MapPin, MessageCircle, Phone, Youtube } from 'lucide-react';
 import { useRef } from 'react';
 import { useSite } from '../context';
 import type { MenuItem } from '../types';
@@ -9,7 +9,7 @@ import { Container, Img, SiteLink } from './primitives';
 const socialIcons: Record<string, typeof Facebook> = { facebook: Facebook, instagram: Instagram, youtube: Youtube, linkedin: Linkedin };
 
 export default function Footer() {
-    const { bundle, t, u } = useSite();
+    const { bundle, t, u, locale, mode } = useSite();
     const site = bundle.settings.site ?? {};
     const footer = bundle.settings.footer ?? {};
     const columns: MenuItem[] = bundle.menus.footer ?? [];
@@ -134,6 +134,16 @@ export default function Footer() {
             <Container className="relative">
                 <div className="flex flex-col items-start justify-between gap-4 border-t border-white/10 py-8 text-xs text-white/45 sm:flex-row sm:items-center">
                     <p>{t(footer.copyright)}</p>
+                    {mode === 'laravel' && (
+                        <a
+                            href={`/login?lang=${locale}`}
+                            rel="nofollow"
+                            className="inline-flex shrink-0 items-center gap-1.5 py-2 font-semibold text-white/70 hover:text-white"
+                        >
+                            <LogIn className="size-3.5 rtl:-scale-x-100" />
+                            {u('staffLogin')}
+                        </a>
+                    )}
                     <p className="max-w-xl">{t(footer.disclaimer)}</p>
                     <button
                         onClick={() => lenis?.scrollTo(0)}

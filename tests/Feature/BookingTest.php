@@ -137,7 +137,7 @@ class BookingTest extends TestCase
     {
         $this->seed(CmsSeeder::class);
         $this->fakeMazMed();
-        $this->post('/admin/booking', ['key' => self::KEY])->assertRedirect('/login');
+        $this->post('/admin/booking', ['key' => self::KEY])->assertRedirect('/login/website');
 
         $this->actingAs(User::factory()->create());
         $this->post('/admin/booking', ['key' => 'nonsense'])->assertSessionHasErrors('key');

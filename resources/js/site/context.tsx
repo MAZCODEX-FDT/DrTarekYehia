@@ -49,7 +49,7 @@ export function useSite() {
 }
 
 export function isExternal(url: string) {
-    return /^(https?:|mailto:|tel:|#|\/\/)/.test(url) || url.startsWith('/admin') || url.startsWith('/storage');
+    return /^(https?:|mailto:|tel:|#|\/\/)/.test(url) || url.startsWith('/admin') || url.startsWith('/login') || url.startsWith('/storage');
 }
 
 interface ProviderProps {
