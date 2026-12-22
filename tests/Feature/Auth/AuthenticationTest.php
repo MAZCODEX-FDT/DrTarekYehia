@@ -12,7 +12,7 @@ class AuthenticationTest extends TestCase
 
     public function test_login_screen_can_be_rendered()
     {
-        $response = $this->get('/login');
+        $response = $this->get('/login/website');
 
         $response->assertStatus(200);
     }
@@ -21,7 +21,7 @@ class AuthenticationTest extends TestCase
     {
         $user = User::factory()->create();
 
-        $response = $this->post('/login', [
+        $response = $this->post('/login/website', [
             'email' => $user->email,
             'password' => 'password',
         ]);
@@ -34,7 +34,7 @@ class AuthenticationTest extends TestCase
     {
         $user = User::factory()->create();
 
-        $this->post('/login', [
+        $this->post('/login/website', [
             'email' => $user->email,
             'password' => 'wrong-password',
         ]);
@@ -50,5 +50,17 @@ class AuthenticationTest extends TestCase
 
         $this->assertGuest();
         $response->assertRedirect('/');
+    }
+
+    public function test_staff_choose_between_mazmed_and_the_website_dashboard()
+    {
+        $this->get('/login?lang=ar')->assertOk()->assertHeader('X-Robots-Tag', 'noindex')->assertSee('dir="rtl"', false)
+            ->assertInertia(fn ($page) => $page->component('auth/choose', false)->where('locale', 'ar')
+                ->where('mazmedUrl', 'https://drtarekyehia.mazmed.net/admin')->where('signedIn', false));
+        $this->get('/login?lang=en')->assertSee('dir="ltr"', false);
+        $this->get('/login?lang[]=x')->assertOk();
+
+        // Someone already signed in to the dashboard still gets the choice.
+        $this->actingAs(User::factory()->create())->get('/login')->assertOk()->assertInertia(fn ($page) => $page->where('signedIn', true));
     }
 }
