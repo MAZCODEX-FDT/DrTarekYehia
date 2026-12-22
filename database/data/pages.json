@@ -341,7 +341,7 @@
                                 "en": "Hearing loss, chronic ear disease, tinnitus and balance, examined under the microscope.",
                                 "ar": "ضعف السمع وأمراض الأذن المزمنة والطنين والاتزان، بفحص دقيق بالميكروسكوب."
                             },
-                            "image": "/images/surgery/operating-room.jpg"
+                            "image": "/images/specialties/ear.webp"
                         },
                         {
                             "area": "nose",
@@ -353,7 +353,7 @@
                                 "en": "Image-guided, computer-assisted 3D endoscopic sinus surgery for lasting relief.",
                                 "ar": "جراحة مناظير الجيوب ثلاثية الأبعاد الموجّهة بالكمبيوتر، لراحة تدوم معاك."
                             },
-                            "image": "/images/doctor/imaging-review.jpg"
+                            "image": "/images/specialties/nose.webp"
                         },
                         {
                             "area": "throat",
@@ -365,7 +365,7 @@
                                 "en": "Laser and microlaryngeal surgery that protects the voice you rely on.",
                                 "ar": "جراحات الليزر وميكروسكوب الحنجرة اللي بتحافظ على صوتك."
                             },
-                            "image": "/images/surgery/microscope-2.jpg"
+                            "image": "/images/specialties/voice.webp"
                         },
                         {
                             "area": "head-neck",
@@ -377,7 +377,7 @@
                                 "en": "Thyroid, salivary and organ-preserving cancer surgery, published and peer-reviewed.",
                                 "ar": "جراحات الغدة الدرقية والغدد اللعابية والأورام مع الحفاظ على الأعضاء، ومبنية على أبحاث منشورة ومحكّمة."
                             },
-                            "image": "/images/doctor/scrubs.jpg"
+                            "image": "/images/specialties/head-neck.webp"
                         },
                         {
                             "area": "skull-base",
@@ -389,7 +389,7 @@
                                 "en": "Endoscopic and microscopic approaches guided by fused CT-MRI navigation.",
                                 "ar": "مناظير وميكروسكوب، بتوجيه من دمج صور الأشعة المقطعية والرنين."
                             },
-                            "image": "/images/surgery/feature.jpg"
+                            "image": "/images/specialties/skull-base.webp"
                         },
                         {
                             "area": "facial",
@@ -401,7 +401,7 @@
                                 "en": "Rhinoplasty, reconstruction and reanimation, recognised by the AAFPRS.",
                                 "ar": "تجميل الأنف والترميم وعلاج شلل الوجه، بخبرة كرّمتها الأكاديمية الأمريكية."
                             },
-                            "image": "/images/doctor/handshake.jpg"
+                            "image": "/images/specialties/facial.webp"
                         }
                     ]
                 }
@@ -441,7 +441,7 @@
                         "en": "Minimally invasive techniques mean smaller incisions, less pain and a faster return to your life.",
                         "ar": "التقنيات الحديثة قليلة التدخل معناها جروح أصغر، وألم أقل، ورجوع أسرع لحياتك."
                     },
-                    "image": "/images/surgery/operating-room.jpg",
+                    "image": "/images/surgery/operating-suite.webp",
                     "items": [
                         {
                             "title": {
@@ -1100,7 +1100,7 @@
                         "en": "From the ear to the skull base, every part of your care stays with the same specialist who examined you first.",
                         "ar": "من الأذن لحد قاع الجمجمة، رعايتك كلها بتفضل مع نفس الدكتور اللي كشف عليك أول مرة."
                     },
-                    "image": "/images/surgery/operating-room.jpg"
+                    "image": "/images/surgery/operating-suite.webp"
                 }
             },
             {
@@ -1125,7 +1125,7 @@
                                 "en": "Hearing loss, chronic ear disease, tinnitus and balance, examined under the microscope.",
                                 "ar": "ضعف السمع وأمراض الأذن المزمنة والطنين والاتزان، بفحص دقيق بالميكروسكوب."
                             },
-                            "image": "/images/surgery/operating-room.jpg"
+                            "image": "/images/specialties/ear.webp"
                         },
                         {
                             "area": "nose",
@@ -1137,7 +1137,7 @@
                                 "en": "Image-guided, computer-assisted 3D endoscopic sinus surgery for lasting relief.",
                                 "ar": "جراحة مناظير الجيوب ثلاثية الأبعاد الموجّهة بالكمبيوتر، لراحة تدوم معاك."
                             },
-                            "image": "/images/doctor/imaging-review.jpg"
+                            "image": "/images/specialties/nose.webp"
                         },
                         {
                             "area": "throat",
@@ -1149,7 +1149,7 @@
                                 "en": "Laser and microlaryngeal surgery that protects the voice you rely on.",
                                 "ar": "جراحات الليزر وميكروسكوب الحنجرة اللي بتحافظ على صوتك."
                             },
-                            "image": "/images/surgery/microscope-2.jpg"
+                            "image": "/images/specialties/voice.webp"
                         },
                         {
                             "area": "head-neck",
@@ -1161,7 +1161,7 @@
                                 "en": "Thyroid, salivary and organ-preserving cancer surgery, published and peer-reviewed.",
                                 "ar": "جراحات الغدة الدرقية والغدد اللعابية والأورام مع الحفاظ على الأعضاء، ومبنية على أبحاث منشورة ومحكّمة."
                             },
-                            "image": "/images/doctor/scrubs.jpg"
+                            "image": "/images/specialties/head-neck.webp"
                         },
                         {
                             "area": "skull-base",
@@ -1173,7 +1173,7 @@
                                 "en": "Endoscopic and microscopic approaches guided by fused CT-MRI navigation.",
                                 "ar": "مناظير وميكروسكوب، بتوجيه من دمج صور الأشعة المقطعية والرنين."
                             },
-                            "image": "/images/surgery/feature.jpg"
+                            "image": "/images/specialties/skull-base.webp"
                         },
                         {
                             "area": "facial",
@@ -1185,7 +1185,7 @@
                                 "en": "Rhinoplasty, reconstruction and reanimation, recognised by the AAFPRS.",
                                 "ar": "تجميل الأنف والترميم وعلاج شلل الوجه، بخبرة كرّمتها الأكاديمية الأمريكية."
                             },
-                            "image": "/images/doctor/handshake.jpg"
+                            "image": "/images/specialties/facial.webp"
                         }
                     ]
                 }
@@ -1403,7 +1403,7 @@
                         "en": "Minimally invasive techniques mean smaller incisions, less pain and a faster return to your life.",
                         "ar": "التقنيات الحديثة قليلة التدخل معناها جروح أصغر، وألم أقل، ورجوع أسرع لحياتك."
                     },
-                    "image": "/images/surgery/operating-room.jpg",
+                    "image": "/images/surgery/operating-suite.webp",
                     "items": [
                         {
                             "title": {

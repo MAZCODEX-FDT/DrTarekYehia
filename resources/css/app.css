@@ -11,7 +11,7 @@
 
 @theme {
     --font-display: 'Plus Jakarta Sans', 'Readex Pro', ui-sans-serif, system-ui, sans-serif;
-    --font-arabic: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', sans-serif;
+    --font-arabic: 'Clinic Sans Arabic', 'Plus Jakarta Sans', sans-serif;
     --color-mist: #eaf5fb;
     --color-fog: #d6eaf5;
     --color-teal: #0097a9;
@@ -23,7 +23,7 @@
     --color-coral: #ee2737;
 
     --font-sans:
-        'Plus Jakarta Sans', 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Plus Jakarta Sans', 'Clinic Sans Arabic', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
         'Noto Color Emoji';
 
     --radius-lg: var(--radius);
@@ -173,19 +173,45 @@
     }
 }
 
+/* IBM Plex Sans Arabic without its joined يى shape, which put dots under the last letter of يحيى. License: resources/fonts/OFL.txt */
+@font-face {
+    font-family: 'Clinic Sans Arabic';
+    src: url('../fonts/clinic-sans-arabic-400.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Clinic Sans Arabic';
+    src: url('../fonts/clinic-sans-arabic-500.woff2') format('woff2');
+    font-weight: 500;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Clinic Sans Arabic';
+    src: url('../fonts/clinic-sans-arabic-600.woff2') format('woff2');
+    font-weight: 600;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Clinic Sans Arabic';
+    src: url('../fonts/clinic-sans-arabic-700.woff2') format('woff2');
+    font-weight: 700;
+    font-display: swap;
+}
+
 /* ───────────────────────── Public website ───────────────────────── */
 .site {
     --grad: linear-gradient(135deg, #0097a9 0%, #71c5e8 100%);
     --grad-deep: linear-gradient(135deg, #0097a9 0%, #007fa3 45%, #004c97 100%);
     background: #f3f9fc;
     color: var(--color-ink);
-    font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, sans-serif;
+    font-family: 'Plus Jakarta Sans', 'Clinic Sans Arabic', ui-sans-serif, system-ui, sans-serif;
     font-size: 15px;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
 }
 .site[dir='rtl'] {
-    font-family: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', sans-serif;
+    font-family: 'Clinic Sans Arabic', 'Plus Jakarta Sans', sans-serif;
 }
 @media (min-width: 768px) {
     .site {
@@ -198,7 +224,7 @@
     letter-spacing: -0.035em;
 }
 .site[dir='rtl'] .font-display {
-    font-family: 'Readex Pro', 'IBM Plex Sans Arabic', sans-serif;
+    font-family: 'Readex Pro', 'Clinic Sans Arabic', sans-serif;
     font-weight: 500;
     letter-spacing: 0;
 }

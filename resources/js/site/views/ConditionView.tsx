@@ -8,12 +8,12 @@ import Cta from '../sections/Cta';
 import type { Service } from '../types';
 
 const areaImage: Record<string, string> = {
-    ear: '/images/surgery/microscope.jpg',
-    nose: '/images/surgery/operating-room.jpg',
-    throat: '/images/surgery/microscope-2.jpg',
-    'head-neck': '/images/doctor/scrubs.jpg',
-    'skull-base': '/images/surgery/feature.jpg',
-    facial: '/images/doctor/imaging-review.jpg',
+    ear: '/images/specialties/ear.webp',
+    nose: '/images/specialties/nose.webp',
+    throat: '/images/specialties/voice.webp',
+    'head-neck': '/images/specialties/head-neck.webp',
+    'skull-base': '/images/specialties/skull-base.webp',
+    facial: '/images/specialties/facial.webp',
 };
 
 export default function ConditionView({ service }: { service: Service }) {
