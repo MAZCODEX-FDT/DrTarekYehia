@@ -123,4 +123,19 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | First CMS administrator
+    |--------------------------------------------------------------------------
+    |
+    | Used once, by the database seeder, to create the dashboard login. Read
+    | through config so it still works after "php artisan config:cache".
+    |
+    */
+
+    'admin' => [
+        'email' => env('ADMIN_EMAIL', 'admin@drtarekyehia.com'),
+        'password' => env('ADMIN_PASSWORD'),
+    ],
+
 ];
