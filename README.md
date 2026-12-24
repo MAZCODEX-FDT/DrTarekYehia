@@ -22,7 +22,7 @@ Bilingual (English / Arabic, RTL) website for Prof. Dr. Tarek Yehia's ENT, Head 
 - **Pages** — page builder: add, reorder, duplicate, hide and edit sections (Hero, Statement, Anatomy explorer, Specialties stack, Technology, Credentials timeline, Journey, Press, Gallery, Certificates, Testimonials, FAQ, Image + text, Text block, CTA). Create new pages with their own URL and SEO fields.
 - **Menus** — header navigation (with dropdowns) and footer columns, bilingual labels.
 - **Header & Footer / Site settings** — button, phone, announcement bar, footer texts, clinic name, phone, WhatsApp, address, map, hours, social links.
-- **Content** — Conditions & treatments, Articles, FAQs, Testimonials.
+- **Content** — Conditions & treatments, News, Articles, Research papers (listed on the Articles page), Blog, FAQs, Testimonials.
 - **Media library** — upload once, pick anywhere.
 - **Inbox** — appointment requests from the contact form, with call / WhatsApp shortcuts.
 

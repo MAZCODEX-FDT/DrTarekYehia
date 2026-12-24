@@ -8,6 +8,7 @@ use App\Models\Menu;
 use App\Models\News;
 use App\Models\Page;
 use App\Models\Post;
+use App\Models\Publication;
 use App\Models\Service;
 use App\Models\Setting;
 use App\Models\Testimonial;
@@ -52,6 +53,12 @@ class CmsSeeder extends Seeder
         if (News::count() === 0) {
             foreach ($this->data('news') as $item) {
                 News::create($item);
+            }
+        }
+
+        if (Publication::count() === 0) {
+            foreach ($this->data('publications') as $item) {
+                Publication::create($item);
             }
         }
 

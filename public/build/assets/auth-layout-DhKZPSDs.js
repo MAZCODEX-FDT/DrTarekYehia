@@ -1,0 +1,6 @@
+import{c as l}from"./createLucideIcon-CYFCVUSr.js";import{j as e,$ as r}from"./app-WR4FPAPv.js";/**
+ * @license lucide-react v0.475.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const n=[["path",{d:"M21 12a9 9 0 1 1-6.219-8.56",key:"13zald"}]],d=l("LoaderCircle",n);function i({children:a,title:s,description:c}){return e.jsx("div",{className:"bg-background flex min-h-svh flex-col items-center justify-center gap-6 p-6 md:p-10",children:e.jsx("div",{className:"w-full max-w-sm",children:e.jsxs("div",{className:"flex flex-col gap-8",children:[e.jsxs("div",{className:"flex flex-col items-center gap-4",children:[e.jsxs(r,{href:route("home"),className:"flex flex-col items-center gap-2 font-medium",children:[e.jsx("img",{src:"/images/brand/logo.png",alt:"",className:"mb-1 size-16 rounded-full bg-white object-contain p-0.5 shadow-sm"}),e.jsx("span",{className:"sr-only",children:s})]}),e.jsxs("div",{className:"space-y-2 text-center",children:[e.jsx("h1",{className:"text-xl font-medium",children:s}),e.jsx("p",{className:"text-muted-foreground text-center text-sm",children:c})]})]}),a]})})})}function x({children:a,title:s,description:c,...t}){return e.jsx(i,{title:s,description:c,...t,children:a})}export{x as A,d as L};
