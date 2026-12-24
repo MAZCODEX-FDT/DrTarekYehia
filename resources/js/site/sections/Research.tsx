@@ -1,7 +1,7 @@
 import { cn } from '@/lib/utils';
 import { ArrowUpRight } from 'lucide-react';
-import { Fragment, useEffect, useRef } from 'react';
-import { Container, Eyebrow, RevealHeading, useReveal } from '../components/primitives';
+import { Fragment, useEffect } from 'react';
+import { Container, Eyebrow, RevealHeading } from '../components/primitives';
 import { useSite } from '../context';
 import type { Publication } from '../types';
 
@@ -24,11 +24,12 @@ function Authors({ names }: { names: string }) {
     );
 }
 
-/** The doctor's papers in medical journals, newest first and grouped by year. */
+/**
+ * The doctor's papers in medical journals, newest first and grouped by year.
+ * PostsView already animates every [data-reveal] inside it; animating them here too would leave them invisible.
+ */
 export default function Research() {
     const { bundle, u, route } = useSite();
-    const ref = useRef<HTMLElement>(null);
-    useReveal(ref);
     const wanted = route.query.get('paper');
 
     // Opened from the site search or the dashboard: bring that paper into view.
@@ -49,7 +50,7 @@ export default function Research() {
     }
 
     return (
-        <section ref={ref} id="research" className="bg-aqua py-20 lg:py-28">
+        <section id="research" className="bg-aqua py-20 lg:py-28">
             <Container>
                 <Eyebrow>{u('research')}</Eyebrow>
                 <RevealHeading text={u('researchTitle')} className="text-ink t-h2 mt-4 max-w-3xl" />
