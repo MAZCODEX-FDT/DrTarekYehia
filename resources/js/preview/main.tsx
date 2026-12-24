@@ -13,6 +13,7 @@ import menus from '../../../database/data/menus.json';
 import news from '../../../database/data/news.json';
 import pages from '../../../database/data/pages.json';
 import posts from '../../../database/data/posts.json';
+import publications from '../../../database/data/publications.json';
 import services from '../../../database/data/services.json';
 import settings from '../../../database/data/settings.json';
 import testimonials from '../../../database/data/testimonials.json';
@@ -25,6 +26,7 @@ const bundle = {
     services,
     posts: [...posts].sort((a, b) => String(b.published_at).localeCompare(String(a.published_at))),
     news: news.map((n, i) => ({ id: i, ...n })).sort((a, b) => String(b.published_at ?? '').localeCompare(String(a.published_at ?? ''))),
+    publications: publications.map((p, i) => ({ id: i, ...p, year: p.published_at.slice(0, 4) })),
     faqs,
     testimonials,
     cases,

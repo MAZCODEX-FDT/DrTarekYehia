@@ -7,6 +7,7 @@ import {
     CornerDownLeft,
     FileText,
     MessageCircle,
+    Microscope,
     Newspaper,
     NotebookPen,
     Phone,
@@ -88,7 +89,7 @@ export function ScrollProgress() {
 
 export const openSearch = () => window.dispatchEvent(new Event('dty:search'));
 
-type Result = { group: 'conditions' | 'news' | 'articles' | 'blog' | 'pages'; title: string; sub: string; to: string };
+type Result = { group: 'conditions' | 'news' | 'articles' | 'research' | 'blog' | 'pages'; title: string; sub: string; to: string };
 
 export function SearchPalette() {
     const { bundle, t, u, navigate } = useSite();
@@ -144,6 +145,12 @@ export function SearchPalette() {
                 sub: n.source || t(n.excerpt ?? undefined),
                 to: `/news?item=${n.id}`,
             })),
+            ...bundle.publications.map((p) => ({
+                group: 'research' as const,
+                title: p.title,
+                sub: [p.journal, p.year].filter(Boolean).join(' · '),
+                to: `/articles?paper=${p.id}`,
+            })),
             ...Object.values(bundle.pages)
                 .filter((p) => p.slug !== 'home')
                 .map((p) => ({ group: 'pages' as const, title: t(p.title), sub: '', to: `/${p.slug}` })),
@@ -166,7 +173,7 @@ export function SearchPalette() {
     };
 
     if (!open) return null;
-    const icons = { conditions: Stethoscope, news: Newspaper, articles: FileText, blog: NotebookPen, pages: ArrowUpRight };
+    const icons = { conditions: Stethoscope, news: Newspaper, articles: FileText, research: Microscope, blog: NotebookPen, pages: ArrowUpRight };
     return (
         <div className="fixed inset-0 z-[90] flex items-start justify-center px-3 pt-[12vh] sm:pt-[14vh]" role="dialog" aria-modal="true">
             <button className="bg-ink/50 absolute inset-0 backdrop-blur-sm" onClick={() => setOpen(false)} aria-label={u('close')} />

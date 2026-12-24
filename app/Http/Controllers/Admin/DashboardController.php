@@ -9,6 +9,7 @@ use App\Models\Message;
 use App\Models\News;
 use App\Models\Page;
 use App\Models\Post;
+use App\Models\Publication;
 use App\Models\Service;
 use App\Models\Testimonial;
 use Inertia\Inertia;
@@ -23,6 +24,7 @@ class DashboardController extends Controller
                 'services' => Service::count(),
                 'news' => News::count(),
                 'articles' => Post::where('kind', 'article')->count(),
+                'publications' => Publication::count(),
                 'blog' => Post::where('kind', 'blog')->count(),
                 'faqs' => Faq::count(),
                 'testimonials' => Testimonial::count(),

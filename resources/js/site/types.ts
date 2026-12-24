@@ -62,6 +62,17 @@ export interface NewsItem {
     published_at?: string | null;
 }
 
+/** A research paper in a medical journal. Titles and authors stay as published, in English. */
+export interface Publication {
+    id: number;
+    title: string;
+    authors?: string | null;
+    journal?: string | null;
+    citation?: string | null;
+    url?: string | null;
+    year?: string | null;
+}
+
 export interface Bundle {
     settings: Record<string, any>;
     menus: Record<string, MenuItem[]>;
@@ -69,6 +80,7 @@ export interface Bundle {
     services: Service[];
     posts: Post[];
     news: NewsItem[];
+    publications: Publication[];
     faqs: { question: L; answer: L }[];
     testimonials: { author: L; quote: L; image?: string | null }[];
     cases: CaseItem[];

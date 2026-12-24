@@ -3,6 +3,7 @@ import { useRef } from 'react';
 import { Container, Img, SiteLink, useReveal } from '../components/primitives';
 import { useSite } from '../context';
 import PageHero from '../sections/PageHero';
+import Research from '../sections/Research';
 import type { Post } from '../types';
 
 export function formatDate(d: string | null | undefined, locale: string) {
@@ -78,6 +79,7 @@ export default function PostsView({ section }: { section: string }) {
                     </div>
                 </Container>
             </section>
+            {section === 'articles' && <Research />}
         </div>
     );
 }

@@ -7,6 +7,7 @@ use App\Models\CaseStudy;
 use App\Models\Faq;
 use App\Models\News;
 use App\Models\Post;
+use App\Models\Publication;
 use App\Models\Service;
 use App\Models\Testimonial;
 use Illuminate\Database\Eloquent\Builder;
@@ -25,6 +26,7 @@ class CollectionController extends Controller
         'services' => Service::class,
         'news' => News::class,
         'articles' => Post::class,
+        'publications' => Publication::class,
         'blog' => Post::class,
         'faqs' => Faq::class,
         'testimonials' => Testimonial::class,
@@ -35,6 +37,7 @@ class CollectionController extends Controller
         'services' => ['slug', 'area', 'title', 'summary', 'symptoms', 'treatments', 'image', 'featured', 'is_published', 'sort'],
         'news' => ['category', 'title', 'source', 'excerpt', 'image', 'gallery', 'url', 'file', 'published_at', 'is_published'],
         'articles' => ['slug', 'title', 'excerpt', 'body', 'cover', 'source', 'url', 'file', 'published_at', 'is_published'],
+        'publications' => ['title', 'authors', 'journal', 'citation', 'url', 'published_at', 'is_published'],
         'blog' => ['slug', 'title', 'excerpt', 'body', 'cover', 'published_at', 'is_published'],
         'faqs' => ['question', 'answer', 'is_published', 'sort'],
         'testimonials' => ['author', 'quote', 'image', 'is_published', 'sort'],
@@ -106,13 +109,19 @@ class CollectionController extends Controller
         }
         $request->merge(['url' => $url ?: null]);
 
+        // Research papers keep their original title, so they have one title instead of one per language.
+        $title = $collection === 'publications'
+            ? ['title' => 'required|string|max:1000', 'published_at' => 'required|date']
+            : ['title' => 'array', 'title.en' => 'required_without:title.ar'];
+
         $request->validate([
+            ...$title,
             'url' => 'nullable|url:http,https|max:2000',
             'file' => ['nullable', 'string', 'max:255', 'regex:#^(https?://|/(?!/))#i'],
-            'title' => 'array',
-            'title.en' => 'required_without:title.ar',
         ], [
             'url.url' => 'The link must be a full web address, like https://www.youtube.com/watch?v=…',
+            'title.required' => 'Please add the title of the paper.',
+            'published_at.required' => 'Please add the publication date.',
             'title.en.required_without' => 'Please add a title in English or Arabic.',
         ]);
 
