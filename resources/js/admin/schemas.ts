@@ -388,7 +388,7 @@ export const collectionSchemas: Record<string, CollectionSchema> = {
         subtitle: (i) =>
             [NEWS_CATEGORY_OPTIONS.find((c) => c.value === i.category)?.label, i.source, i.published_at?.slice(0, 7)].filter(Boolean).join(' · '),
         image: 'image',
-        publicPath: () => '/news',
+        publicPath: (i) => (i.slug ? `/news/${i.slug}` : '/news'),
         fields: [
             { key: 'category', label: 'Type of news', type: 'select', options: NEWS_CATEGORY_OPTIONS },
             { key: 'title', label: 'Title', type: 'i18n', help: 'One language is enough. Visitors see it in both.' },
@@ -404,6 +404,13 @@ export const collectionSchemas: Record<string, CollectionSchema> = {
             { key: 'image', label: 'Main photo', type: 'image', help: 'Leave empty for YouTube: the video’s own picture is used.' },
             { key: 'gallery', label: 'More photos', type: 'repeater', itemLabel: 'src', fields: [{ key: 'src', label: 'Photo', type: 'image' }] },
             { key: 'excerpt', label: 'Short description', type: 'i18nTextarea' },
+            {
+                key: 'body',
+                label: 'Full text (optional, blank line = new paragraph)',
+                type: 'i18nTextarea',
+                help: 'With a full text, the news item gets its own page.',
+            },
+            { key: 'slug', label: 'URL slug', type: 'text', help: 'Only used with a full text. Leave empty to generate from the English title.' },
             { key: 'published_at', label: 'Date', type: 'date' },
             { key: 'is_published', label: 'Published', type: 'toggle' },
         ],

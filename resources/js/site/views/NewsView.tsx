@@ -2,7 +2,7 @@ import { cn } from '@/lib/utils';
 import { ArrowUpRight, FileText, Headphones, Images, Newspaper, Play } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { openLightbox } from '../components/Lightbox';
-import { Container, Img } from '../components/primitives';
+import { Container, Img, SiteLink } from '../components/primitives';
 import { useSite } from '../context';
 import type { UIKey } from '../i18n';
 import PageHero from '../sections/PageHero';
@@ -143,7 +143,13 @@ function NewsCard({ item, label, highlighted }: { item: NewsItem; label: string;
                         .join(' · ')}
                 </p>
                 <h2 className="font-display text-ink mt-3 text-lg leading-snug sm:text-xl" dir="auto">
-                    {label}
+                    {item.slug ? (
+                        <SiteLink to={`/news/${item.slug}`} className="hover:text-brand transition-colors">
+                            {label}
+                        </SiteLink>
+                    ) : (
+                        label
+                    )}
                 </h2>
                 {t(item.excerpt ?? undefined) && (
                     <p className="text-ink/60 mt-3 leading-relaxed" dir="auto">
@@ -151,6 +157,11 @@ function NewsCard({ item, label, highlighted }: { item: NewsItem; label: string;
                     </p>
                 )}
                 <div className="mt-auto flex flex-wrap gap-x-6 gap-y-3 pt-5">
+                    {item.slug && (
+                        <SiteLink to={`/news/${item.slug}`} className={action}>
+                            <ArrowUpRight className="size-4 rtl:-scale-x-100" /> {u('readMore')}
+                        </SiteLink>
+                    )}
                     {video && !playing && (
                         <button onClick={() => setPlaying(true)} className={action}>
                             <Play className="size-4" /> {u('watchVideo')}
@@ -166,7 +177,7 @@ function NewsCard({ item, label, highlighted }: { item: NewsItem; label: string;
                             <FileText className="size-4" /> {u('openPdf')}
                         </a>
                     )}
-                    {photos.length > 0 && (hasGallery || (!item.url && !item.file)) && (
+                    {photos.length > 0 && (hasGallery || (!item.url && !item.file && !item.slug)) && (
                         <button onClick={() => openLightbox(photos.map((src) => ({ src: asset(src), alt: label })))} className={action}>
                             <Images className="size-4" /> {hasGallery ? `${u('photos')} (${photos.length})` : u('lbView')}
                         </button>

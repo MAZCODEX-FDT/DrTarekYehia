@@ -77,7 +77,7 @@ class NewsArticlesBlogTest extends TestCase
     {
         $this->get('/ar/insights')->assertRedirect('/ar/blog');
         $this->get('/en/insights/snoring-is-not-just-noise')->assertRedirect('/en/blog/snoring-is-not-just-noise');
-        $this->get('/en/insights/saving-the-voice-supracricoid-laryngectomy')->assertRedirect('/en/articles/saving-the-voice-supracricoid-laryngectomy');
+        $this->get('/en/insights/saving-the-voice-supracricoid-laryngectomy')->assertRedirect('/en/news/saving-the-voice-supracricoid-laryngectomy');
         $this->get('/en/insights/unknown')->assertRedirect('/en/blog');
     }
 

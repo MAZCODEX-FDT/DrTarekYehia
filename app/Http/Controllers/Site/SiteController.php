@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Site;
 
 use App\Http\Controllers\Controller;
 use App\Models\Message;
+use App\Models\News;
 use App\Models\Page;
 use App\Models\Post;
 use App\Models\Service;
@@ -23,6 +24,12 @@ class SiteController extends Controller
         app()->setLocale($locale);
         $path = trim((string) $path, '/');
 
+        // Links shared before an article moved to News keep working.
+        [$section, $slug] = [...explode('/', $path, 2), ''];
+        if ((isset(self::POSTS[$section]) || $section === 'insights') && $slug !== '' && ! Post::where('slug', $slug)->exists() && $this->news($slug)) {
+            return redirect("/{$locale}/news/{$slug}", 301);
+        }
+
         // Links shared before Insights became Articles and Blog keep working.
         if ($path === 'insights' || str_starts_with($path, 'insights/')) {
             $slug = substr($path, 9);
@@ -41,6 +48,12 @@ class SiteController extends Controller
         return $this->exists($path) ? $response : $response->setStatusCode(404);
     }
 
+    /** A published news item that has its own page. */
+    private function news(string $slug): ?News
+    {
+        return News::where('slug', $slug)->where('is_published', true)->first();
+    }
+
     /** Whether a public path resolves to real content (unknown paths still render the styled 404 view). */
     private function exists(string $path): bool
     {
@@ -51,6 +64,7 @@ class SiteController extends Controller
             count($s) === 1 => in_array($s[0], ['conditions', 'news', 'articles', 'blog', 'contact']) || Page::where('slug', $s[0])->where('is_published', true)->exists(),
             count($s) === 2 && $s[0] === 'conditions' => Service::where('slug', $s[1])->where('is_published', true)->exists(),
             count($s) === 2 && isset(self::POSTS[$s[0]]) => Post::where('kind', self::POSTS[$s[0]])->where('slug', $s[1])->where('is_published', true)->exists(),
+            count($s) === 2 && $s[0] === 'news' => $this->news($s[1]) !== null,
             default => false,
         };
     }
@@ -86,6 +100,9 @@ class SiteController extends Controller
         } elseif (count($segments) === 2 && isset(self::POSTS[$segments[0]]) && $p = Post::where('slug', $segments[1])->first()) {
             $title = ($p->title[$locale] ?? '').' | '.$name;
             $description = $p->excerpt[$locale] ?? $description;
+        } elseif (count($segments) === 2 && $segments[0] === 'news' && $n = $this->news($segments[1])) {
+            $title = ($n->title[$locale] ?? '').' | '.$name;
+            $description = $n->excerpt[$locale] ?? $description;
         } elseif ($page = Page::where('slug', $segments[0] ?? 'home')->first()) {
             $title = $page->seo_title[$locale] ?? $title;
             $description = $page->seo_description[$locale] ?? $description;

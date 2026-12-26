@@ -143,7 +143,7 @@ export function SearchPalette() {
                 group: 'news' as const,
                 title: t(n.title),
                 sub: n.source || t(n.excerpt ?? undefined),
-                to: `/news?item=${n.id}`,
+                to: n.slug ? `/news/${n.slug}` : `/news?item=${n.id}`,
             })),
             ...bundle.publications.map((p) => ({
                 group: 'research' as const,

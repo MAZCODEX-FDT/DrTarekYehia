@@ -37,7 +37,7 @@ export interface Service {
 
 export interface Post {
     slug: string;
-    kind: 'article' | 'blog';
+    kind: 'article' | 'blog' | 'news';
     title: L;
     excerpt?: L;
     body?: L;
@@ -51,6 +51,9 @@ export interface Post {
 
 export interface NewsItem {
     id: number;
+    /** Only items with a full text have a page of their own, at /news/{slug}. */
+    slug?: string | null;
+    body?: L | null;
     category: string;
     title: L;
     source?: string | null;

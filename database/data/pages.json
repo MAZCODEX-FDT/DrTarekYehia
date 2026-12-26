@@ -11,7 +11,7 @@
         },
         "seo_description": {
             "en": "Johns Hopkins-trained ENT, head & neck, skull base and facial plastic surgeon in Dokki, Giza. Endoscopic sinus surgery, voice, thyroid, rhinoplasty and more.",
-            "ar": "استشاري جراحة الأنف والأذن والحنجرة وقاع الجمجمة وتجميل الوجه، زميل جامعة جونز هوبكنز، في الدقي - الجيزة."
+            "ar": "استشاري جراحة الأنف والأذن والحنجرة وقاع الجمجمة وتجميل الوجه، تدرّب في جامعة جونز هوبكنز، في الدقي - الجيزة."
         },
         "is_published": true,
         "sections": [
@@ -39,13 +39,13 @@
                         "en": "Chat on WhatsApp",
                         "ar": "كلّمنا على واتساب"
                     },
-                    "image": "/images/doctor/portrait-cutout.webp",
-                    "cutout": true,
+                    "image": "/images/doctor/portrait.jpg",
+                    "cutout": false,
                     "badges": [
                         {
                             "label": {
-                                "en": "Johns Hopkins Fellowship",
-                                "ar": "زمالة جونز هوبكنز"
+                                "en": "Johns Hopkins",
+                                "ar": "جونز هوبكنز"
                             }
                         },
                         {
@@ -67,6 +67,12 @@
                 "type": "marquee",
                 "data": {
                     "items": [
+                        {
+                            "label": {
+                                "en": "Assiut University",
+                                "ar": "جامعة أسيوط"
+                            }
+                        },
                         {
                             "label": {
                                 "en": "Johns Hopkins School of Medicine",
@@ -153,8 +159,8 @@
                             "prefix": "",
                             "suffix": "",
                             "label": {
-                                "en": "International fellowships: Johns Hopkins and European Board",
-                                "ar": "زمالتان دوليتان: جونز هوبكنز والبورد الأوروبي"
+                                "en": "International credentials: Johns Hopkins and European Board",
+                                "ar": "مؤهلين دوليين: جونز هوبكنز والبورد الأوروبي"
                             }
                         }
                     ]
@@ -189,7 +195,7 @@
                         "ar": "دوّر حسب المكان"
                     },
                     "subtitle": {
-                        "en": "Tap an area to see the conditions Prof. Yehia treats there.",
+                        "en": "Tap an area to see the conditions Prof. Dr. Yehia treats there.",
                         "ar": "اضغط على أي منطقة وشوف الحالات اللي بيعالجها أ.د. طارق يحيى."
                     }
                 }
@@ -499,6 +505,18 @@
                     },
                     "items": [
                         {
+                            "year": "Assiut",
+                            "title": {
+                                "en": "Professor of ENT",
+                                "ar": "أستاذ الأنف والأذن والحنجرة"
+                            },
+                            "text": {
+                                "en": "Faculty of Medicine, Assiut University. Rank of professor in the distinguished scholars category.",
+                                "ar": "كلية الطب، جامعة أسيوط. درجة أستاذ من فئة العلماء المتميزين."
+                            },
+                            "image": "/images/doctor/conference.jpg"
+                        },
+                        {
                             "year": "PhD",
                             "title": {
                                 "en": "Doctorate in ENT Surgery",
@@ -508,7 +526,7 @@
                                 "en": "Cairo University",
                                 "ar": "جامعة القاهرة"
                             },
-                            "image": "/images/doctor/conference.jpg"
+                            "image": "/images/surgery/microscope-2.jpg"
                         },
                         {
                             "year": "2008",
@@ -525,8 +543,8 @@
                         {
                             "year": "JHU",
                             "title": {
-                                "en": "Post-Doctoral Fellow, Johns Hopkins",
-                                "ar": "زميل ما بعد الدكتوراة، جونز هوبكنز"
+                                "en": "Johns Hopkins",
+                                "ar": "جونز هوبكنز"
                             },
                             "text": {
                                 "en": "Department of Otolaryngology-Head & Neck Surgery, Johns Hopkins School of Medicine, USA.",
@@ -609,7 +627,7 @@
                                 "ar": "بنتعافى سوا"
                             },
                             "text": {
-                                "en": "Direct follow-up with Prof. Yehia until you are fully yourself again.",
+                                "en": "Direct follow-up with Prof. Dr. Yehia until you are fully yourself again.",
                                 "ar": "متابعة مباشرة مع أ.د. طارق يحيى لحد ما ترجع لطبيعتك تمامًا."
                             }
                         }
@@ -751,8 +769,8 @@
             "ar": "عن أ.د. طارق يحيى"
         },
         "seo_description": {
-            "en": "Professor of ENT surgery, Johns Hopkins post-doctoral fellow and Fellow of the European Board ORL-HNS.",
-            "ar": "أستاذ جراحة الأنف والأذن والحنجرة، زميل جونز هوبكنز وزميل البورد الأوروبي."
+            "en": "Professor of ENT at Assiut University, Johns Hopkins-trained, and Fellow of the European Board ORL-HNS.",
+            "ar": "أستاذ جراحة الأنف والأذن والحنجرة بجامعة أسيوط، تدرّب في جونز هوبكنز، وزميل البورد الأوروبي."
         },
         "is_published": true,
         "sections": [
@@ -768,8 +786,8 @@
                         "ar": "الأستاذ الدكتور *طارق يحيى*"
                     },
                     "subtitle": {
-                        "en": "MD, PhD, MSc, MBA. Consultant of ENT, Head & Neck, Skull Base and Facial Plastic Surgery.",
-                        "ar": "دكتوراة جراحة الأنف والأذن والحنجرة - جامعة القاهرة. استشاري جراحة ومناظير قاع الجمجمة والرأس والرقبة وتشوهات وتجميل الوجه."
+                        "en": "Professor of ENT, Faculty of Medicine, Assiut University. MD, PhD, MSc, MBA. Consultant of ENT, Head & Neck, Skull Base and Facial Plastic Surgery.",
+                        "ar": "أستاذ بقسم الأنف والأذن والحنجرة، كلية الطب، جامعة أسيوط. دكتوراة جراحة الأنف والأذن والحنجرة - جامعة القاهرة. استشاري جراحة ومناظير قاع الجمجمة والرأس والرقبة وتشوهات وتجميل الوجه."
                     },
                     "image": "/images/doctor/portrait.jpg"
                 }
@@ -786,8 +804,8 @@
                         "ar": "جذور قاهرية، ودقة جونز هوبكنز."
                     },
                     "text": {
-                        "en": "Prof. Tarek Yehia earned his doctorate in ENT surgery at Cairo University and completed a post-doctoral fellowship in Otolaryngology-Head & Neck Surgery at the Johns Hopkins School of Medicine in the United States.\n\nHis research on organ-preserving laryngeal cancer surgery and head and neck oncology has been published in The Laryngoscope and featured in ENT Today and Physician's Weekly. In 2008 the American Academy of Facial Plastic and Reconstructive Surgery honoured him for the most outstanding paper in facial plastic and reconstructive surgery.\n\nToday he brings that experience home to a private clinic in Dokki, where every patient is seen personally, every option is explained, and surgery is offered only when it is truly the best answer.",
-                        "ar": "أ.د. طارق يحيى حاصل على الدكتوراة في جراحة الأنف والأذن والحنجرة من جامعة القاهرة، وكمّل زمالة ما بعد الدكتوراة في جراحة الأنف والأذن والحنجرة والرأس والرقبة في كلية طب جونز هوبكنز في الولايات المتحدة الأمريكية.\n\nأبحاثه في جراحات الحنجرة اللي بتحافظ على العضو وفي أورام الرأس والرقبة اتنشرت في مجلة The Laryngoscope، واتكلمت عنها ENT Today وPhysician's Weekly. وفي سنة ٢٠٠٨ كرّمته الأكاديمية الأمريكية لجراحة تجميل وترميم الوجه عن أفضل بحث في المجال ده.\n\nوالنهارده بيقدّم الخبرة دي في عيادته الخاصة في الدقي، بيشوف كل مريض بنفسه، ويشرح كل الاختيارات، وما بيلجأش للجراحة غير لما تكون هي الحل الأفضل فعلًا."
+                        "en": "Prof. Dr. Tarek Yehia Farrag is a professor in the Department of Otolaryngology (ENT) at the Faculty of Medicine, Assiut University, and holds the rank of professor in the distinguished scholars category.\n\nHe earned his doctorate in ENT surgery at Cairo University and trained in Otolaryngology-Head & Neck Surgery at the Johns Hopkins School of Medicine in the United States.\n\nHis research on organ-preserving laryngeal cancer surgery and head and neck oncology has been published in The Laryngoscope and featured in ENT Today and Physician's Weekly. In 2008 the American Academy of Facial Plastic and Reconstructive Surgery honoured him for the most outstanding paper in facial plastic and reconstructive surgery.\n\nToday he brings that experience home to a private clinic in Dokki, where every patient is seen personally, every option is explained, and surgery is offered only when it is truly the best answer.",
+                        "ar": "أ.د. طارق يحيى فرج هو أستاذ بقسم الأنف والأذن والحنجرة في كلية الطب بجامعة أسيوط، وقد حصل على درجة أستاذ من فئة العلماء المتميزين.\n\nوحاصل على الدكتوراة في جراحة الأنف والأذن والحنجرة من جامعة القاهرة، واتدرّب على جراحة الأنف والأذن والحنجرة والرأس والرقبة في كلية طب جونز هوبكنز في الولايات المتحدة الأمريكية.\n\nأبحاثه في جراحات الحنجرة اللي بتحافظ على العضو وفي أورام الرأس والرقبة اتنشرت في مجلة The Laryngoscope، واتكلمت عنها ENT Today وPhysician's Weekly. وفي سنة ٢٠٠٨ كرّمته الأكاديمية الأمريكية لجراحة تجميل وترميم الوجه عن أفضل بحث في المجال ده.\n\nوالنهارده بيقدّم الخبرة دي في عيادته الخاصة في الدقي، بيشوف كل مريض بنفسه، ويشرح كل الاختيارات، وما بيلجأش للجراحة غير لما تكون هي الحل الأفضل فعلًا."
                     },
                     "image": "/images/doctor/conference.jpg"
                 }
@@ -805,6 +823,18 @@
                     },
                     "items": [
                         {
+                            "year": "Assiut",
+                            "title": {
+                                "en": "Professor of ENT",
+                                "ar": "أستاذ الأنف والأذن والحنجرة"
+                            },
+                            "text": {
+                                "en": "Faculty of Medicine, Assiut University. Rank of professor in the distinguished scholars category.",
+                                "ar": "كلية الطب، جامعة أسيوط. درجة أستاذ من فئة العلماء المتميزين."
+                            },
+                            "image": "/images/doctor/conference.jpg"
+                        },
+                        {
                             "year": "PhD",
                             "title": {
                                 "en": "Doctorate in ENT Surgery",
@@ -814,7 +844,7 @@
                                 "en": "Cairo University",
                                 "ar": "جامعة القاهرة"
                             },
-                            "image": "/images/doctor/conference.jpg"
+                            "image": "/images/surgery/microscope-2.jpg"
                         },
                         {
                             "year": "2008",
@@ -831,8 +861,8 @@
                         {
                             "year": "JHU",
                             "title": {
-                                "en": "Johns Hopkins Fellowship",
-                                "ar": "زمالة جونز هوبكنز"
+                                "en": "Johns Hopkins",
+                                "ar": "جونز هوبكنز"
                             },
                             "text": {
                                 "en": "Otolaryngology-Head & Neck Surgery",
@@ -944,7 +974,7 @@
                 "type": "cta",
                 "data": {
                     "title": {
-                        "en": "Meet Prof. Yehia in person.",
+                        "en": "Meet Prof. Dr. Yehia in person.",
                         "ar": "قابل أ.د. طارق يحيى بنفسك."
                     },
                     "text": {
@@ -1202,7 +1232,7 @@
                         "ar": "دوّر حسب المكان"
                     },
                     "subtitle": {
-                        "en": "Tap an area to see the conditions Prof. Yehia treats there.",
+                        "en": "Tap an area to see the conditions Prof. Dr. Yehia treats there.",
                         "ar": "اضغط على أي منطقة وشوف الحالات اللي بيعالجها أ.د. طارق يحيى."
                     }
                 }
@@ -1515,7 +1545,7 @@
                                 "ar": "بنتعافى سوا"
                             },
                             "text": {
-                                "en": "Direct follow-up with Prof. Yehia until you are fully yourself again.",
+                                "en": "Direct follow-up with Prof. Dr. Yehia until you are fully yourself again.",
                                 "ar": "متابعة مباشرة مع أ.د. طارق يحيى لحد ما ترجع لطبيعتك تمامًا."
                             }
                         }
@@ -1626,7 +1656,7 @@
                                 "ar": "بنتعافى سوا"
                             },
                             "text": {
-                                "en": "Direct follow-up with Prof. Yehia until you are fully yourself again.",
+                                "en": "Direct follow-up with Prof. Dr. Yehia until you are fully yourself again.",
                                 "ar": "متابعة مباشرة مع أ.د. طارق يحيى لحد ما ترجع لطبيعتك تمامًا."
                             }
                         }
@@ -1697,7 +1727,7 @@
             "ar": "الأبحاث والجوايز | أ.د. طارق يحيى"
         },
         "seo_description": {
-            "en": "Publications, features, awards and moments from Prof. Tarek Yehia's career.",
+            "en": "Publications, features, awards and moments from Prof. Dr. Tarek Yehia's career.",
             "ar": "أبحاث ومقالات وجوايز ولحظات من مشوار أ.د. طارق يحيى."
         },
         "is_published": true,
@@ -1859,7 +1889,7 @@
                 "hidden": false,
                 "data": {
                     "title": {
-                        "en": "Meet Prof. Yehia in person.",
+                        "en": "Meet Prof. Dr. Yehia in person.",
                         "ar": "قابل أ.د. طارق يحيى بنفسك."
                     },
                     "text": {
@@ -1951,8 +1981,8 @@
                             "prefix": "",
                             "suffix": "",
                             "label": {
-                                "en": "International fellowships: Johns Hopkins and European Board",
-                                "ar": "زمالتان دوليتان: جونز هوبكنز والبورد الأوروبي"
+                                "en": "International credentials: Johns Hopkins and European Board",
+                                "ar": "مؤهلين دوليين: جونز هوبكنز والبورد الأوروبي"
                             }
                         }
                     ]
@@ -2129,7 +2159,7 @@
                     },
                     "title": {
                         "en": "In the *news*",
-                        "ar": "د. طارق في *الإعلام*"
+                        "ar": "أ.د. طارق في *الإعلام*"
                     },
                     "subtitle": {
                         "en": "Interviews, magazine features, talks and awards.",

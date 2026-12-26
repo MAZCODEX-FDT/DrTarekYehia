@@ -32,7 +32,7 @@ class SiteContent
             'posts' => Post::where('is_published', true)->orderByDesc('published_at')->get()
                 ->map(fn (Post $p) => [...$p->only(['slug', 'kind', 'title', 'excerpt', 'body', 'cover', 'source', 'url', 'file']), 'published_at' => $p->published_at?->format('Y-m-d')])->values(),
             'news' => News::where('is_published', true)->orderByRaw('published_at is null')->orderByDesc('published_at')->orderByDesc('id')->get()
-                ->map(fn (News $n) => [...$n->only(['id', 'category', 'title', 'source', 'excerpt', 'image', 'gallery', 'url', 'file']), 'published_at' => $n->published_at?->format('Y-m-d')])->values(),
+                ->map(fn (News $n) => [...$n->only(['id', 'slug', 'category', 'title', 'source', 'excerpt', 'body', 'image', 'gallery', 'url', 'file']), 'published_at' => $n->published_at?->format('Y-m-d')])->values(),
             'publications' => Publication::where('is_published', true)->orderByDesc('published_at')->orderBy('id')->get()
                 ->map->only(['id', 'title', 'authors', 'journal', 'citation', 'url', 'year'])->values(),
             'faqs' => Faq::where('is_published', true)->orderBy('sort')->get()->map->only(['question', 'answer'])->values(),

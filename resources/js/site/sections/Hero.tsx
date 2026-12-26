@@ -118,8 +118,8 @@ export default function Hero({ data }: { data: Record<string, any> }) {
                             className={[
                                 'hero-badge hero-float glass text-ink shadow-[0_20px_40px_-20px_rgba(7, 30, 61,0.4)] absolute flex items-center gap-2 rounded-full py-1.5 ps-1.5 pe-3 text-[0.68rem] font-semibold whitespace-nowrap sm:gap-2.5 sm:py-2 sm:ps-2 sm:pe-4 sm:text-sm',
                                 [
-                                    data.cutout ? '-start-6 top-[60%] sm:-start-12' : '-start-6 top-[16%] sm:-start-10',
-                                    data.cutout ? '-end-6 top-[75%] sm:-end-10' : '-end-6 top-[52%] sm:-end-10',
+                                    data.cutout ? '-start-6 top-[60%] sm:-start-12' : '-start-6 top-[3%] sm:-start-10',
+                                    data.cutout ? '-end-6 top-[75%] sm:-end-10' : '-end-6 top-[66%] sm:-end-10',
                                     'start-4 -bottom-4',
                                 ][i % 3],
                             ].join(' ')}

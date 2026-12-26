@@ -9,5 +9,5 @@ class News extends Model
 {
     protected $guarded = ['id'];
 
-    protected $casts = ['title' => 'array', 'excerpt' => 'array', 'gallery' => 'array', 'published_at' => 'date:Y-m-d', 'is_published' => 'boolean'];
+    protected $casts = ['title' => 'array', 'excerpt' => 'array', 'body' => 'array', 'gallery' => 'array', 'published_at' => 'date:Y-m-d', 'is_published' => 'boolean'];
 }
