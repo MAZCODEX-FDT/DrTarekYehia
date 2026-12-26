@@ -104,6 +104,7 @@ class NewsArticlesBlogTest extends TestCase
         $migration = require database_path('migrations/2026_12_22_000004_use_cutout_portrait_in_home_hero.php');
         $hero = fn () => collect(Page::where('slug', 'home')->first()->sections)->firstWhere('type', 'hero')['data'];
 
+        (require database_path('migrations/2026_12_26_000002_use_enhanced_doctor_portrait.php'))->down();
         $migration->down();
         $this->assertSame('/images/doctor/portrait.jpg', $hero()['image']);
         $migration->up();

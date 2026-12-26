@@ -106,4 +106,20 @@ class DoctorCorrectionsTest extends TestCase
         $this->get('/en/news/long-story')->assertOk();
         $this->assertNull(News::where('url', 'https://example.com')->first()->slug);
     }
+
+    public function test_the_enhanced_portrait_replaces_only_the_old_file()
+    {
+        $migration = require database_path('migrations/2026_12_26_000002_use_enhanced_doctor_portrait.php');
+        $enhanced = '/images/doctor/portrait-enhanced.jpg';
+        $fresh = json_encode(SiteContent::bundle());
+
+        $migration->down();
+        $this->assertSame('/images/doctor/portrait.jpg', $this->section('home', 'hero')['image']);
+        $this->assertStringNotContainsString('portrait-enhanced', json_encode(SiteContent::bundle()));
+
+        $migration->up();
+        $this->assertSame($enhanced, $this->section('home', 'hero')['image']);
+        $this->assertSame($fresh, json_encode(SiteContent::bundle()));
+        $this->assertFileExists(public_path($enhanced));
+    }
 }
