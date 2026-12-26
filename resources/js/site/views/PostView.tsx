@@ -5,13 +5,13 @@ import { Container, Img, SiteLink, useReveal } from '../components/primitives';
 import { useSite } from '../context';
 import Cta from '../sections/Cta';
 import type { Post } from '../types';
-import { formatDate, postPath } from './PostsView';
+import { formatDate, newsPost, postPath, sectionOf } from './PostsView';
 
 const sourceButton = 'bg-mist text-ink hover:bg-fog inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition';
 
 export default function PostView({ post }: { post: Post }) {
     const { t, u, locale, bundle, asset } = useSite();
-    const section = post.kind === 'article' ? 'articles' : 'blog';
+    const section = sectionOf[post.kind];
     const ref = useRef<HTMLElement>(null);
     useReveal(ref, [post.slug]);
     useGSAP(
@@ -27,7 +27,8 @@ export default function PostView({ post }: { post: Post }) {
     );
     const paragraphs = t(post.body).split(/\n+/).filter(Boolean);
     const words = t(post.body).split(/\s+/).length;
-    const more = bundle.posts.filter((p) => p.kind === post.kind && p.slug !== post.slug).slice(0, 2);
+    const news = bundle.news.map(newsPost).filter((p) => p !== null);
+    const more = [...bundle.posts, ...news].filter((p) => p.kind === post.kind && p.slug !== post.slug).slice(0, 2);
     return (
         <article ref={ref}>
             <div className="pv-progress bg-grad fixed inset-x-0 top-0 z-[70] h-1 origin-left scale-x-0 rtl:origin-right" />

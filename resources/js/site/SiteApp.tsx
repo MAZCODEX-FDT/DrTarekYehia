@@ -12,7 +12,7 @@ import ContactView from './views/ContactView';
 import NewsView from './views/NewsView';
 import NotFound from './views/NotFound';
 import PageView from './views/PageView';
-import PostsView, { postSections } from './views/PostsView';
+import PostsView, { newsPost, postSections } from './views/PostsView';
 import PostView from './views/PostView';
 
 /** Resolves the current path to a view and wraps it in the site chrome. */
@@ -35,6 +35,11 @@ export default function SiteApp() {
     } else if (parts[0] === 'news' && parts.length === 1) {
         view = <NewsView />;
         title = t(bundle.pages.news?.seo_title) || title;
+    } else if (parts[0] === 'news' && parts.length === 2) {
+        const item = bundle.news.find((n) => n.slug === parts[1]);
+        const post = item && newsPost(item);
+        view = post ? <PostView post={post} /> : <NotFound />;
+        if (post) title = `${t(post.title)} | ${title}`;
     } else if (postSections[parts[0]] && parts.length === 1) {
         view = <PostsView section={parts[0]} />;
         title = t(bundle.pages[parts[0]]?.seo_title) || title;

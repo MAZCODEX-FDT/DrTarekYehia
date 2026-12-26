@@ -1,5 +1,26 @@
 [
     {
+        "slug": "saving-the-voice-supracricoid-laryngectomy",
+        "category": "press",
+        "source": null,
+        "title": {
+            "en": "Saving the voice: what supracricoid laryngectomy offers patients with laryngeal cancer",
+            "ar": "إنقاذ الصوت: استئصال الحنجرة فوق الحلقي بيقدّم إيه لمرضى أورام الحنجرة؟"
+        },
+        "excerpt": {
+            "en": "An organ-preservation operation that can avoid a permanent loss of voice and a permanent tracheostomy for carefully selected patients.",
+            "ar": "عملية بتحافظ على العضو، وممكن تجنّب المرضى المختارين بعناية فقدان الصوت الدائم والفتحة الدائمة في الرقبة."
+        },
+        "body": {
+            "en": "Supracricoid laryngectomy (SCL) is an organ-preservation surgical option for selected patients with laryngeal cancer. It helps avoid a permanent loss of voice, maintains natural breathing and swallowing, and reduces the need for a permanent tracheostomy.\n\nIn a study published in The Laryngoscope, Prof. Dr. Yehia and colleagues at Johns Hopkins followed consecutive patients who underwent SCL. Almost all had their tracheostomy tube successfully removed, none developed local or regional recurrence during follow-up, and all surgical margins were clear.\n\nThe key is careful selection. The operation preserves the cricoid cartilage, the hyoid bone and at least one functioning cricoarytenoid unit, so these structures must be free of tumour. Patients should also expect a structured rehabilitation period with swallowing therapy.\n\nIf you or a family member has been told that total laryngectomy is the only option, a second opinion to assess suitability for organ-preserving surgery is always worthwhile.",
+            "ar": "استئصال الحنجرة فوق الحلقي اختيار جراحي بيحافظ على العضو لمرضى أورام الحنجرة المختارين بعناية. العملية بتساعد على تجنب فقدان الصوت الدائم، وبتحافظ على التنفس والبلع الطبيعي، وبتقلل الحاجة لفتحة دائمة في الرقبة.\n\nفي دراسة منشورة في مجلة The Laryngoscope، تابع أ.د. طارق يحيى وزملاؤه في جونز هوبكنز مرضى متتاليين عملوا العملية دي. أنبوبة التنفس اتشالت بنجاح عند كلهم تقريبًا، وما حصلش ارتداد موضعي أو إقليمي للورم خلال فترة المتابعة، وكل حواف الاستئصال كانت خالية من الورم.\n\nالأساس هو اختيار الحالة بدقة. العملية بتحافظ على الغضروف الحلقي والعظم اللامي ووحدة حلقية طرجهالية واحدة على الأقل بتشتغل، وعشان كده لازم الأجزاء دي تكون خالية من الورم. ولازم المريض يكون متوقع فترة تأهيل منظمة فيها تدريب على البلع.\n\nلو اتقال لك أو لحد من أسرتك إن الاستئصال الكلي هو الحل الوحيد، فدايمًا يستاهل تاخد رأي تاني يقيّم إمكانية الجراحة اللي بتحافظ على العضو."
+        },
+        "image": "/images/press/physicians-weekly.jpg",
+        "url": null,
+        "file": null,
+        "published_at": "2026-11-20"
+    },
+    {
         "category": "press",
         "source": "Physician's Weekly",
         "title": {

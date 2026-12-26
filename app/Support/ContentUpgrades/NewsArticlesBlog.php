@@ -128,6 +128,10 @@ class NewsArticlesBlog
     private static function news(): void
     {
         foreach (json_decode(file_get_contents(database_path('data/news.json')), true) as $item) {
+            // Items with a full text came later: DoctorCorrections adds them, with the columns they need.
+            if (isset($item['body'])) {
+                continue;
+            }
             DB::table('news')->insert([
                 ...$item,
                 'title' => self::encode($item['title']),

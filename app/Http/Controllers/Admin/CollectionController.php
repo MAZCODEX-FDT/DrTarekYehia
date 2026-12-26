@@ -35,7 +35,7 @@ class CollectionController extends Controller
 
     private const FIELDS = [
         'services' => ['slug', 'area', 'title', 'summary', 'symptoms', 'treatments', 'image', 'featured', 'is_published', 'sort'],
-        'news' => ['category', 'title', 'source', 'excerpt', 'image', 'gallery', 'url', 'file', 'published_at', 'is_published'],
+        'news' => ['slug', 'category', 'title', 'source', 'excerpt', 'body', 'image', 'gallery', 'url', 'file', 'published_at', 'is_published'],
         'articles' => ['slug', 'title', 'excerpt', 'body', 'cover', 'source', 'url', 'file', 'published_at', 'is_published'],
         'publications' => ['title', 'authors', 'journal', 'citation', 'url', 'published_at', 'is_published'],
         'blog' => ['slug', 'title', 'excerpt', 'body', 'cover', 'published_at', 'is_published'],
@@ -125,9 +125,14 @@ class CollectionController extends Controller
             'title.en.required_without' => 'Please add a title in English or Arabic.',
         ]);
 
-        if ($collection === 'news' && ! $url && ! $request->input('file') && ! $request->input('image') && ! $request->input('gallery')) {
-            throw ValidationException::withMessages(['url' => 'Please add at least one of: a link, a PDF or a photo.']);
+        if ($collection === 'news' && ! $url && ! $request->input('file') && ! $request->input('image') && ! $request->input('gallery') && ! $this->hasText($request)) {
+            throw ValidationException::withMessages(['url' => 'Please add at least one of: a link, a PDF, a photo or a full text.']);
         }
+    }
+
+    private function hasText(Request $request): bool
+    {
+        return array_filter((array) $request->input('body')) !== [];
     }
 
     private function payload(Request $request, string $collection, ?int $id = null): array
@@ -135,7 +140,10 @@ class CollectionController extends Controller
         $this->checkLinks($request, $collection);
         $data = $request->only(self::FIELDS[$collection]);
 
-        if (in_array('slug', self::FIELDS[$collection])) {
+        // Only news with a full text has its own page, so only that needs an address.
+        if ($collection === 'news' && ! $this->hasText($request)) {
+            $data['slug'] = null;
+        } elseif (in_array('slug', self::FIELDS[$collection])) {
             $data['slug'] = Str::slug($data['slug'] ?? '') ?: Str::slug($data['title']['en'] ?? '') ?: Str::lower(Str::random(8));
             $request->merge(['slug' => $data['slug']]);
             $table = (new (self::MODELS[$collection]))->getTable();

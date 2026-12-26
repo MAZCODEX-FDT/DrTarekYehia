@@ -55,7 +55,7 @@ export default function Header() {
                     >
                         <SiteLink to="/" className="flex shrink-0 items-center gap-3" aria-label={t(site.name)}>
                             <Img src={site.logo} alt="" className="size-11 rounded-full bg-white object-contain p-0.5 shadow-sm sm:size-14" />
-                            <span className="leading-tight max-[379px]:hidden lg:max-[1339px]:hidden">
+                            <span className="leading-tight max-[389px]:hidden lg:max-[1339px]:hidden">
                                 <span className="text-ink block text-[1.05rem] font-bold tracking-tight whitespace-nowrap md:text-xl rtl:leading-normal rtl:tracking-normal">
                                     {t(header.brand_name) || t(site.name)}
                                 </span>
