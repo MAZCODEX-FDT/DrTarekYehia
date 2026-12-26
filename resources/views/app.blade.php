@@ -15,7 +15,7 @@
             <meta name="description" content="{{ $meta['description'] }}">
             <meta property="og:title" content="{{ $meta['title'] }}">
             <meta property="og:description" content="{{ $meta['description'] }}">
-            <meta property="og:image" content="{{ url('/images/doctor/portrait.jpg') }}">
+            <meta property="og:image" content="{{ url('/images/doctor/portrait-enhanced.jpg') }}">
             <meta property="og:type" content="website">
             <link rel="alternate" hreflang="en" href="{{ url(preg_replace('#^/(en|ar)#', '/en', request()->getPathInfo())) }}">
             <link rel="alternate" hreflang="ar" href="{{ url(preg_replace('#^/(en|ar)#', '/ar', request()->getPathInfo())) }}">
