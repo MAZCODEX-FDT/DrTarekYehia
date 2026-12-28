@@ -10,8 +10,8 @@
             "ar": "أ.د. طارق يحيى | جراحة الأنف والأذن والحنجرة والرأس والرقبة وتجميل الوجه"
         },
         "seo_description": {
-            "en": "Johns Hopkins-trained ENT, head & neck, skull base and facial plastic surgeon in Dokki, Giza. Endoscopic sinus surgery, voice, thyroid, rhinoplasty and more.",
-            "ar": "استشاري جراحة الأنف والأذن والحنجرة وقاع الجمجمة وتجميل الوجه، تدرّب في جامعة جونز هوبكنز، في الدقي - الجيزة."
+            "en": "Professor of ENT Surgery and Fellow of Johns Hopkins University, USA, in Dokki, Giza. Endoscopic sinus surgery, voice, thyroid, rhinoplasty and more.",
+            "ar": "أستاذ جراحة الأنف والأذن والحنجرة، زميل جامعة جونز هوبكنز بالولايات المتحدة الأمريكية، في الدقي - الجيزة."
         },
         "is_published": true,
         "sections": [
@@ -67,12 +67,6 @@
                 "type": "marquee",
                 "data": {
                     "items": [
-                        {
-                            "label": {
-                                "en": "Assiut University",
-                                "ar": "جامعة أسيوط"
-                            }
-                        },
                         {
                             "label": {
                                 "en": "Johns Hopkins School of Medicine",
@@ -505,26 +499,26 @@
                     },
                     "items": [
                         {
-                            "year": "Assiut",
+                            "year": "Professor",
                             "title": {
-                                "en": "Professor of ENT",
-                                "ar": "أستاذ الأنف والأذن والحنجرة"
+                                "en": "Professor of ENT Surgery",
+                                "ar": "أستاذ جراحة الأنف والأذن والحنجرة"
                             },
                             "text": {
-                                "en": "Faculty of Medicine, Assiut University. Rank of professor in the distinguished scholars category.",
-                                "ar": "كلية الطب، جامعة أسيوط. درجة أستاذ من فئة العلماء المتميزين."
+                                "en": "Distinguished Service Professor",
+                                "ar": "أستاذ من فئة \"علماء متميزين\""
                             },
-                            "image": "/images/doctor/conference.jpg"
+                            "image": "/images/doctor/portrait-enhanced.jpg"
                         },
                         {
                             "year": "PhD",
                             "title": {
                                 "en": "Doctorate in ENT Surgery",
-                                "ar": "دكتوراة جراحة الأنف والأذن والحنجرة"
+                                "ar": "دكتوراه جراحة الأنف والأذن والحنجرة"
                             },
                             "text": {
-                                "en": "Cairo University",
-                                "ar": "جامعة القاهرة"
+                                "en": "Kasr Al-Ainy Faculty of Medicine, Cairo University",
+                                "ar": "كلية طب قصر العيني - جامعة القاهرة"
                             },
                             "image": "/images/surgery/microscope-2.jpg"
                         },
@@ -543,20 +537,20 @@
                         {
                             "year": "JHU",
                             "title": {
-                                "en": "Johns Hopkins",
-                                "ar": "جونز هوبكنز"
+                                "en": "Fellow of Johns Hopkins University, USA",
+                                "ar": "زميل جامعة جونز هوبكنز بالولايات المتحدة الأمريكية"
                             },
                             "text": {
-                                "en": "Department of Otolaryngology-Head & Neck Surgery, Johns Hopkins School of Medicine, USA.",
-                                "ar": "قسم جراحة الأنف والأذن والحنجرة والرأس والرقبة، كلية طب جونز هوبكنز، الولايات المتحدة."
+                                "en": "Department of Otolaryngology-Head & Neck Surgery, Johns Hopkins School of Medicine.",
+                                "ar": "قسم جراحة الأنف والأذن والحنجرة والرأس والرقبة، كلية طب جونز هوبكنز."
                             },
                             "image": "/images/press/physicians-weekly.jpg"
                         },
                         {
                             "year": "2019",
                             "title": {
-                                "en": "Fellow of the European Board",
-                                "ar": "زميل البورد الأوروبي"
+                                "en": "European Board",
+                                "ar": "البورد الأوروبي"
                             },
                             "text": {
                                 "en": "European Board of Otorhinolaryngology, Head & Neck Surgery (UEMS).",
@@ -769,8 +763,8 @@
             "ar": "عن أ.د. طارق يحيى"
         },
         "seo_description": {
-            "en": "Professor of ENT at Assiut University, Johns Hopkins-trained, and Fellow of the European Board ORL-HNS.",
-            "ar": "أستاذ جراحة الأنف والأذن والحنجرة بجامعة أسيوط، تدرّب في جونز هوبكنز، وزميل البورد الأوروبي."
+            "en": "Professor of ENT Surgery, Distinguished Service Professor, Fellow of Johns Hopkins University, USA, European Board ORL-HNS.",
+            "ar": "أستاذ جراحة الأنف والأذن والحنجرة، أستاذ من فئة \"علماء متميزين\"، زميل جامعة جونز هوبكنز بالولايات المتحدة الأمريكية، البورد الأوروبي."
         },
         "is_published": true,
         "sections": [
@@ -786,8 +780,8 @@
                         "ar": "الأستاذ الدكتور *طارق يحيى*"
                     },
                     "subtitle": {
-                        "en": "Professor of ENT, Faculty of Medicine, Assiut University. MD, PhD, MSc, MBA. Consultant of ENT, Head & Neck, Skull Base and Facial Plastic Surgery.",
-                        "ar": "أستاذ بقسم الأنف والأذن والحنجرة، كلية الطب، جامعة أسيوط. دكتوراة جراحة الأنف والأذن والحنجرة - جامعة القاهرة. استشاري جراحة ومناظير قاع الجمجمة والرأس والرقبة وتشوهات وتجميل الوجه."
+                        "en": "Professor of ENT Surgery. MD, PhD, MSc, MBA. Consultant in skull base surgery and endoscopy, head and neck, and facial plastic surgery.",
+                        "ar": "أستاذ جراحة الأنف والأذن والحنجرة. دكتوراه جراحة الأنف والأذن والحنجرة (كلية طب قصر العيني - جامعة القاهرة). استشاري جراحة ومناظير قاع الجمجمة والرأس والرقبة وتجميل الوجه."
                     },
                     "image": "/images/doctor/portrait-enhanced.jpg"
                 }
@@ -804,8 +798,8 @@
                         "ar": "جذور قاهرية، ودقة جونز هوبكنز."
                     },
                     "text": {
-                        "en": "Prof. Dr. Tarek Yehia Farrag is a professor in the Department of Otolaryngology (ENT) at the Faculty of Medicine, Assiut University, and holds the rank of professor in the distinguished scholars category.\n\nHe earned his doctorate in ENT surgery at Cairo University and trained in Otolaryngology-Head & Neck Surgery at the Johns Hopkins School of Medicine in the United States.\n\nHis research on organ-preserving laryngeal cancer surgery and head and neck oncology has been published in The Laryngoscope and featured in ENT Today and Physician's Weekly. In 2008 the American Academy of Facial Plastic and Reconstructive Surgery honoured him for the most outstanding paper in facial plastic and reconstructive surgery.\n\nToday he brings that experience home to a private clinic in Dokki, where every patient is seen personally, every option is explained, and surgery is offered only when it is truly the best answer.",
-                        "ar": "أ.د. طارق يحيى فرج هو أستاذ بقسم الأنف والأذن والحنجرة في كلية الطب بجامعة أسيوط، وقد حصل على درجة أستاذ من فئة العلماء المتميزين.\n\nوحاصل على الدكتوراة في جراحة الأنف والأذن والحنجرة من جامعة القاهرة، واتدرّب على جراحة الأنف والأذن والحنجرة والرأس والرقبة في كلية طب جونز هوبكنز في الولايات المتحدة الأمريكية.\n\nأبحاثه في جراحات الحنجرة اللي بتحافظ على العضو وفي أورام الرأس والرقبة اتنشرت في مجلة The Laryngoscope، واتكلمت عنها ENT Today وPhysician's Weekly. وفي سنة ٢٠٠٨ كرّمته الأكاديمية الأمريكية لجراحة تجميل وترميم الوجه عن أفضل بحث في المجال ده.\n\nوالنهارده بيقدّم الخبرة دي في عيادته الخاصة في الدقي، بيشوف كل مريض بنفسه، ويشرح كل الاختيارات، وما بيلجأش للجراحة غير لما تكون هي الحل الأفضل فعلًا."
+                        "en": "Prof. Dr. Tarek Yehia is Professor of ENT Surgery and a Distinguished Service Professor.\n\nHe holds a doctorate in ENT surgery (Kasr Al-Ainy Faculty of Medicine, Cairo University). He is a consultant in skull base surgery and endoscopy, head and neck, and facial plastic surgery, a Fellow of Johns Hopkins University, USA, and holds the European Board.\n\nHis research on organ-preserving laryngeal cancer surgery and head and neck oncology has been published in The Laryngoscope and featured in ENT Today and Physician's Weekly. In 2008 the American Academy of Facial Plastic and Reconstructive Surgery honoured him for the most outstanding paper in facial plastic and reconstructive surgery.\n\nToday he brings that experience home to a private clinic in Dokki, where every patient is seen personally, every option is explained, and surgery is offered only when it is truly the best answer.",
+                        "ar": "الأستاذ الدكتور طارق يحيى، أستاذ جراحة الأنف والأذن والحنجرة، أستاذ من فئة \"علماء متميزين\".\n\nدكتوراه جراحة الأنف والأذن والحنجرة (كلية طب قصر العيني - جامعة القاهرة)، استشاري جراحة ومناظير قاع الجمجمة والرأس والرقبة وتجميل الوجه، زميل جامعة جونز هوبكنز بالولايات المتحدة الأمريكية، البورد الأوروبي.\n\nأبحاثه في جراحات الحنجرة اللي بتحافظ على العضو وفي أورام الرأس والرقبة اتنشرت في مجلة The Laryngoscope، واتكلمت عنها ENT Today وPhysician's Weekly. وفي سنة ٢٠٠٨ كرّمته الأكاديمية الأمريكية لجراحة تجميل وترميم الوجه عن أفضل بحث في المجال ده.\n\nوالنهارده بيقدّم الخبرة دي في عيادته الخاصة في الدقي، بيشوف كل مريض بنفسه، ويشرح كل الاختيارات، وما بيلجأش للجراحة غير لما تكون هي الحل الأفضل فعلًا."
                     },
                     "image": "/images/doctor/conference.jpg"
                 }
@@ -823,26 +817,26 @@
                     },
                     "items": [
                         {
-                            "year": "Assiut",
+                            "year": "Professor",
                             "title": {
-                                "en": "Professor of ENT",
-                                "ar": "أستاذ الأنف والأذن والحنجرة"
+                                "en": "Professor of ENT Surgery",
+                                "ar": "أستاذ جراحة الأنف والأذن والحنجرة"
                             },
                             "text": {
-                                "en": "Faculty of Medicine, Assiut University. Rank of professor in the distinguished scholars category.",
-                                "ar": "كلية الطب، جامعة أسيوط. درجة أستاذ من فئة العلماء المتميزين."
+                                "en": "Distinguished Service Professor",
+                                "ar": "أستاذ من فئة \"علماء متميزين\""
                             },
-                            "image": "/images/doctor/conference.jpg"
+                            "image": "/images/doctor/portrait-enhanced.jpg"
                         },
                         {
                             "year": "PhD",
                             "title": {
                                 "en": "Doctorate in ENT Surgery",
-                                "ar": "دكتوراة جراحة الأنف والأذن والحنجرة"
+                                "ar": "دكتوراه جراحة الأنف والأذن والحنجرة"
                             },
                             "text": {
-                                "en": "Cairo University",
-                                "ar": "جامعة القاهرة"
+                                "en": "Kasr Al-Ainy Faculty of Medicine, Cairo University",
+                                "ar": "كلية طب قصر العيني - جامعة القاهرة"
                             },
                             "image": "/images/surgery/microscope-2.jpg"
                         },
@@ -861,8 +855,8 @@
                         {
                             "year": "JHU",
                             "title": {
-                                "en": "Johns Hopkins",
-                                "ar": "جونز هوبكنز"
+                                "en": "Fellow of Johns Hopkins University, USA",
+                                "ar": "زميل جامعة جونز هوبكنز بالولايات المتحدة الأمريكية"
                             },
                             "text": {
                                 "en": "Otolaryngology-Head & Neck Surgery",
@@ -873,8 +867,8 @@
                         {
                             "year": "2019",
                             "title": {
-                                "en": "European Board Fellow",
-                                "ar": "زميل البورد الأوروبي"
+                                "en": "European Board",
+                                "ar": "البورد الأوروبي"
                             },
                             "text": {
                                 "en": "UEMS ORL-HNS",
