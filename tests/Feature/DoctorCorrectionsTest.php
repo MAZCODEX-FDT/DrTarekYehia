@@ -7,6 +7,7 @@ use App\Models\Page;
 use App\Models\Post;
 use App\Models\Setting;
 use App\Models\User;
+use App\Support\ContentUpgrades\BannerCredentials;
 use App\Support\ContentUpgrades\DoctorCorrections;
 use App\Support\SiteContent;
 use Database\Seeders\CmsSeeder;
@@ -36,16 +37,46 @@ class DoctorCorrectionsTest extends TestCase
         $bundle = collect(SiteContent::bundle())->except('publications')->toJson(JSON_UNESCAPED_UNICODE);
 
         $this->assertDoesNotMatchRegularExpression('/\bProf\. (?!Dr\. )/', $bundle);
-        $this->assertDoesNotMatchRegularExpression('/Hopkins Fellowship|Hopkins post-doctoral|زمالة جونز|زميل (جامعة )?جونز/u', $bundle);
-        $this->assertStringContainsString('أستاذ من فئة العلماء المتميزين', $bundle);
-        $this->assertStringContainsString('distinguished scholars', $bundle);
+        $this->assertDoesNotMatchRegularExpression('/Hopkins Fellowship|زمالة جونز|Assiut|أسيوط|distinguished scholars|العلماء المتميزين/u', $bundle);
+        foreach ([
+            'أستاذ جراحة الأنف والأذن والحنجرة',
+            'دكتوراه جراحة الأنف والأذن والحنجرة (كلية طب قصر العيني - جامعة القاهرة)',
+            'أستاذ من فئة \\"علماء متميزين\\"',
+            'استشاري جراحة ومناظير قاع الجمجمة والرأس والرقبة وتجميل الوجه',
+            'زميل جامعة جونز هوبكنز بالولايات المتحدة الأمريكية',
+            'Distinguished Service Professor',
+        ] as $line) {
+            $this->assertStringContainsString($line, $bundle);
+        }
     }
 
-    public function test_the_upgrade_changes_nothing_on_a_fresh_install()
+    public function test_the_banner_credentials_change_nothing_on_a_fresh_install()
     {
         $before = json_encode(SiteContent::bundle());
-        DoctorCorrections::run();
+        BannerCredentials::run();
         $this->assertSame($before, json_encode(SiteContent::bundle()));
+    }
+
+    public function test_the_banner_credentials_remove_assiut_from_a_live_site_and_keep_dashboard_edits()
+    {
+        $chair = [
+            'year' => 'Assiut',
+            'title' => ['en' => 'Professor of ENT', 'ar' => 'أستاذ الأنف والأذن والحنجرة'],
+            'text' => ['en' => 'Our own words', 'ar' => 'كلية الطب، جامعة أسيوط. درجة أستاذ من فئة العلماء المتميزين.'],
+        ];
+        Page::where('slug', 'home')->first()->update(['sections' => [
+            ['type' => 'timeline', 'data' => ['items' => [$chair]]],
+            ['type' => 'marquee', 'data' => ['items' => [['label' => ['en' => 'Assiut University']], ['label' => ['en' => 'Cairo University']]]]],
+        ]]);
+
+        BannerCredentials::run();
+
+        $this->assertSame([
+            'year' => 'Professor',
+            'title' => ['en' => 'Professor of ENT Surgery', 'ar' => 'أستاذ جراحة الأنف والأذن والحنجرة'],
+            'text' => ['en' => 'Our own words', 'ar' => 'أستاذ من فئة "علماء متميزين"'],
+        ], $this->section('home', 'timeline')['items'][0]);
+        $this->assertSame([['label' => ['en' => 'Cairo University']]], $this->section('home', 'marquee')['items']);
     }
 
     public function test_the_upgrade_corrects_a_live_site_and_keeps_dashboard_edits()
